@@ -434,3 +434,61 @@ Chronological, traceable record of the AutoPlanet thought experiment.
   - Updated `.gitignore` to ignore `reports/*.pdf`, `reports/*.tex`, `reports/figures/`, and `reports/build_pdf_and_figures.py`.
   - Ran `git rm --cached` on those files so local copies remain safely on disk while only `reports/autoplanet_technical_report.md` remains tracked in `reports/`.
   - Updated `README.md` accordingly.
+
+---
+
+## Step 025 — Added Interactive Hover Popups for Every Hex Tile & External Trade Bloc in `AutoPlanet Sim`
+- **Timestamp**: 2026-12-24 20:11 PST
+- **User Prompt / Direction**: Add a popup for every tile that describes the tile.
+- **Implementation (`app/autoplanet_sim/index.html`, `styles.css`, `ui.js`, `engine.js`)**:
+  - Added a floating glassmorphic tooltip popup (`#tile-popup`) triggered on hover over any of the **18 hex districts** or **3 external trade blocs**, with automatic left/right edge clamping and live flicker-free updates during playback.
+  - Displays district icon, localized name, SIC badge, live output pill, full description, 6 live metrics (`GVA Weight`, `AI OPS/CRD`, `AI MRO`, `MRO Queue`, `Corridor Sat`, `Humans`), chokepoint reserve status, upstream dependency chain, and current override mode.
+  - Generalized tile descriptions so they read accurately across all 10 sovereign nations.
+  - Visually verified center and right-edge auto-flip positioning in headless Chrome (`1440×900`).
+
+---
+
+## Step 026 — Added Live In-App Scenario Preset Descriptions to `AutoPlanet Sim`
+- **Timestamp**: 2026-12-24 20:15 PST
+- **User Prompt / Direction**: Add in-app scenario preset descriptions right below the preset buttons.
+- **Implementation (`app/autoplanet_sim/engine.js`, `index.html`, `styles.css`, `ui.js`)**:
+  - Added a concise `desc` field to all 6 `PRESETS` in `engine.js`.
+  - Added a `.preset-desc` preview panel below the Scenario Presets in the left sidebar that displays the active preset's summary and previews any hovered preset live on hover.
+  - Visually verified layout in headless Chrome (`1440×900`).
+
+---
+
+## Step 027 — Trademark Hygiene Cleanup Across `AutoPlanet Sim` & `README.md`
+- **Timestamp**: 2026-12-24 20:18 PST
+- **User Prompt / Direction**: Replace third-party game trademark references ("Civilization-style" / "Just One More Turn") with clean original terminology.
+- **Updates Applied**:
+  - Replaced `"Civilization-style"` with `"grand-strategy hex-grid"` across `README.md`, `app/autoplanet_sim/README.md`, `index.html`, and `ui.js`.
+  - Updated Endless Mode button copy to `"∞ Continue Endless Mode (Turn 61+)"`.
+  - Verified zero remaining occurrences across `README.md` and `app/autoplanet_sim/*`.
+
+---
+
+## Step 028 — Added Hover Description Popups for External Shock Injectors in `AutoPlanet Sim`
+- **Timestamp**: 2026-12-24 20:20 PST
+- **User Prompt / Direction**: Add popups describing the shocks.
+- **Implementation (`app/autoplanet_sim/index.html`, `styles.css`, `ui.js`)**:
+  - Added a live context-aware `#shock-popup` anchored below the hovered shock button (`Storm/Seismic/Typhoon`, `Chip Embargo`, `Dual Flashpoint`), showing duration, exact physical/supply-chain damage mechanics, and personalized live nation vulnerability (domestic `CHIPS %`, reserves, hardware burn multiplier, FX freeze exposure, and active countdown).
+  - Visually verified layout and edge clamping in headless Chrome (`1440×900`).
+
+---
+
+## Step 029 — Added Section & Control Descriptions Across Left Policy Stacks (1–4) in `AutoPlanet Sim`
+- **Timestamp**: 2026-12-24 20:24 PST
+- **User Prompt / Direction**: Add small descriptions for 1–4 in the left panel.
+- **Implementation (`app/autoplanet_sim/index.html`, `styles.css`)**:
+  - Split the policy controls cleanly into 4 numbered sections (`1. Physical & Robotics`, `2. Fiscal, SWF & Banking`, `3. Trade & Supply Chains`, `4. Authenticity & Sovereignty`), each with a concise section overview (`.sec-desc`) plus compact 1-line helper descriptions (`.ctrl-hint`) under every slider, dropdown, and toggle.
+  - Visually verified left sidebar legibility in headless Chrome (`1440×900`).
+
+---
+
+## Step 030 — Added Hover Description Popups for All 4 Map Lenses in `AutoPlanet Sim`
+- **Timestamp**: 2026-12-24 20:26 PST
+- **User Prompt / Direction**: Add popup descriptions for the map lenses.
+- **Implementation (`app/autoplanet_sim/styles.css`, `ui.js`)**:
+  - Added cyan-accented floating hover popups (`showLensPopup`) beneath all 4 Map Lens buttons (`Uptime & MRO`, `AI Automation %`, `Chokepoint Risk`, `Corridor Sat.`) explaining what each hex readout and color scale represents.
+  - Visually verified layout and edge clamping in headless Chrome (`1440×900`).

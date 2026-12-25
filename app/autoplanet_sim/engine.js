@@ -55,7 +55,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.54, coord: 0.87, mro: 0.36, swap: 0.48 },
       mod:  { ops: 0.79, coord: 0.97, mro: 0.70, swap: 0.90 },
       chokepoint: "RARE_EARTH", deps: ["robotics_fab", "freight_rail"],
-      desc: "Factory-prefab housing (BUILD-02) & utility tunnels. Legacy UK building retrofits (BUILD-06) remain hard T4."
+      desc: "Factory-prefab housing & utility tunnels. Legacy building retrofits remain difficult unstructured field work."
     },
     {
       id: "water_mains", name: "Thames Water & Utility Tunnels", short: "Water Grid", sic: "SIC E",
@@ -63,7 +63,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.96, coord: 0.98, mro: 0.16, swap: 0.18 },
       mod:  { ops: 0.99, coord: 0.99, mro: 0.51, swap: 0.76 },
       chokepoint: "APIS", deps: ["wind_grid"],
-      desc: "380k km England/Wales water mains (~150 bursts/1000km/yr). Legacy streets saturate rapidly under 0%-human bypass."
+      desc: "Municipal water mains & underground utility tunnels. Legacy streets saturate rapidly under 0%-human bypass."
     },
     {
       id: "freight_rail", name: "National Rail & AV Freight", short: "Logistics", sic: "SIC H/G",
@@ -87,7 +87,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.95, coord: 0.94, mro: 0.81, swap: 0.78 },
       mod:  { ops: 0.99, coord: 0.98, mro: 0.92, swap: 0.96 },
       chokepoint: "CHIPS", deps: ["wind_grid", "baseload", "water_mains"],
-      desc: "Core AI inference/training & cloud COORD backbone. High modular rack MRO-04, but 100% reliant on imported 2nm chips."
+      desc: "Core AI inference/training & cloud COORD backbone. High modular rack MRO, heavily reliant on leading-edge 2nm silicon."
     },
     {
       id: "city_finance", name: "City of London Clearing & Banks", short: "Finance/CET1", sic: "SIC K",
@@ -95,7 +95,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.96, coord: 0.96, mro: 0.85, swap: 0.82 },
       mod:  { ops: 0.99, coord: 0.99, mro: 0.94, swap: 0.96 },
       chokepoint: "CHIPS", deps: ["compute_ai", "housing_re"],
-      desc: "£470B CET1 commercial banking, £1.75T residential mortgages, £3.2T pensions, Citizen SWF & systemic AI insurance."
+      desc: "Commercial banking (CET1 capital), residential mortgages, pensions, Citizen SWF & systemic AI insurance."
     },
     {
       id: "housing_re", name: "Metro Housing & Land Commons", short: "Real Estate", sic: "SIC L",
@@ -103,7 +103,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.82, coord: 0.90, mro: 0.45, swap: 0.38 },
       mod:  { ops: 0.94, coord: 0.97, mro: 0.76, swap: 0.84 },
       chokepoint: null, deps: ["wind_grid", "water_mains", "prefab_build"],
-      desc: "£8.5T UK housing stock & urban land base (largest single GVA sector). Sensitive to LVT capitalization & CRE rezoning."
+      desc: "Residential housing stock & urban land base (largest domestic wealth sector). Sensitive to LVT capitalization & CRE rezoning."
     },
     {
       id: "oxcam_rd", name: "OxCam Science & Pharma R&D", short: "R&D / Bio", sic: "SIC M",
@@ -111,7 +111,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.80, coord: 0.86, mro: 0.65, swap: 0.65 },
       mod:  { ops: 0.92, coord: 0.95, mro: 0.86, swap: 0.90 },
       chokepoint: "CHIPS", deps: ["compute_ai", "wind_grid"],
-      desc: "ARM chip architecture, AI labs, life sciences & wet-lab discovery driving UK frontier export competitiveness."
+      desc: "Chip architecture, AI labs, life sciences & wet-lab discovery driving frontier export competitiveness."
     },
     {
       id: "nhs_care", name: "NHS Clinical & Bedside Care", short: "Health/Care", sic: "SIC Q",
@@ -119,7 +119,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.45, coord: 0.85, mro: 0.42, swap: 0.35 },
       mod:  { ops: 0.70, coord: 0.95, mro: 0.68, swap: 0.84 },
       chokepoint: "APIS", deps: ["wind_grid", "water_mains", "port_trade"],
-      desc: "AI diagnostics & hospital logistics (85-95%), paired with human bedside empathy & trauma care. Relies on Asian APIs."
+      desc: "AI diagnostics & hospital logistics (85-95%), paired with human bedside empathy & trauma care. Relies on pharmaceutical APIs."
     },
     {
       id: "edu_mentor", name: "Universities & Youth Mentoring", short: "Education", sic: "SIC P",
@@ -151,7 +151,7 @@ window.AutoPlanetEngine = (() => {
       sota: { ops: 0.45, coord: 0.75, mro: 0.45, swap: 0.45 },
       mod:  { ops: 0.72, coord: 0.90, mro: 0.72, swap: 0.85 },
       chokepoint: null, deps: ["housing_re", "water_mains", "nhs_care"],
-      desc: "£1.55T ONS unpaid care & civic clubs. AI erases domestic drudgery while time-abundant families reclaim child & elder care."
+      desc: "Unpaid household care & civic commons. AI erases domestic drudgery while time-abundant families reclaim child & elder care."
     }
   ];
 
@@ -165,6 +165,7 @@ window.AutoPlanetEngine = (() => {
   const PRESETS = {
     optimum: {
       name: "Constitutional Human-Centered AI Republic",
+      desc: "Balanced full-stack optimum: Modular Redesign + targeted 3% MRO crew, low mobile corp tax (18%), 9% LVT + Managed Bank Bridge, Citizen SWF (95%), ATP clearing, Friendshoring + Recycling, and 90% Proof-of-Humanity & Constitutional Assembly.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
       corpTax: 18, eliteTax: 25, lvt: 9, vat: 22, swfTarget: 95, bankBridge: true,
       protocol: "ai_clearinghouse_mwh_flop", resilience: "friendshoring_circular",
@@ -172,6 +173,7 @@ window.AutoPlanetEngine = (() => {
     },
     mro_cliff: {
       name: "Drop-in 0% Humans (MRO Cliff)",
+      desc: "Pushes Legacy SOTA infrastructure straight to 100% AI / 0% humans without modular redesign or targeted field crews—exposing cascading unstructured MRO blackouts across interdependent districts.",
       targetAuto: 100, infra: "legacy_sota", targeted: false, scrap: false,
       corpTax: 25, eliteTax: 42, lvt: 0, vat: 14, swfTarget: 0, bankBridge: false,
       protocol: "sovereign_fiat_fx", resilience: "jit_status_quo",
@@ -179,6 +181,7 @@ window.AutoPlanetEngine = (() => {
     },
     greenfield_scrap: {
       name: "Greenfield 0% Scrap-and-Replace",
+      desc: "Replaces human field repair with automated robot-native module swapping at 0% humans. Holds peacetime Gross GDP, but pays a heavy ~50% CapEx 'Scrap Tax' and burns 2.35× hardware under embargoes.",
       targetAuto: 100, infra: "greenfield_robot_native", targeted: true, scrap: true,
       corpTax: 18, eliteTax: 25, lvt: 9, vat: 22, swfTarget: 80, bankBridge: true,
       protocol: "ai_clearinghouse_mwh_flop", resilience: "jit_status_quo",
@@ -186,6 +189,7 @@ window.AutoPlanetEngine = (() => {
     },
     naive_tax: {
       name: "Naive 60% AI Profit Tax (Bond Crash)",
+      desc: "Attempts to fund a fixed real UBI floor by taxing mobile AI corporate profits at 60% (vs. 18% rivals) and elite crews at 55%—triggering capital flight, profit shifting, brain drain, and a sovereign bond spiral.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
       corpTax: 60, eliteTax: 55, lvt: 2, vat: 14, swfTarget: 0, bankBridge: false,
       protocol: "sovereign_fiat_fx", resilience: "jit_status_quo",
@@ -193,6 +197,7 @@ window.AutoPlanetEngine = (() => {
     },
     fast_lvt: {
       name: "Fast LVT Without Bank Bridge",
+      desc: "Same strong macro, SWF, and trade architecture as the Optimum—except 9% Land Value Tax is phased in over 3 years without the Managed Bank Bridge (no LVT deferral or dividend mortgage refi), stress-testing commercial bank CET1.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
       corpTax: 18, eliteTax: 25, lvt: 9, vat: 22, swfTarget: 90, bankBridge: false,
       protocol: "ai_clearinghouse_mwh_flop", resilience: "friendshoring_circular",
@@ -200,6 +205,7 @@ window.AutoPlanetEngine = (() => {
     },
     laissez_faire: {
       name: "Laissez-Faire Techno-Oligarchy",
+      desc: "High-efficiency modular AI automation with 0% Citizen SWF, 0% LVT, weak Proof-of-Humanity (15%), and minimal Constitutional Assembly (10%)—producing high Gross GDP alongside extreme Gini, mortgage defaults, and legitimacy collapse.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
       corpTax: 25, eliteTax: 42, lvt: 0, vat: 12, swfTarget: 0, bankBridge: false,
       protocol: "sovereign_fiat_fx", resilience: "jit_status_quo",

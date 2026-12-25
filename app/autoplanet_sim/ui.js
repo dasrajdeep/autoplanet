@@ -1,5 +1,5 @@
 /**
- * AutoPlanet Sim — Interactive Civilization-Style Hex-Grid UI & Telemetry Renderer
+ * AutoPlanet Sim — Interactive Grand-Strategy Hex-Grid UI & Telemetry Renderer
  */
 
 (() => {
@@ -7,6 +7,9 @@
   const sim = new Simulation("optimum");
 
   let selectedTileId = "wind_grid";
+  let activePresetKey = "optimum";
+  let hoveredKind = null; // "tile" | "region" | null
+  let hoveredId = null;
   let currentLens = "uptime";
   let playing = false;
   let playTimer = null;
@@ -95,7 +98,7 @@
       const midY = (reg.y + tgt.y) / 2 - 28;
       html += `<path class="trade-arc" d="M ${reg.x} ${reg.y} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${tgt.x.toFixed(1)} ${tgt.y.toFixed(1)}" fill="none" stroke="${arcCol}" stroke-width="${cut ? 2.4 : 1.9}" opacity="${cut ? 0.9 : 0.65}"/>`;
       html += `
-        <g transform="translate(${reg.x},${reg.y})">
+        <g class="ext-region" data-reg="${reg.id}" transform="translate(${reg.x},${reg.y})">
           <rect x="-86" y="-26" width="172" height="52" rx="8" fill="${cut ? '#3b0f1b' : '#0f1c33'}" stroke="${arcCol}" stroke-width="1.5"/>
           <text x="0" y="-6" text-anchor="middle" fill="#f8fafc" font-size="10.8" font-weight="700">${reg.name}</text>
           <text x="0" y="10" text-anchor="middle" fill="${cut ? '#fda4af' : '#94a3b8'}" font-size="9.2">${cut ? 'EMBARGO ACTIVE' : reg.supplies}</text>
@@ -132,13 +135,158 @@
 
     svg.innerHTML = html;
 
-    // Bind tile click handlers
+    // Bind tile click & hover popup handlers
     svg.querySelectorAll(".hex-tile").forEach(el => {
+      const tid = el.getAttribute("data-id");
       el.addEventListener("click", () => {
-        selectedTileId = el.getAttribute("data-id");
+        selectedTileId = tid;
+        hoveredKind = "tile";
+        hoveredId = tid;
         renderAll();
       });
+      el.addEventListener("mouseenter", () => {
+        hoveredKind = "tile";
+        hoveredId = tid;
+        renderTilePopup();
+      });
+      el.addEventListener("mouseleave", () => {
+        if (hoveredKind === "tile" && hoveredId === tid) {
+          hoveredKind = null;
+          hoveredId = null;
+          renderTilePopup();
+        }
+      });
     });
+
+    svg.querySelectorAll(".ext-region").forEach(el => {
+      const rid = el.getAttribute("data-reg");
+      el.addEventListener("mouseenter", () => {
+        hoveredKind = "region";
+        hoveredId = rid;
+        renderTilePopup();
+      });
+      el.addEventListener("mouseleave", () => {
+        if (hoveredKind === "region" && hoveredId === rid) {
+          hoveredKind = null;
+          hoveredId = null;
+          renderTilePopup();
+        }
+      });
+    });
+
+    renderTilePopup();
+  }
+
+  function positionPopupAtSvgPoint(svgX, svgY) {
+    const popup = document.getElementById("tile-popup");
+    const container = document.getElementById("map-container");
+    const svg = document.getElementById("hex-map");
+    if (!popup || !container || !svg) return;
+
+    const cRect = container.getBoundingClientRect();
+    const sRect = svg.getBoundingClientRect();
+    // Map viewBox (920 x 570) to pixel coordinates inside container
+    const scale = Math.min(sRect.width / 920, sRect.height / 570);
+    const offX = (sRect.left - cRect.left) + (sRect.width - 920 * scale) / 2;
+    const offY = (sRect.top - cRect.top) + (sRect.height - 570 * scale) / 2;
+    const px = offX + svgX * scale;
+    const py = offY + svgY * scale;
+
+    const pw = popup.offsetWidth || 286;
+    const ph = popup.offsetHeight || 200;
+    const gap = 36;
+    let left = px + gap;
+    if (left + pw > cRect.width - 10) left = px - pw - gap;
+    left = Math.max(10, Math.min(cRect.width - pw - 10, left));
+    let top = py - ph / 2;
+    top = Math.max(10, Math.min(cRect.height - ph - 38, top));
+
+    popup.style.left = `${left.toFixed(0)}px`;
+    popup.style.top = `${top.toFixed(0)}px`;
+  }
+
+  function renderTilePopup() {
+    const popup = document.getElementById("tile-popup");
+    if (!popup) return;
+    if (!hoveredKind || !hoveredId) {
+      popup.classList.add("hidden");
+      return;
+    }
+
+    const activeTiles = sim.getTiles();
+    if (hoveredKind === "tile") {
+      const td = activeTiles.find(x => x.id === hoveredId);
+      if (!td) { popup.classList.add("hidden"); return; }
+      const st = sim.tiles[td.id];
+      const cov = sim.getCoverage(td);
+      const upPct = Math.round(st.output * 100);
+      const pillCls = upPct >= 85 ? "green" : (upPct >= 60 ? "amber" : "red");
+      const satPct = Math.min(100, (st.corridorSat / Math.max(0.05, cov.bypassCap)) * 100);
+      const depNames = td.deps.map(d => {
+        const found = activeTiles.find(x => x.id === d);
+        return found ? found.short : d;
+      });
+      const cpLabel = td.chokepoint
+        ? `${td.chokepoint} (${sim.chokepoints[td.chokepoint].stock.toFixed(1)}m left)`
+        : "Domestic (No Import Bottleneck)";
+      const ov = sim.tileOverrides[td.id] || "auto";
+      const ovLabel = ov === "boost" ? "+Keep Humans" : (ov === "zero" ? "Force 0% H" : "Follow Global");
+
+      popup.innerHTML = `
+        <div class="tp-head">
+          <div>
+            <span class="sic-badge">${td.sic}</span>
+            <div class="tp-title">${td.icon} ${td.name}</div>
+          </div>
+          <span class="status-pill ${pillCls}">OUT ${upPct}%</span>
+        </div>
+        <p class="tp-desc">${td.desc}</p>
+        <div class="tp-grid">
+          <div class="tp-cell"><span>GVA Weight</span><strong>${td.gva.toFixed(1)}%</strong></div>
+          <div class="tp-cell"><span>AI OPS/CRD</span><strong>${Math.round(cov.ops * 100)}/${Math.round(cov.coord * 100)}%</strong></div>
+          <div class="tp-cell"><span>AI MRO</span><strong>${Math.round(cov.mro * 100)}%</strong></div>
+          <div class="tp-cell"><span>MRO Queue</span><strong>${(st.mroBacklog * 100).toFixed(1)}%</strong></div>
+          <div class="tp-cell"><span>Corridor Sat</span><strong>${satPct.toFixed(0)}%</strong></div>
+          <div class="tp-cell"><span>Humans</span><strong>${(st.humanShare * 100).toFixed(0)}%</strong></div>
+        </div>
+        <div class="tp-meta">
+          <div>Chokepoint: <b>${cpLabel}</b></div>
+          <div>Depends on: <b>${depNames.length ? depNames.join(", ") : "Independent"}</b></div>
+          <div>Override: <b>${ovLabel}</b></div>
+        </div>
+        <div class="tp-hint">Click district to pin in Inspector &amp; change Human Override</div>
+      `;
+      popup.classList.remove("hidden");
+      const pt = axialToPixel(td.q, td.r);
+      positionPopupAtSvgPoint(pt.x, pt.y);
+      return;
+    }
+
+    if (hoveredKind === "region") {
+      const reg = sim.getExternalRegions().find(r => r.id === hoveredId);
+      if (!reg) { popup.classList.add("hidden"); return; }
+      const embargo = (reg.id === "east_asia" && (sim.shocks.chipEmbargoTurns > 0 || sim.shocks.dualFlashpointTurns > 0))
+        || (reg.id === "eurasia" && sim.shocks.dualFlashpointTurns > 0);
+      const protoLabel = sim.config.protocol === "ai_clearinghouse_mwh_flop"
+        ? "Multilateral Energy/Compute ATP (97% VAT)"
+        : (sim.config.protocol === "bilateral_barter_swaps" ? "Bilateral Barter Swaps" : "Sovereign Fiat + Floating FX (82% VAT)");
+      popup.innerHTML = `
+        <div class="tp-head">
+          <div>
+            <span class="sic-badge">EXTERNAL TRADE BLOC</span>
+            <div class="tp-title">${reg.name}</div>
+          </div>
+          <span class="status-pill ${embargo ? "red" : "green"}">${embargo ? "EMBARGO" : "OPEN"}</span>
+        </div>
+        <p class="tp-desc">AI-driven external sovereign trading partner connected via automated port &amp; clearing protocols.</p>
+        <div class="tp-meta">
+          <div>Key Exports: <b>${reg.supplies}</b></div>
+          <div>Active Protocol: <b>${protoLabel}</b></div>
+        </div>
+      `;
+      popup.classList.remove("hidden");
+      positionPopupAtSvgPoint(reg.x, reg.y);
+    }
   }
 
   function drawSparkline(canvasId, seriesList, yMin, yMax, refY = null) {
@@ -289,8 +437,16 @@
     document.getElementById("nation-badges").innerHTML = badges.map(b => `<span class="nbadge ${b.cls}">${b.txt}</span>`).join("");
   }
 
+  function renderPresetDesc(key = activePresetKey) {
+    const el = document.getElementById("preset-desc");
+    const p = window.AutoPlanetEngine.PRESETS[key];
+    if (!el || !p) return;
+    el.innerHTML = `<b>${p.name}</b>${p.desc || ""}`;
+  }
+
   function syncControlsFromConfig() {
     syncNationHeader();
+    renderPresetDesc(activePresetKey);
     const c = sim.config;
     document.getElementById("ctrl-auto").value = c.targetAuto;
     document.getElementById("val-auto").textContent = `${c.targetAuto}%`;
@@ -370,7 +526,7 @@
     ).join("");
 
     const endlessBtn = document.getElementById("sc-endless");
-    endlessBtn.textContent = sim.endlessMode ? "∞ Resume Endless Mode" : "∞ Just One More Turn… (Endless Mode)";
+    endlessBtn.textContent = sim.endlessMode ? "∞ Resume Endless Mode" : "∞ Continue Endless Mode (Turn 61+)";
     modal.classList.remove("hidden");
   }
 
@@ -473,6 +629,7 @@
     const cfg = map[expId];
     if (!cfg) return;
     sim.setNation(cfg.nation);
+    activePresetKey = cfg.preset;
     sim.applyPreset(cfg.preset);
     document.querySelectorAll(".preset-btn").forEach(b => {
       b.classList.toggle("active", b.getAttribute("data-preset") === cfg.preset);
@@ -515,24 +672,97 @@
   });
 
   document.querySelectorAll(".preset-btn").forEach(btn => {
+    const key = btn.getAttribute("data-preset");
+    btn.addEventListener("mouseenter", () => renderPresetDesc(key));
+    btn.addEventListener("mouseleave", () => renderPresetDesc(activePresetKey));
     btn.addEventListener("click", () => {
       stopPlay();
       closeScorecard();
       scorecardShownAt60 = false;
+      activePresetKey = key;
       document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      sim.applyPreset(btn.getAttribute("data-preset"));
+      sim.applyPreset(key);
       syncControlsFromConfig();
       renderAll();
     });
   });
 
+  function showLensPopup(lensKey, btnEl) {
+    const popup = document.getElementById("shock-popup");
+    const stage = document.querySelector(".center-stage");
+    if (!popup || !stage || !btnEl) return;
+
+    const defs = {
+      uptime: {
+        title: "Uptime & MRO Lens",
+        badge: currentLens === "uptime" ? "ACTIVE" : "VIEW",
+        desc: "Shows each district's live economic output (combining physical health, AI/human repair, chokepoints, and upstream Leontief dependencies) alongside its unrepaired MRO queue.",
+        reads: "Big % = Live Output · Subtext = MRO Backlog %",
+        scale: "Green ≥85% Healthy · Amber 60–84% Strained · Red <60% Critical",
+      },
+      automation: {
+        title: "AI Automation % Lens",
+        badge: currentLens === "automation" ? "ACTIVE" : "VIEW",
+        desc: "Visualizes effective AI task share across every district alongside its residual human MRO staffing (H %), highlighting targeted skeleton crews and per-tile overrides.",
+        reads: "Big % = Effective AI Share · Subtext = Human MRO %",
+        scale: "Green ≥85% AI · Amber 60–84% AI · Red <60% AI",
+      },
+      chokepoint: {
+        title: "Chokepoint Risk Lens",
+        badge: currentLens === "chokepoint" ? "ACTIVE" : "VIEW",
+        desc: "Maps each district to its critical import bottleneck (CHIPS, RARE_EARTH, GOES, APIS, or Local) and remaining stockpile months so you can spot embargo contagion paths.",
+        reads: "Label = Critical Input · Subtext = Months of Reserve Left",
+        scale: "Colored by live supply-chain health (Green ≥85% · Red <60%)",
+      },
+      corridor: {
+        title: "Corridor Saturation Lens",
+        badge: currentLens === "corridor" ? "ACTIVE" : "VIEW",
+        desc: "Tracks urban bypass corridor saturation under Automated Scrap-and-Replace. Once legacy underground streets hit 100% Sat, dead un-swappable modules can no longer be bypassed.",
+        reads: "Big % = Corridor Sat. · Subtext = Bypass Capacity (Cap)",
+        scale: "Green ≤15% Full · Amber 16–40% Full · Red >40% Saturated",
+      },
+    };
+    const info = defs[lensKey];
+    if (!info) return;
+
+    popup.className = "tile-popup shock-popup lens";
+    popup.innerHTML = `
+      <div class="tp-head">
+        <div>
+          <span class="sic-badge">MAP LENS</span>
+          <div class="tp-title">${info.title}</div>
+        </div>
+        <span class="status-pill ${currentLens === lensKey ? "green" : "amber"}">${info.badge}</span>
+      </div>
+      <p class="tp-desc">${info.desc}</p>
+      <div class="tp-meta">
+        <div>Tile Readout: <b>${info.reads}</b></div>
+        <div>Color Scale: <b>${info.scale}</b></div>
+      </div>
+      <div class="tp-hint">Click to switch hex map overlay</div>
+    `;
+
+    const sRect = stage.getBoundingClientRect();
+    const bRect = btnEl.getBoundingClientRect();
+    const pw = popup.offsetWidth || 305;
+    let left = (bRect.left - sRect.left) + bRect.width / 2 - pw / 2;
+    left = Math.max(10, Math.min(sRect.width - pw - 10, left));
+    const top = (bRect.bottom - sRect.top) + 8;
+    popup.style.left = `${left.toFixed(0)}px`;
+    popup.style.top = `${top.toFixed(0)}px`;
+  }
+
   document.querySelectorAll(".lens-btn").forEach(btn => {
+    const lensKey = btn.getAttribute("data-lens");
+    btn.addEventListener("mouseenter", () => showLensPopup(lensKey, btn));
+    btn.addEventListener("mouseleave", hideShockPopup);
     btn.addEventListener("click", () => {
       document.querySelectorAll(".lens-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      currentLens = btn.getAttribute("data-lens");
+      currentLens = lensKey;
       renderAll();
+      showLensPopup(lensKey, btn);
     });
   });
 
@@ -563,10 +793,92 @@
   document.getElementById("ctrl-protocol").addEventListener("change", e => { sim.config.protocol = e.target.value; renderAll(); });
   document.getElementById("ctrl-resilience").addEventListener("change", e => { sim.config.resilience = e.target.value; renderAll(); });
 
-  // Shocks
-  document.getElementById("shock-storm").addEventListener("click", () => { sim.injectShock("storm"); renderAll(); });
-  document.getElementById("shock-chips").addEventListener("click", () => { sim.injectShock("chips"); renderAll(); });
-  document.getElementById("shock-dual").addEventListener("click", () => { sim.injectShock("dual"); renderAll(); });
+  // Shocks + Hover Description Popups
+  function showShockPopup(shockType, btnEl) {
+    const popup = document.getElementById("shock-popup");
+    const stage = document.querySelector(".center-stage");
+    if (!popup || !stage || !btnEl) return;
+
+    const n = sim.getNation();
+    const c = sim.config;
+    const burnTxt = c.scrap ? "2.35× (Scrap-and-Replace)" : "1.0× (Repair/Modular)";
+    const chipDom = Math.round(n.chokepoints.CHIPS.dom * 100);
+    const minStock = Math.min(...Object.values(sim.chokepoints).map(cp => cp.stock));
+
+    let badge = "DURATION: 2 QTRS (6 MO)";
+    let pillCls = "amber";
+    let title = `⚡ ${n.stormName}`;
+    let desc = "Severe localized physical hazard surging unstructured field-repair (MRO) fault rates up to 5× across exposed grid, water, port, and agri tiles while cutting automated AI repair coverage by 28%.";
+    let meta = [
+      `Primary Targets: <b>HV Grid, Water Grid, Trade Port, Agri-Food</b>`,
+      `Current MRO Staffing: <b>${c.targetAuto === 100 ? "0% Humans (High Risk)" : (c.targeted ? "Targeted Skeleton Crew" : "Untargeted")}</b>`,
+      `Active Status: <b>${sim.shocks.stormTurns > 0 ? `ACTIVE (${sim.shocks.stormTurns} qtrs left)` : "Standby"}</b>`,
+    ];
+    let isDanger = false;
+
+    if (shockType === "chips") {
+      isDanger = true;
+      badge = "DURATION: 8 QTRS (24 MO)";
+      pillCls = "red";
+      title = "🔥 Leading-Edge Chip Embargo";
+      desc = "Cuts 95% of imported leading-edge AI GPUs and 2nm semiconductors across all external trade routes for 24 months, starving AI Compute, Finance, R&D, and automated ports once stockpiles drain.";
+      meta = [
+        `${n.shortName} Domestic CHIPS: <b>${chipDom}%</b> &bull; Reserve: <b>${sim.chokepoints.CHIPS.stock.toFixed(1)}m</b>`,
+        `Hardware Burn Rate: <b>${burnTxt}</b>`,
+        `Active Status: <b>${sim.shocks.chipEmbargoTurns > 0 ? `ACTIVE (${sim.shocks.chipEmbargoTurns} qtrs left)` : "Standby"}</b>`,
+      ];
+    } else if (shockType === "dual") {
+      isDanger = true;
+      badge = "DURATION: 8 QTRS (24 MO)";
+      pillCls = "red";
+      title = "⚠ Dual-Region Geopolitical Flashpoint";
+      desc = "Simultaneous multi-front supply blockade cutting 90% of East Asia (CHIPS/GOES), 85% of Eurasia (RARE EARTH/APIS), and imposing 20% Allied rationing—plus a 15% FX settlement freeze without ATP.";
+      meta = [
+        `Lowest Reserve: <b>${minStock.toFixed(1)}m</b> &bull; Burn: <b>${burnTxt}</b>`,
+        `Settlement Freeze Risk: <b>${c.protocol === "sovereign_fiat_fx" ? "15% (Legacy Fiat/FX)" : "2% (Protected)"}</b>`,
+        `Active Status: <b>${sim.shocks.dualFlashpointTurns > 0 ? `ACTIVE (${sim.shocks.dualFlashpointTurns} qtrs left)` : "Standby"}</b>`,
+      ];
+    }
+
+    popup.className = `tile-popup shock-popup${isDanger ? " danger" : ""}`;
+    popup.innerHTML = `
+      <div class="tp-head">
+        <div>
+          <span class="sic-badge">EXTERNAL SHOCK</span>
+          <div class="tp-title">${title}</div>
+        </div>
+        <span class="status-pill ${pillCls}">${badge}</span>
+      </div>
+      <p class="tp-desc">${desc}</p>
+      <div class="tp-meta">${meta.map(m => `<div>${m}</div>`).join("")}</div>
+      <div class="tp-hint">Click button to inject this shock immediately</div>
+    `;
+
+    const sRect = stage.getBoundingClientRect();
+    const bRect = btnEl.getBoundingClientRect();
+    const pw = popup.offsetWidth || 305;
+    let left = (bRect.left - sRect.left) + bRect.width / 2 - pw / 2;
+    left = Math.max(10, Math.min(sRect.width - pw - 10, left));
+    const top = (bRect.bottom - sRect.top) + 8;
+    popup.style.left = `${left.toFixed(0)}px`;
+    popup.style.top = `${top.toFixed(0)}px`;
+  }
+
+  function hideShockPopup() {
+    const popup = document.getElementById("shock-popup");
+    if (popup) popup.classList.add("hidden");
+  }
+
+  document.querySelectorAll(".shock-btn").forEach(btn => {
+    const st = btn.getAttribute("data-shock");
+    btn.addEventListener("mouseenter", () => showShockPopup(st, btn));
+    btn.addEventListener("mouseleave", hideShockPopup);
+    btn.addEventListener("click", () => {
+      sim.injectShock(st);
+      renderAll();
+      showShockPopup(st, btn);
+    });
+  });
 
   // Tile Override Buttons
   document.getElementById("btn-tile-auto").addEventListener("click", () => { sim.tileOverrides[selectedTileId] = "auto"; renderAll(); });
@@ -581,6 +893,7 @@
   }
   const urlPreset = params.get("preset");
   if (urlPreset && window.AutoPlanetEngine.PRESETS[urlPreset]) {
+    activePresetKey = urlPreset;
     sim.applyPreset(urlPreset);
     document.querySelectorAll(".preset-btn").forEach(b => {
       b.classList.toggle("active", b.getAttribute("data-preset") === urlPreset);
@@ -595,8 +908,23 @@
   }
 
   // Initial render
+  const urlPopup = params.get("popup");
+  if (urlPopup) {
+    hoveredKind = "tile";
+    hoveredId = urlPopup;
+  }
   syncControlsFromConfig();
   renderAll();
+  if (params.get("lens_popup")) {
+    const lk = params.get("lens_popup");
+    const btn = document.querySelector(`.lens-btn[data-lens="${lk}"]`);
+    if (btn) showLensPopup(lk, btn);
+  }
+  if (params.get("shock_popup")) {
+    const st = params.get("shock_popup");
+    const btn = document.getElementById(`shock-${st}`);
+    if (btn) showShockPopup(st, btn);
+  }
   if (params.get("guide") === "1") {
     openGuide();
   } else if (params.get("scorecard") === "1" || urlTurns >= sim.maxTurns) {

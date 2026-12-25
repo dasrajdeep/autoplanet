@@ -1,6 +1,6 @@
 # AutoPlanet Sim — Interactive Sovereign AI Economy Simulator
 
-A zero-dependency, browser-based Civilization-style hex-grid simulator modeling an AI-driven sovereign economic transition across **18 disaggregated economic districts** and **3 external AI-trading world regions** (`East Asia Fab Hub`, `Eurasia Midstream`, `Allied Bloc`).
+A zero-dependency, browser-based grand-strategy hex-grid simulator modeling an AI-driven sovereign economic transition across **18 disaggregated economic districts** and **3 external AI-trading world regions** (`East Asia Fab Hub`, `Eurasia Midstream`, `Allied Bloc`).
 
 ## Quick Start
 
@@ -50,7 +50,7 @@ Switch live between **10 distinct sovereign nations** (`nations.js`), each with 
 
 ### 4. 2041 End-of-Transition Scorecard & Endless Mode
 - At **Turn 60 (`2041 Q1`)**—or anytime via the **🏆 Grade** button—the simulator opens a 5-pillar Sovereign Transition Scorecard (`S / A / B / C / D / F`) with systemic failure caps (banking insolvency, sovereign bond bankruptcy, legitimacy collapse).
-- Click **`∞ Just One More Turn… (Endless Mode)`** to unlock **Turn 61+** indefinitely and stress-test long-run steady-state compounding or late shocks.
+- Click **`∞ Continue Endless Mode (Turn 61+)`** to unlock **Turn 61+** indefinitely and stress-test long-run steady-state compounding or late shocks.
 
 ## Architecture
 - `index.html` — Responsive 3-column strategic command HUD, How-to-Play Guide, and 2041 Scorecard Modal.

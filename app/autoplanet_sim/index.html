@@ -69,13 +69,16 @@
           <button class="preset-btn" data-preset="fast_lvt">Fast LVT Without Bank Bridge</button>
           <button class="preset-btn" data-preset="laissez_faire">Laissez-Faire Techno-Oligarchy</button>
         </div>
+        <div class="preset-desc" id="preset-desc"></div>
       </section>
 
       <section class="card">
         <h2>1. Physical &amp; Robotics</h2>
+        <p class="sec-desc">Governs AI labor displacement, infrastructure modularity, field-repair crews, and automated hardware swapping.</p>
         <div class="control-row">
           <label>Target Production Automation <span id="val-auto">97%</span></label>
           <input type="range" id="ctrl-auto" min="0" max="100" step="1" value="97" />
+          <p class="ctrl-hint">Share of production roles replaced by AI by 2041. Pushing to 100% leaves zero human MRO crews.</p>
         </div>
         <div class="control-row">
           <label>Infrastructure Architecture</label>
@@ -85,44 +88,55 @@
             <option value="greenfield_robot_native">Tier 3: Greenfield Robot-Native</option>
             <option value="frontier_vla">Tier 4: Greenfield + Frontier VLA</option>
           </select>
+          <p class="ctrl-hint">Higher tiers raise AI field-repair coverage and urban bypass corridor capacity.</p>
         </div>
         <div class="toggle-row">
           <label><input type="checkbox" id="ctrl-targeted" checked /> Targeted MRO Crew Allocation</label>
+          <p class="ctrl-hint">Concentrates remaining humans into un-automatable physical repair first.</p>
         </div>
         <div class="toggle-row">
           <label><input type="checkbox" id="ctrl-scrap" /> Automated Scrap-and-Replace (2.35&times; burn)</label>
+          <p class="ctrl-hint">Swaps broken modules automatically instead of repairing—avoids 0%-human collapse at high CapEx &amp; chip burn.</p>
         </div>
       </section>
 
       <section class="card">
         <h2>2. Fiscal, SWF &amp; Banking</h2>
+        <p class="sec-desc">Replaces shrinking payroll taxes with immobile land/consumption bases, citizen equity, and mortgage transition bridges.</p>
         <div class="control-row">
           <label>Corp / AI Profit Tax (Rivals 18%) <span id="val-corp">18%</span></label>
           <input type="range" id="ctrl-corp" min="10" max="65" step="1" value="18" />
+          <p class="ctrl-hint">Rates far above global rivals (18%) trigger capital flight and profit shifting.</p>
         </div>
         <div class="control-row">
           <label>3% Elite Crew Tax (Rivals 20%) <span id="val-elite">25%</span></label>
           <input type="range" id="ctrl-elite" min="15" max="70" step="1" value="25" />
+          <p class="ctrl-hint">Excessive taxes drive away critical MRO engineers, degrading physical uptime.</p>
         </div>
         <div class="control-row">
           <label>Land Value Tax (% GDP) <span id="val-lvt">9%</span></label>
           <input type="range" id="ctrl-lvt" min="0" max="12" step="1" value="9" />
+          <p class="ctrl-hint">Immobile tax base that captures AI land rents; fast rollout pressures house prices &amp; mortgages.</p>
         </div>
         <div class="control-row">
           <label>Destination Protocol VAT <span id="val-vat">22%</span></label>
           <input type="range" id="ctrl-vat" min="12" max="28" step="1" value="22" />
+          <p class="ctrl-hint">Consumption tax captured at automated trade borders to fund public services &amp; dividends.</p>
         </div>
         <div class="control-row">
           <label>Inalienable Citizen SWF Target <span id="val-swf">95%</span></label>
           <input type="range" id="ctrl-swf" min="0" max="100" step="5" value="95" />
+          <p class="ctrl-hint">Citizen-owned global AI equity fund paying universal dividends and anchoring democratic leverage.</p>
         </div>
         <div class="toggle-row">
           <label><input type="checkbox" id="ctrl-bridge" checked /> Managed Bank Bridge (LVT Deferral + Div Refi)</label>
+          <p class="ctrl-hint">Defers residential LVT until sale and lets dividends qualify for mortgages—prevents Bank CET1 insolvency.</p>
         </div>
       </section>
 
       <section class="card">
-        <h2>3. Trade, Authenticity &amp; Sovereignty</h2>
+        <h2>3. Trade &amp; Supply Chains</h2>
+        <p class="sec-desc">Controls inter-regional AI settlement protocols and buffers against critical hardware &amp; pharma chokepoints.</p>
         <div class="control-row">
           <label>Trade Settlement Protocol</label>
           <select id="ctrl-protocol">
@@ -130,6 +144,7 @@
             <option value="sovereign_fiat_fx">Sovereign Fiat + Floating FX (82% VAT)</option>
             <option value="bilateral_barter_swaps">Fragmented Bilateral Barter Swaps</option>
           </select>
+          <p class="ctrl-hint">ATP maximizes border VAT capture (97%) and resists FX freezes during geopolitical shocks.</p>
         </div>
         <div class="control-row">
           <label>Chokepoint Resilience Strategy</label>
@@ -139,19 +154,27 @@
             <option value="friendshoring_circular" selected>Friendshoring + Urban Recycling (12m)</option>
             <option value="domestic_autarky_reshoring">Full Domestic Autarky (4&ndash;7 yr lag)</option>
           </select>
+          <p class="ctrl-hint">Diversifies CHIPS, Rare Earth, GOES &amp; API supply; full autarky suffers multi-year build lags.</p>
         </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Authenticity &amp; Sovereignty</h2>
+        <p class="sec-desc">Sustains verified human culture, unpaid care welfare, democratic consent, and human command brakes.</p>
         <div class="control-row">
           <label>Proof-of-Humanity Provenance <span id="val-poh">90%</span></label>
           <input type="range" id="ctrl-poh" min="0" max="100" step="5" value="90" />
+          <p class="ctrl-hint">Cryptographic verification of human-origin arts, sport, care &amp; hospitality—expands the Voluntary Authenticity sector.</p>
         </div>
         <div class="control-row">
           <label>Constitutional Assembly &amp; Brakes <span id="val-const">90%</span></label>
           <input type="range" id="ctrl-const" min="0" max="100" step="5" value="90" />
+          <p class="ctrl-hint">Binding citizen oversight, judicial liability, and human defense brakes—raises Legitimacy and cuts crisis risk.</p>
         </div>
       </section>
     </aside>
 
-    <!-- CENTER STAGE: INTERACTIVE CIVILIZATION-STYLE HEX MAP + SHOCK INJECTOR -->
+    <!-- CENTER STAGE: INTERACTIVE GRAND-STRATEGY HEX MAP + SHOCK INJECTOR -->
     <section class="center-stage">
       <div class="map-toolbar">
         <div class="lens-group">
@@ -163,14 +186,16 @@
         </div>
         <div class="shock-group">
           <span class="lbl">Inject Shock:</span>
-          <button class="btn btn-warn" id="shock-storm">&#9889; Storm Arwen</button>
-          <button class="btn btn-danger" id="shock-chips">&#128293; Chip Embargo</button>
-          <button class="btn btn-danger" id="shock-dual">&#9888; Dual Flashpoint</button>
+          <button class="btn btn-warn shock-btn" data-shock="storm" id="shock-storm">&#9889; Storm Arwen</button>
+          <button class="btn btn-danger shock-btn" data-shock="chips" id="shock-chips">&#128293; Chip Embargo</button>
+          <button class="btn btn-danger shock-btn" data-shock="dual" id="shock-dual">&#9888; Dual Flashpoint</button>
         </div>
       </div>
+      <div id="shock-popup" class="tile-popup shock-popup hidden" role="tooltip"></div>
 
-      <div class="map-container">
+      <div class="map-container" id="map-container">
         <svg id="hex-map" viewBox="0 0 920 570" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="tile-popup" class="tile-popup hidden" role="tooltip"></div>
         <div class="map-legend" id="map-legend">
           <span><i class="dot green"></i>Healthy (&ge;85%)</span>
           <span><i class="dot amber"></i>Strained (60&ndash;84%)</span>
@@ -288,8 +313,8 @@
         <div class="guide-step">
           <span class="gnum">2</span>
           <div>
-            <h4>Tune the 3 Policy Stacks (Left Panel)</h4>
-            <p>Balance <b>Physical Robotics</b> (Modular vs. Scrap-and-Replace), <b>Fiscal &amp; Banking</b> (Corp/LVT/VAT, Citizen SWF, Managed Bank Bridge), and <b>Trade &amp; Sovereignty</b> (ATP, Friendshoring, Proof-of-Humanity, Constitutional Assembly).</p>
+            <h4>Tune the 4 Policy Stacks (Left Panel)</h4>
+            <p>Balance <b>1. Physical &amp; Robotics</b>, <b>2. Fiscal, SWF &amp; Banking</b>, <b>3. Trade &amp; Supply Chains</b>, and <b>4. Authenticity &amp; Sovereignty</b>.</p>
           </div>
         </div>
         <div class="guide-step">
@@ -303,7 +328,7 @@
           <span class="gnum">4</span>
           <div>
             <h4>Run Time, Inject Shocks &amp; Earn Grade S</h4>
-            <p>Press <b>&#9654; Play</b>, <b>+1 Qtr</b>, or <b>+1 Yr</b>. Trigger live <b>Weather/Seismic</b>, <b>Chip Embargo</b>, or <b>Dual Flashpoint</b> shocks mid-run. At <b>Turn 60 (2041 Q1)</b> your Scorecard grades all 5 layers&mdash;then click <b>Just One More Turn&hellip;</b> for Endless Mode.</p>
+            <p>Press <b>&#9654; Play</b>, <b>+1 Qtr</b>, or <b>+1 Yr</b>. Trigger live <b>Weather/Seismic</b>, <b>Chip Embargo</b>, or <b>Dual Flashpoint</b> shocks mid-run. At <b>Turn 60 (2041 Q1)</b> your Scorecard grades all 5 pillars&mdash;then click <b>Continue Endless Mode</b> to keep going past Turn 60.</p>
           </div>
         </div>
       </div>
@@ -362,7 +387,7 @@
       </div>
 
       <div class="sc-footer">
-        <button id="sc-endless" class="btn btn-primary">&#8734; Just One More Turn&hellip; (Endless Mode)</button>
+        <button id="sc-endless" class="btn btn-primary">&#8734; Continue Endless Mode (Turn 61+)</button>
         <div class="sc-footer-right">
           <button id="sc-reset" class="btn">&#8634; Reset to 2026 Q1</button>
           <button id="sc-close" class="btn btn-ghost">Close</button>

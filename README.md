@@ -1,13 +1,13 @@
 # AutoPlanet: Sovereign Autonomous AI Economy Thought Experiment
 
 ## Mission
-Explore how AI and robotics could progressively replace human labor and coordination across a politically autonomous advanced economy (**United Kingdom archetype**, `UK SIC 2007`, 20 industries `A–T` + 7 factor markets, trading with other AI-driven sovereign regions via machine-to-machine protocols)—grounding every claim in real-world empirical data, six quantitative simulations, an academic working paper, and a playable Civilization-style interactive simulator.
+Explore how AI and robotics could progressively replace human labor and coordination across a politically autonomous advanced economy (**United Kingdom archetype**, `UK SIC 2007`, 20 industries `A–T` + 7 factor markets, trading with other AI-driven sovereign regions via machine-to-machine protocols)—grounding every claim in real-world empirical data, six quantitative simulations, a technical monograph, and a playable grand-strategy hex-grid simulator.
 
 ## Key Artifacts
 
 1. **Technical Report (Complete 20-Industry Monograph)**
    - Markdown: [reports/autoplanet_technical_report.md](reports/autoplanet_technical_report.md)
-2. **Playable Civilization-Style Interactive Simulator (`AutoPlanet Sim`)**
+2. **Playable Grand-Strategy Hex-Grid Simulator (`AutoPlanet Sim`)**
    - Launch in browser: [app/autoplanet_sim/index.html](app/autoplanet_sim/index.html)
    - Documentation: [app/autoplanet_sim/README.md](app/autoplanet_sim/README.md)
 3. **Traceable Experiment Logs & Task Taxonomy**
@@ -24,7 +24,7 @@ Explore how AI and robotics could progressively replace human labor and coordina
 - **Sim 6 (`simulations/sim06_authenticity_legitimacy/`)**: 15-year Voluntary Human-Authenticity Economy (`SIC I, P, Q, R, S, T`), Proof-of-Humanity (`5×` Chess Paradox multiplier), Unpaid Care Dividend, and Sovereign Democratic Legitimacy (`SIC O`).
 
 ## Directory Layout
-- `app/autoplanet_sim/` — Playable Civilization-style hex-grid browser simulator uniting Sims 1–6.
+- `app/autoplanet_sim/` — Playable grand-strategy hex-grid browser simulator across 10 sovereign nations.
 - `reports/` — Technical report (`autoplanet_technical_report.md`; LaTeX/PDF build outputs are git-ignored).
 - `simulations/` — Python source code, CSV/JSON datasets, and SVG visualizations for Simulations 1–6.
 - `docs/` & `data/` — UK economic taxonomy, automation history, 50-task index, macro-fiscal, ownership, and authenticity/sovereignty analyses.
