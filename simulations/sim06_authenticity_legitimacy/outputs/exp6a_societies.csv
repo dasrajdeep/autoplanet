@@ -1,0 +1,6 @@
+id,name,yr15_rcls_97,yr15_ess_and_stewards_pct,yr15_voluntary_auth_pct,yr15_total_human_active_pct,yr15_auth_gdp_share_pct,yr15_unpaid_care_idx,yr15_gini,yr15_democratic_leverage,yr15_annual_crisis_risk_pct,cum_15y_sovereign_crisis_prob_pct,yr15_legitimacy_score
+laissez_faire_oligarchy,1. Laissez-Faire Techno-Oligarchy,26.8,2.9,0.0,2.9,0.0,118.0,0.8,17.6,36.8,94.7,13.2
+paternalistic_state_ai,2. Paternalistic State AI Welfare (Revocable Stipend),93.4,3.8,2.7,6.5,2.6,138.6,0.386,31.6,13.5,70.5,56.2
+zero_human_technocracy,3. 0%-Human Autonomous Technocracy (No Human Stewards),95.0,0.0,2.0,2.0,2.0,136.5,0.451,17.6,27.8,91.6,43.7
+hybrid_passive_consumer,4. Three-Layer Hybrid — Passive Consumption (No PoH/Civic),125.4,4.0,3.2,7.2,3.1,146.6,0.511,55.1,7.8,51.5,68.3
+constitutional_ai_republic,5. Constitutional Human-Centered AI Republic (Full Optimum),125.4,4.5,13.7,18.2,13.6,158.8,0.315,90.1,1.5,16.8,91.7

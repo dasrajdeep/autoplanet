@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="80" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Simulation 5C: LVT Phase-In Speed vs. Minimum UK Bank CET1 Ratio</text>
+<text x="80" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Under Three-Layer Hybrid (9% GDP LVT) | Proving why fiscal policy requires a financial bridge</text>
+<line x1="80" y1="468.0" x2="904" y2="468.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="472.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">4%</text>
+<line x1="80" y1="390.0" x2="904" y2="390.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="394.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">6%</text>
+<line x1="80" y1="312.0" x2="904" y2="312.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="316.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">9%</text>
+<line x1="80" y1="234.0" x2="904" y2="234.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="238.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">11%</text>
+<line x1="80" y1="156.0" x2="904" y2="156.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="160.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">14%</text>
+<line x1="80" y1="78.0" x2="904" y2="78.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="82.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">16%</text>
+<line x1="80.0" y1="78" x2="80.0" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="80.0" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">1</text>
+<line x1="244.8" y1="78" x2="244.8" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="244.8" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">3.8</text>
+<line x1="409.6" y1="78" x2="409.6" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="409.6" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">6.6</text>
+<line x1="574.4" y1="78" x2="574.4" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="574.4" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">9.4</text>
+<line x1="739.2" y1="78" x2="739.2" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="739.2" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">12.2</text>
+<line x1="904.0" y1="78" x2="904.0" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="904.0" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">15</text>
+<rect x="80" y="78" width="824" height="390" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="492.0" y="522" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Residential LVT Phase-In Duration (Years)</text>
+<text x="24" y="273.0" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" transform="rotate(-90 24 273.0)">Minimum UK Bank CET1 Ratio Over 15 Years (%)</text>
+<line x1="80" y1="256.8" x2="904" y2="256.8" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="898" y="250.8" text-anchor="end" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11">BoE Regulatory Buffer (10.5%)</text>
+<line x1="80" y1="370.5" x2="904" y2="370.5" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="898" y="364.5" text-anchor="end" fill="#ef4444" font-family="Segoe UI, Arial, sans-serif" font-size="11">Insolvency Threshold (7.0%)</text>
+<path d="M 80.0 149.2 L 138.9 149.2 L 197.7 149.2 L 315.4 148.8 L 492.0 148.5 L 727.4 145.6 L 904.0 138.4" fill="none" stroke="#10b981" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80.0" cy="149.2" r="3.6" fill="#10b981"/>
+<circle cx="138.9" cy="149.2" r="3.6" fill="#10b981"/>
+<circle cx="197.7" cy="149.2" r="3.6" fill="#10b981"/>
+<circle cx="315.4" cy="148.8" r="3.6" fill="#10b981"/>
+<circle cx="492.0" cy="148.5" r="3.6" fill="#10b981"/>
+<circle cx="727.4" cy="145.6" r="3.6" fill="#10b981"/>
+<circle cx="904.0" cy="138.4" r="3.6" fill="#10b981"/>
+<path d="M 80.0 376.0 L 138.9 360.8 L 197.7 345.5 L 315.4 313.9 L 492.0 289.2 L 727.4 262.0 L 904.0 234.7" fill="none" stroke="#f43f5e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80.0" cy="376.0" r="3.6" fill="#f43f5e"/>
+<circle cx="138.9" cy="360.8" r="3.6" fill="#f43f5e"/>
+<circle cx="197.7" cy="345.5" r="3.6" fill="#f43f5e"/>
+<circle cx="315.4" cy="313.9" r="3.6" fill="#f43f5e"/>
+<circle cx="492.0" cy="289.2" r="3.6" fill="#f43f5e"/>
+<circle cx="727.4" cy="262.0" r="3.6" fill="#f43f5e"/>
+<circle cx="904.0" cy="234.7" r="3.6" fill="#f43f5e"/>
+<line x1="94" y1="96" x2="116" y2="96" stroke="#10b981" stroke-width="3"/>
+<text x="122" y="100" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8">Bridged (LVT Equity Deferral + Dividend Refi Mandate)</text>
+<line x1="94" y1="116" x2="116" y2="116" stroke="#f43f5e" stroke-width="3"/>
+<text x="122" y="120" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8">Unbridged (Immediate Cash LVT + Legacy Wage Refi Rules)</text>
+</svg>

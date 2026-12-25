@@ -1,0 +1,226 @@
+{
+  "exp3a": {
+    "laissez_faire": {
+      "policy_id": "laissez_faire",
+      "policy_name": "1. Laissez-Faire (Legacy Tax System)",
+      "yr15_real_gdp": 107.65420007376581,
+      "yr15_net_gdp": 87.84582726019289,
+      "yr15_rcls_97": 26.81449956182609,
+      "min_rcls_97": 26.81449956182609,
+      "yr15_debt_to_gdp": 207.66251252549077,
+      "peak_gilt_yield": 9.369429681380812,
+      "yr15_capital_index": 136.00282870812043,
+      "yr15_elite_retention": 79.77676584794939,
+      "yr15_price_repro": 62.75816221740331,
+      "yr15_price_scarce": 147.05580853801266,
+      "yr15_cpi": 94.79126781923486,
+      "yr15_total_transfers_gdp": 10.081726807423596,
+      "yr15_swf_equity_pct": 2.0,
+      "gilt_crisis": true
+    },
+    "naive_ai_tax": {
+      "policy_id": "naive_ai_tax",
+      "policy_name": "2. Naive High AI/Corp Profit Tax -> UBI",
+      "yr15_real_gdp": 58.841650488001136,
+      "yr15_net_gdp": 48.01478679820893,
+      "yr15_rcls_97": 80.15079753409839,
+      "min_rcls_97": 79.71137844421587,
+      "yr15_debt_to_gdp": 616.5030521635338,
+      "peak_gilt_yield": 16.81198300772505,
+      "yr15_capital_index": 32.085835550470314,
+      "yr15_elite_retention": 63.345388099408275,
+      "yr15_price_repro": 62.75816221740331,
+      "yr15_price_scarce": 148.13965297514792,
+      "yr15_cpi": 95.20312870534626,
+      "yr15_total_transfers_gdp": 56.36232849769943,
+      "yr15_swf_equity_pct": 2.0,
+      "gilt_crisis": true
+    },
+    "immobile_tax_only": {
+      "policy_id": "immobile_tax_only",
+      "policy_name": "3. Immobile Taxes Only (LVT+Tolls+DestVAT)",
+      "yr15_real_gdp": 123.91176510820813,
+      "yr15_net_gdp": 101.11200032829784,
+      "yr15_rcls_97": 59.96646265447569,
+      "min_rcls_97": 59.724105018034365,
+      "yr15_debt_to_gdp": 109.1940863371772,
+      "peak_gilt_yield": 4.15,
+      "yr15_capital_index": 153.03744406633294,
+      "yr15_elite_retention": 100.0,
+      "yr15_price_repro": 63.24706716690641,
+      "yr15_price_scarce": 128.392,
+      "yr15_cpi": 88.00214164348196,
+      "yr15_total_transfers_gdp": 20.458299230869674,
+      "yr15_swf_equity_pct": 2.0,
+      "gilt_crisis": false
+    },
+    "three_layer_hybrid": {
+      "policy_id": "three_layer_hybrid",
+      "policy_name": "4. Three-Layer Hybrid (Immobile+SWF+Commons)",
+      "yr15_real_gdp": 149.65857523416656,
+      "yr15_net_gdp": 122.12139739107991,
+      "yr15_rcls_97": 125.39301500793071,
+      "min_rcls_97": 103.77959551773827,
+      "yr15_debt_to_gdp": 91.96111964424455,
+      "peak_gilt_yield": 4.15,
+      "yr15_capital_index": 153.03744406633294,
+      "yr15_elite_retention": 100.0,
+      "yr15_price_repro": 62.75816221740331,
+      "yr15_price_scarce": 119.83513512452764,
+      "yr15_cpi": 84.44741192211056,
+      "yr15_total_transfers_gdp": 32.90999116715431,
+      "yr15_swf_equity_pct": 40.0,
+      "gilt_crisis": false
+    },
+    "state_command_ai": {
+      "policy_id": "state_command_ai",
+      "policy_name": "5. State-Owned Command AI Economy",
+      "yr15_real_gdp": 79.63582534196713,
+      "yr15_net_gdp": 64.98283347904518,
+      "yr15_rcls_97": 93.3739967940947,
+      "min_rcls_97": 93.3739967940947,
+      "yr15_debt_to_gdp": 158.79917611274126,
+      "peak_gilt_yield": 5.015790370810125,
+      "yr15_capital_index": 107.93330681775038,
+      "yr15_elite_retention": 92.416287192981,
+      "yr15_price_repro": 66.40162575458626,
+      "yr15_price_scarce": 119.70392820175475,
+      "yr15_cpi": 86.65650068451029,
+      "yr15_total_transfers_gdp": 44.54780435912079,
+      "yr15_swf_equity_pct": 2.0,
+      "gilt_crisis": false
+    }
+  },
+  "exp3b_timing": [
+    {
+      "swf_start_year": 0,
+      "yr15_swf_equity_pct": 40.0,
+      "yr15_real_gdp": 149.65857523416656,
+      "yr15_rcls_97": 125.39301500793071,
+      "yr15_debt_to_gdp": 91.96111964424455,
+      "peak_gilt_yield": 4.15
+    },
+    {
+      "swf_start_year": 3,
+      "yr15_swf_equity_pct": 22.42711777128414,
+      "yr15_real_gdp": 136.44209896263965,
+      "yr15_rcls_97": 88.63364486117888,
+      "yr15_debt_to_gdp": 99.9875327692417,
+      "peak_gilt_yield": 4.15
+    },
+    {
+      "swf_start_year": 6,
+      "yr15_swf_equity_pct": 14.362446176357189,
+      "yr15_real_gdp": 130.67688728397013,
+      "yr15_rcls_97": 71.09515226506967,
+      "yr15_debt_to_gdp": 103.91744640606528,
+      "peak_gilt_yield": 4.15
+    },
+    {
+      "swf_start_year": 9,
+      "yr15_swf_equity_pct": 8.84167219090334,
+      "yr15_real_gdp": 126.7588761707094,
+      "yr15_rcls_97": 59.04484736035187,
+      "yr15_debt_to_gdp": 106.81224355192332,
+      "peak_gilt_yield": 4.15
+    },
+    {
+      "swf_start_year": 12,
+      "yr15_swf_equity_pct": 5.227754694102044,
+      "yr15_real_gdp": 124.4314256260349,
+      "yr15_rcls_97": 51.252206593882,
+      "yr15_debt_to_gdp": 108.69418158133195,
+      "peak_gilt_yield": 4.15
+    }
+  ],
+  "exp3c_brain_drain": [
+    {
+      "elite_tax_pct": 15,
+      "yr15_elite_retention": 100.0,
+      "yr15_real_gdp": 149.2270284309141,
+      "yr15_rcls_97": 120.8638819079286,
+      "yr15_price_scarce": 119.7181081237139,
+      "yr15_debt_to_gdp": 92.2037260691442
+    },
+    {
+      "elite_tax_pct": 20,
+      "yr15_elite_retention": 100.0,
+      "yr15_real_gdp": 149.4429413189711,
+      "yr15_rcls_97": 123.12592803300959,
+      "yr15_price_scarce": 119.77656713094507,
+      "yr15_debt_to_gdp": 92.08231122979839
+    },
+    {
+      "elite_tax_pct": 25,
+      "yr15_elite_retention": 100.0,
+      "yr15_real_gdp": 149.65857523416656,
+      "yr15_rcls_97": 125.39301500793071,
+      "yr15_price_scarce": 119.83513512452764,
+      "yr15_debt_to_gdp": 91.96111964424455
+    },
+    {
+      "elite_tax_pct": 30,
+      "yr15_elite_retention": 94.94419146198734,
+      "yr15_real_gdp": 149.342013251988,
+      "yr15_rcls_97": 126.29872055118685,
+      "yr15_price_scarce": 121.06107230707424,
+      "yr15_debt_to_gdp": 92.12851521491743
+    },
+    {
+      "elite_tax_pct": 35,
+      "yr15_elite_retention": 88.62443078947153,
+      "yr15_real_gdp": 148.87663260331811,
+      "yr15_rcls_97": 126.66359816232577,
+      "yr15_price_scarce": 122.5743168656404,
+      "yr15_debt_to_gdp": 92.37834511526532
+    },
+    {
+      "elite_tax_pct": 40,
+      "yr15_elite_retention": 82.3046701169557,
+      "yr15_real_gdp": 147.13744366318866,
+      "yr15_rcls_97": 126.27065142855145,
+      "yr15_price_scarce": 123.99465116372647,
+      "yr15_debt_to_gdp": 93.39402895405688
+    },
+    {
+      "elite_tax_pct": 45,
+      "yr15_elite_retention": 75.98490944443992,
+      "yr15_real_gdp": 143.8450411212626,
+      "yr15_rcls_97": 125.00175346530118,
+      "yr15_price_scarce": 125.30472383607865,
+      "yr15_debt_to_gdp": 95.31316959455137
+    },
+    {
+      "elite_tax_pct": 50,
+      "yr15_elite_retention": 69.66514877192407,
+      "yr15_real_gdp": 140.55683562962443,
+      "yr15_rcls_97": 123.52766442470804,
+      "yr15_price_scarce": 126.61366551367492,
+      "yr15_debt_to_gdp": 97.27505079480983
+    },
+    {
+      "elite_tax_pct": 55,
+      "yr15_elite_retention": 63.345388099408275,
+      "yr15_real_gdp": 137.25894959525374,
+      "yr15_rcls_97": 121.85504553447353,
+      "yr15_price_scarce": 127.92053291111407,
+      "yr15_debt_to_gdp": 99.31591956495419
+    },
+    {
+      "elite_tax_pct": 60,
+      "yr15_elite_retention": 57.02562742689244,
+      "yr15_real_gdp": 133.95251844194374,
+      "yr15_rcls_97": 119.99905707163315,
+      "yr15_price_scarce": 129.22558970773332,
+      "yr15_debt_to_gdp": 101.45002368911979
+    },
+    {
+      "elite_tax_pct": 70,
+      "yr15_elite_retention": 44.386106081860824,
+      "yr15_real_gdp": 121.63244127141138,
+      "yr15_rcls_97": 113.28037694096109,
+      "yr15_price_scarce": 131.44499172417255,
+      "yr15_debt_to_gdp": 110.8453241199915
+    }
+  ]
+}

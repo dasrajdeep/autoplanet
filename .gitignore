@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary build / browser artifacts
+reports/_chrome_tmp/
+reports/*_print.html
+reports/test_probe.pdf
+
+# LaTeX / PDF paper build artifacts (keep Markdown report tracked only)
+reports/*.pdf
+reports/*.tex
+reports/figures/
+reports/build_pdf_and_figures.py
+
+# LaTeX intermediate files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

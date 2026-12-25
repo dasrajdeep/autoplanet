@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="80" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="17.5" font-weight="700">Simulation 6C: Solving the 'No Taxation Without Representation' Inversion</text>
+<text x="80" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.2">Payroll-tax leverage drops 56% -> 5%; restoring Democratic Bargaining Power via Inalienable Citizen SWF</text>
+<line x1="80" y1="468.0" x2="904" y2="468.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="472.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">0</text>
+<line x1="80" y1="390.0" x2="904" y2="390.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="394.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">20</text>
+<line x1="80" y1="312.0" x2="904" y2="312.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="316.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">40</text>
+<line x1="80" y1="234.0" x2="904" y2="234.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="238.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">60</text>
+<line x1="80" y1="156.0" x2="904" y2="156.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="160.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">80</text>
+<line x1="80" y1="78.0" x2="904" y2="78.0" stroke="#1e293b" stroke-width="1"/>
+<text x="70" y="82.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">100</text>
+<line x1="80.0" y1="78" x2="80.0" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="80.0" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">0</text>
+<line x1="244.8" y1="78" x2="244.8" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="244.8" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">20</text>
+<line x1="409.6" y1="78" x2="409.6" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="409.6" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">40</text>
+<line x1="574.4" y1="78" x2="574.4" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="574.4" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">60</text>
+<line x1="739.2" y1="78" x2="739.2" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="739.2" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">80</text>
+<line x1="904.0" y1="78" x2="904.0" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="904.0" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">100</text>
+<rect x="80" y="78" width="824" height="390" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="492.0" y="522" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Inalienable Individual Citizen SWF Ownership (%)</text>
+<text x="24" y="273.0" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" transform="rotate(-90 24 273.0)">Year-15 Democratic Bargaining Power (0-100)</text>
+<line x1="80" y1="187.2" x2="904" y2="187.2" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="898" y="181.2" text-anchor="end" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11">2026 Payroll-Tax Democratic Baseline (72)</text>
+<line x1="80" y1="312.0" x2="904" y2="312.0" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="898" y="306.0" text-anchor="end" fill="#ef4444" font-family="Segoe UI, Arial, sans-serif" font-size="11">Oligarchic / Technocratic Capture Zone (<40)</text>
+<path d="M 80.0 250.0 L 244.8 221.9 L 409.6 193.8 L 574.4 165.8 L 739.2 137.7 L 904.0 109.6" fill="none" stroke="#10b981" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80.0" cy="250.0" r="3.6" fill="#10b981"/>
+<circle cx="244.8" cy="221.9" r="3.6" fill="#10b981"/>
+<circle cx="409.6" cy="193.8" r="3.6" fill="#10b981"/>
+<circle cx="574.4" cy="165.8" r="3.6" fill="#10b981"/>
+<circle cx="739.2" cy="137.7" r="3.6" fill="#10b981"/>
+<circle cx="904.0" cy="109.6" r="3.6" fill="#10b981"/>
+<path d="M 80.0 331.9 L 244.8 303.8 L 409.6 275.7 L 574.4 247.7 L 739.2 219.6 L 904.0 191.5" fill="none" stroke="#f43f5e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80.0" cy="331.9" r="3.6" fill="#f43f5e"/>
+<circle cx="244.8" cy="303.8" r="3.6" fill="#f43f5e"/>
+<circle cx="409.6" cy="275.7" r="3.6" fill="#f43f5e"/>
+<circle cx="574.4" cy="247.7" r="3.6" fill="#f43f5e"/>
+<circle cx="739.2" cy="219.6" r="3.6" fill="#f43f5e"/>
+<circle cx="904.0" cy="191.5" r="3.6" fill="#f43f5e"/>
+<line x1="94" y1="96" x2="116" y2="96" stroke="#10b981" stroke-width="3"/>
+<text x="122" y="100" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6">With Binding Constitutional Citizen Assembly (90%)</text>
+<line x1="94" y1="116" x2="116" y2="116" stroke="#f43f5e" stroke-width="3"/>
+<text x="122" y="120" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6">With Weak Legacy Parliamentary Oversight (15%)</text>
+</svg>

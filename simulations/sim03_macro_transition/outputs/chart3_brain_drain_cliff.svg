@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="82" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Simulation 3C: The 3% Elite Crew Brain-Drain Paradox (Sim 1 MRO Coupling)</text>
+<text x="82" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Taxing the scarce 3% human MRO/care crew above rival AI regions (20%) triggers emigration & GDP loss</text>
+<line x1="82" y1="468.0" x2="904" y2="468.0" stroke="#1e293b" stroke-width="1"/>
+<text x="72" y="472.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">20</text>
+<line x1="82" y1="390.0" x2="904" y2="390.0" stroke="#1e293b" stroke-width="1"/>
+<text x="72" y="394.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">46</text>
+<line x1="82" y1="312.0" x2="904" y2="312.0" stroke="#1e293b" stroke-width="1"/>
+<text x="72" y="316.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">72</text>
+<line x1="82" y1="234.0" x2="904" y2="234.0" stroke="#1e293b" stroke-width="1"/>
+<text x="72" y="238.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">98</text>
+<line x1="82" y1="156.0" x2="904" y2="156.0" stroke="#1e293b" stroke-width="1"/>
+<text x="72" y="160.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">124</text>
+<line x1="82" y1="78.0" x2="904" y2="78.0" stroke="#1e293b" stroke-width="1"/>
+<text x="72" y="82.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">150</text>
+<line x1="82.0" y1="78" x2="82.0" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="82.0" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">15</text>
+<line x1="246.4" y1="78" x2="246.4" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="246.4" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">26</text>
+<line x1="410.8" y1="78" x2="410.8" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="410.8" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">37</text>
+<line x1="575.2" y1="78" x2="575.2" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="575.2" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">48</text>
+<line x1="739.6" y1="78" x2="739.6" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="739.6" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">59</text>
+<line x1="904.0" y1="78" x2="904.0" y2="468" stroke="#1e293b" stroke-width="1"/>
+<text x="904.0" y="490" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">70</text>
+<rect x="82" y="78" width="822" height="390" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="493.0" y="522" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Effective Tax Rate on 3% Human Crew (%)</text>
+<text x="24" y="273.0" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" transform="rotate(-90 24 273.0)">Year-15 Index (GDP & 97% Living Standard, 2026 = 100)</text>
+<line x1="82" y1="228.0" x2="904" y2="228.0" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="898" y="222.0" text-anchor="end" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11">2026 Baseline (100)</text>
+<path d="M 82.0 80.3 L 156.7 79.7 L 231.5 79.0 L 306.2 80.0 L 380.9 81.4 L 455.6 86.6 L 530.4 96.5 L 605.1 106.3 L 679.8 116.2 L 754.5 126.1 L 904.0 163.1" fill="none" stroke="#38bdf8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.0" cy="80.3" r="3.8" fill="#38bdf8"/>
+<circle cx="156.7" cy="79.7" r="3.8" fill="#38bdf8"/>
+<circle cx="231.5" cy="79.0" r="3.8" fill="#38bdf8"/>
+<circle cx="306.2" cy="80.0" r="3.8" fill="#38bdf8"/>
+<circle cx="380.9" cy="81.4" r="3.8" fill="#38bdf8"/>
+<circle cx="455.6" cy="86.6" r="3.8" fill="#38bdf8"/>
+<circle cx="530.4" cy="96.5" r="3.8" fill="#38bdf8"/>
+<circle cx="605.1" cy="106.3" r="3.8" fill="#38bdf8"/>
+<circle cx="679.8" cy="116.2" r="3.8" fill="#38bdf8"/>
+<circle cx="754.5" cy="126.1" r="3.8" fill="#38bdf8"/>
+<circle cx="904.0" cy="163.1" r="3.8" fill="#38bdf8"/>
+<path d="M 82.0 165.4 L 156.7 158.6 L 231.5 151.8 L 306.2 149.1 L 380.9 148.0 L 455.6 149.2 L 530.4 153.0 L 605.1 157.4 L 679.8 162.4 L 754.5 168.0 L 904.0 188.2" fill="none" stroke="#10b981" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.0" cy="165.4" r="3.8" fill="#10b981"/>
+<circle cx="156.7" cy="158.6" r="3.8" fill="#10b981"/>
+<circle cx="231.5" cy="151.8" r="3.8" fill="#10b981"/>
+<circle cx="306.2" cy="149.1" r="3.8" fill="#10b981"/>
+<circle cx="380.9" cy="148.0" r="3.8" fill="#10b981"/>
+<circle cx="455.6" cy="149.2" r="3.8" fill="#10b981"/>
+<circle cx="530.4" cy="153.0" r="3.8" fill="#10b981"/>
+<circle cx="605.1" cy="157.4" r="3.8" fill="#10b981"/>
+<circle cx="679.8" cy="162.4" r="3.8" fill="#10b981"/>
+<circle cx="754.5" cy="168.0" r="3.8" fill="#10b981"/>
+<circle cx="904.0" cy="188.2" r="3.8" fill="#10b981"/>
+<path d="M 82.0 228.0 L 156.7 228.0 L 231.5 228.0 L 306.2 243.2 L 380.9 262.1 L 455.6 281.1 L 530.4 300.0 L 605.1 319.0 L 679.8 338.0 L 754.5 356.9 L 904.0 394.8" fill="none" stroke="#f43f5e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.0" cy="228.0" r="3.8" fill="#f43f5e"/>
+<circle cx="156.7" cy="228.0" r="3.8" fill="#f43f5e"/>
+<circle cx="231.5" cy="228.0" r="3.8" fill="#f43f5e"/>
+<circle cx="306.2" cy="243.2" r="3.8" fill="#f43f5e"/>
+<circle cx="380.9" cy="262.1" r="3.8" fill="#f43f5e"/>
+<circle cx="455.6" cy="281.1" r="3.8" fill="#f43f5e"/>
+<circle cx="530.4" cy="300.0" r="3.8" fill="#f43f5e"/>
+<circle cx="605.1" cy="319.0" r="3.8" fill="#f43f5e"/>
+<circle cx="679.8" cy="338.0" r="3.8" fill="#f43f5e"/>
+<circle cx="754.5" cy="356.9" r="3.8" fill="#f43f5e"/>
+<circle cx="904.0" cy="394.8" r="3.8" fill="#f43f5e"/>
+<line x1="96" y1="96" x2="118" y2="96" stroke="#38bdf8" stroke-width="3"/>
+<text x="124" y="100" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Year-15 Real GDP (2026 = 100)</text>
+<line x1="96" y1="116" x2="118" y2="116" stroke="#10b981" stroke-width="3"/>
+<text x="124" y="120" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">97% Real Citizen Living Standard (2026 = 100)</text>
+<line x1="96" y1="136" x2="118" y2="136" stroke="#f43f5e" stroke-width="3"/>
+<text x="124" y="140" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">3% Human Crew Retained (%)</text>
+</svg>

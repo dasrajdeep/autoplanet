@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="78" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Simulation 2B: Net Disposable GDP vs. Replacement Cost Multiplier (0% Humans)</text>
+<text x="78" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Greenfield Robot-Native @ Year 10 | Net GDP normalized to baseline human Net GDP (82.5% Gross)</text>
+<line x1="78" y1="448.0" x2="884" y2="448.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="452.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">0%</text>
+<line x1="78" y1="374.0" x2="884" y2="374.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="378.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">20%</text>
+<line x1="78" y1="300.0" x2="884" y2="300.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="304.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">40%</text>
+<line x1="78" y1="226.0" x2="884" y2="226.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="230.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">60%</text>
+<line x1="78" y1="152.0" x2="884" y2="152.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="156.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">80%</text>
+<line x1="78" y1="78.0" x2="884" y2="78.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="82.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">100%</text>
+<line x1="78.0" y1="78" x2="78.0" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="78.0" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">0.5</text>
+<line x1="239.2" y1="78" x2="239.2" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="239.2" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">1</text>
+<line x1="400.4" y1="78" x2="400.4" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="400.4" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">1.5</text>
+<line x1="561.6" y1="78" x2="561.6" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="561.6" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">2</text>
+<line x1="722.8" y1="78" x2="722.8" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="722.8" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">2.5</text>
+<line x1="884.0" y1="78" x2="884.0" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="884.0" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">3</text>
+<rect x="78" y="78" width="806" height="370" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="481.0" y="502" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Replacement Cost Scale (1.0x = Empirical 3.5-5x Repair Cost; 3.0x = 12-15x)</text>
+<text x="24" y="263.0" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" transform="rotate(-90 24 263.0)">Year-10 Net Disposable GDP (% of Baseline Net)</text>
+<line x1="78" y1="152.0" x2="884" y2="152.0" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="878" y="146.0" text-anchor="end" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11">80% Net Surplus Benchmark</text>
+<path d="M 78.0 150.3 L 239.2 214.2 L 400.4 276.7 L 561.6 338.8 L 722.8 400.0 L 884.0 442.1" fill="none" stroke="#f43f5e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.0" cy="150.3" r="3.6" fill="#f43f5e"/>
+<circle cx="239.2" cy="214.2" r="3.6" fill="#f43f5e"/>
+<circle cx="400.4" cy="276.7" r="3.6" fill="#f43f5e"/>
+<circle cx="561.6" cy="338.8" r="3.6" fill="#f43f5e"/>
+<circle cx="722.8" cy="400.0" r="3.6" fill="#f43f5e"/>
+<circle cx="884.0" cy="442.1" r="3.6" fill="#f43f5e"/>
+<path d="M 78.0 158.7 L 239.2 222.6 L 400.4 285.1 L 561.6 347.1 L 722.8 408.0 L 884.0 444.3" fill="none" stroke="#38bdf8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.0" cy="158.7" r="3.6" fill="#38bdf8"/>
+<circle cx="239.2" cy="222.6" r="3.6" fill="#38bdf8"/>
+<circle cx="400.4" cy="285.1" r="3.6" fill="#38bdf8"/>
+<circle cx="561.6" cy="347.1" r="3.6" fill="#38bdf8"/>
+<circle cx="722.8" cy="408.0" r="3.6" fill="#38bdf8"/>
+<circle cx="884.0" cy="444.3" r="3.6" fill="#38bdf8"/>
+<path d="M 78.0 167.9 L 239.2 231.8 L 400.4 294.2 L 561.6 356.2 L 722.8 416.4 L 884.0 446.0" fill="none" stroke="#10b981" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.0" cy="167.9" r="3.6" fill="#10b981"/>
+<circle cx="239.2" cy="231.8" r="3.6" fill="#10b981"/>
+<circle cx="400.4" cy="294.2" r="3.6" fill="#10b981"/>
+<circle cx="561.6" cy="356.2" r="3.6" fill="#10b981"/>
+<circle cx="722.8" cy="416.4" r="3.6" fill="#10b981"/>
+<circle cx="884.0" cy="446.0" r="3.6" fill="#10b981"/>
+<line x1="92" y1="96" x2="114" y2="96" stroke="#f43f5e" stroke-width="3"/>
+<text x="120" y="100" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">N+0% Standby Buffer</text>
+<line x1="92" y1="116" x2="114" y2="116" stroke="#38bdf8" stroke-width="3"/>
+<text x="120" y="120" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">N+12% Standby Buffer</text>
+<line x1="92" y1="136" x2="114" y2="136" stroke="#10b981" stroke-width="3"/>
+<text x="120" y="140" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">N+25% Standby Buffer</text>
+</svg>

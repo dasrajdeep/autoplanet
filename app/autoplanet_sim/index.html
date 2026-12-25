@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPlanet Sim — Sovereign AI Economy Hex-Grid Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP STRATEGIC HUD -->
+  <header class="hud-top">
+    <div class="brand">
+      <div class="brand-badge">AP</div>
+      <div>
+        <h1>AUTOPLANET SIM</h1>
+        <p class="subtitle" id="hud-subtitle">🇬🇧 United Kingdom &bull; Sovereign AI Economy Simulator</p>
+      </div>
+    </div>
+
+    <div class="hud-kpis">
+      <div class="kpi" id="kpi-date"><span class="lbl">Timeline</span><strong class="val">2026 Q1</strong><span class="sub">Turn 0 / 60</span></div>
+      <div class="kpi" id="kpi-gdp"><span class="lbl">Gross / Net GDP*</span><strong class="val">100.0 / 100.0%</strong><span class="sub">CapEx 17.5%</span></div>
+      <div class="kpi" id="kpi-rcls"><span class="lbl">97% Living Std</span><strong class="val">100.0</strong><span class="sub">Gini 0.350</span></div>
+      <div class="kpi" id="kpi-debt"><span class="lbl">Debt / Gilts</span><strong class="val">100.0%</strong><span class="sub">Yield 4.20%</span></div>
+      <div class="kpi" id="kpi-cet1"><span class="lbl">Bank CET1</span><strong class="val">15.1%</strong><span class="sub">NegEq 1.5%</span></div>
+      <div class="kpi" id="kpi-humans"><span class="lbl">Active Humans</span><strong class="val">100.0%</strong><span class="sub">MRO 7.3% | Auth 0%</span></div>
+      <div class="kpi" id="kpi-legit"><span class="lbl">Legitimacy</span><strong class="val">74.0</strong><span class="sub">DemLev 72.0</span></div>
+    </div>
+
+    <div class="sim-controls">
+      <button id="btn-play" class="btn btn-primary" title="Play / Pause">&#9654; Play</button>
+      <button id="btn-step" class="btn" title="Advance 1 Quarter">+1 Qtr</button>
+      <button id="btn-step4" class="btn" title="Advance 1 Year">+1 Yr</button>
+      <button id="btn-scorecard" class="btn" title="View Transition Scorecard">&#127942; Grade</button>
+      <button id="btn-guide" class="btn" title="How to Play &amp; Field Guide">? Guide</button>
+      <button id="btn-reset" class="btn btn-ghost" title="Reset to 2026 Q1">&#8634; Reset</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN STRATEGIC WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT SIDEBAR: NATION SELECTOR, PRESETS & SOVEREIGN POLICY LEVERS -->
+    <aside class="panel panel-left">
+      <section class="card nation-card">
+        <h2>Sovereign Nation (10 Archetypes)</h2>
+        <select id="ctrl-nation" class="nation-select">
+          <option value="uk" selected>🇬🇧 United Kingdom (Baseline)</option>
+          <option value="us">🇺🇸 United States (Frontier &amp; Reserve FX)</option>
+          <option value="no">🇳🇴 Norway (Day-1 SWF &amp; Hydro)</option>
+          <option value="jp">🇯🇵 Japan (Robotics &amp; 245% Debt)</option>
+          <option value="sg">🇸🇬 Singapore (Modular City-State)</option>
+          <option value="de">🇩🇪 Germany (Mittelstand &amp; GOES)</option>
+          <option value="tw">🇹🇼 Taiwan (88% Silicon Citadel)</option>
+          <option value="cn">🇨🇳 China (88% Rare Earth &amp; Scale)</option>
+          <option value="in">🇮🇳 India (55% APIs &amp; Greenfield)</option>
+          <option value="ae">🇦🇪 UAE (35% SWF &amp; Energy AI Hub)</option>
+        </select>
+        <p class="nation-tagline" id="nation-tagline">Post-Industrial Services Island &bull; Victorian Corridors &bull; 2&ndash;5 Yr Mortgages</p>
+        <div class="nation-badges" id="nation-badges"></div>
+      </section>
+
+      <section class="card">
+        <h2>Scenario Presets</h2>
+        <div class="preset-grid">
+          <button class="preset-btn active" data-preset="optimum">Constitutional AI Republic (Optimum)</button>
+          <button class="preset-btn" data-preset="mro_cliff">Drop-in 0% Humans (MRO Cliff)</button>
+          <button class="preset-btn" data-preset="greenfield_scrap">Greenfield 0% Scrap-and-Replace</button>
+          <button class="preset-btn" data-preset="naive_tax">Naive 60% AI Tax (Bond Crash)</button>
+          <button class="preset-btn" data-preset="fast_lvt">Fast LVT Without Bank Bridge</button>
+          <button class="preset-btn" data-preset="laissez_faire">Laissez-Faire Techno-Oligarchy</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>1. Physical &amp; Robotics</h2>
+        <div class="control-row">
+          <label>Target Production Automation <span id="val-auto">97%</span></label>
+          <input type="range" id="ctrl-auto" min="0" max="100" step="1" value="97" />
+        </div>
+        <div class="control-row">
+          <label>Infrastructure Architecture</label>
+          <select id="ctrl-infra">
+            <option value="legacy_sota">Tier 1: Legacy SOTA (Drop-in AI)</option>
+            <option value="modular_redesign" selected>Tier 2: Modular Redesign (Retrofit)</option>
+            <option value="greenfield_robot_native">Tier 3: Greenfield Robot-Native</option>
+            <option value="frontier_vla">Tier 4: Greenfield + Frontier VLA</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="ctrl-targeted" checked /> Targeted MRO Crew Allocation</label>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="ctrl-scrap" /> Automated Scrap-and-Replace (2.35&times; burn)</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Fiscal, SWF &amp; Banking</h2>
+        <div class="control-row">
+          <label>Corp / AI Profit Tax (Rivals 18%) <span id="val-corp">18%</span></label>
+          <input type="range" id="ctrl-corp" min="10" max="65" step="1" value="18" />
+        </div>
+        <div class="control-row">
+          <label>3% Elite Crew Tax (Rivals 20%) <span id="val-elite">25%</span></label>
+          <input type="range" id="ctrl-elite" min="15" max="70" step="1" value="25" />
+        </div>
+        <div class="control-row">
+          <label>Land Value Tax (% GDP) <span id="val-lvt">9%</span></label>
+          <input type="range" id="ctrl-lvt" min="0" max="12" step="1" value="9" />
+        </div>
+        <div class="control-row">
+          <label>Destination Protocol VAT <span id="val-vat">22%</span></label>
+          <input type="range" id="ctrl-vat" min="12" max="28" step="1" value="22" />
+        </div>
+        <div class="control-row">
+          <label>Inalienable Citizen SWF Target <span id="val-swf">95%</span></label>
+          <input type="range" id="ctrl-swf" min="0" max="100" step="5" value="95" />
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="ctrl-bridge" checked /> Managed Bank Bridge (LVT Deferral + Div Refi)</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Trade, Authenticity &amp; Sovereignty</h2>
+        <div class="control-row">
+          <label>Trade Settlement Protocol</label>
+          <select id="ctrl-protocol">
+            <option value="ai_clearinghouse_mwh_flop" selected>Multilateral Energy/Compute ATP (97% VAT)</option>
+            <option value="sovereign_fiat_fx">Sovereign Fiat + Floating FX (82% VAT)</option>
+            <option value="bilateral_barter_swaps">Fragmented Bilateral Barter Swaps</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label>Chokepoint Resilience Strategy</label>
+          <select id="ctrl-resilience">
+            <option value="jit_status_quo">JIT Status Quo (2&ndash;3 mo Reserve)</option>
+            <option value="strategic_stockpile_18m">Strategic 18-Mo Stockpile</option>
+            <option value="friendshoring_circular" selected>Friendshoring + Urban Recycling (12m)</option>
+            <option value="domestic_autarky_reshoring">Full Domestic Autarky (4&ndash;7 yr lag)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label>Proof-of-Humanity Provenance <span id="val-poh">90%</span></label>
+          <input type="range" id="ctrl-poh" min="0" max="100" step="5" value="90" />
+        </div>
+        <div class="control-row">
+          <label>Constitutional Assembly &amp; Brakes <span id="val-const">90%</span></label>
+          <input type="range" id="ctrl-const" min="0" max="100" step="5" value="90" />
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER STAGE: INTERACTIVE CIVILIZATION-STYLE HEX MAP + SHOCK INJECTOR -->
+    <section class="center-stage">
+      <div class="map-toolbar">
+        <div class="lens-group">
+          <span class="lbl">Map Lens:</span>
+          <button class="lens-btn active" data-lens="uptime">Uptime &amp; MRO</button>
+          <button class="lens-btn" data-lens="automation">AI Automation %</button>
+          <button class="lens-btn" data-lens="chokepoint">Chokepoint Risk</button>
+          <button class="lens-btn" data-lens="corridor">Corridor Sat.</button>
+        </div>
+        <div class="shock-group">
+          <span class="lbl">Inject Shock:</span>
+          <button class="btn btn-warn" id="shock-storm">&#9889; Storm Arwen</button>
+          <button class="btn btn-danger" id="shock-chips">&#128293; Chip Embargo</button>
+          <button class="btn btn-danger" id="shock-dual">&#9888; Dual Flashpoint</button>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <svg id="hex-map" viewBox="0 0 920 570" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="map-legend" id="map-legend">
+          <span><i class="dot green"></i>Healthy (&ge;85%)</span>
+          <span><i class="dot amber"></i>Strained (60&ndash;84%)</span>
+          <span><i class="dot red"></i>Critical (&lt;60%)</span>
+          <span><i class="dot cyan"></i>Active Trade Protocol Arc</span>
+        </div>
+      </div>
+
+      <!-- LIVE TELEMETRY CHARTS STRIP -->
+      <div class="charts-strip">
+        <div class="spark-card">
+          <div class="spark-hdr"><span>Real GDP &amp; Net GDP*</span><strong id="sp-gdp-val">100 / 100</strong></div>
+          <canvas id="chart-gdp" width="260" height="78"></canvas>
+        </div>
+        <div class="spark-card">
+          <div class="spark-hdr"><span>97% Living Std &amp; Legitimacy</span><strong id="sp-rcls-val">100 / 74</strong></div>
+          <canvas id="chart-rcls" width="260" height="78"></canvas>
+        </div>
+        <div class="spark-card">
+          <div class="spark-hdr"><span>Debt/GDP &amp; Bank CET1</span><strong id="sp-fin-val">100% / 15.1%</strong></div>
+          <canvas id="chart-fin" width="260" height="78"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: DISTRICT INSPECTOR, CHOKEPOINT RESERVES & EVENT LOG -->
+    <aside class="panel panel-right">
+      <section class="card inspector" id="tile-inspector">
+        <div class="insp-header">
+          <div>
+            <span class="sic-badge" id="insp-sic">SIC D</span>
+            <h2 id="insp-name">Offshore Wind &amp; HV Grid</h2>
+          </div>
+          <span class="status-pill green" id="insp-status">UP 100%</span>
+        </div>
+        <p class="insp-desc" id="insp-desc">Click any hex tile on the map to inspect its 4-task AI breakdown, MRO queue, and district controls.</p>
+
+        <div class="task-bars">
+          <div class="tbar"><span>OPS (Steady-State)</span><div class="bar"><div id="bar-ops" style="width:97%"></div></div><b id="num-ops">97%</b></div>
+          <div class="tbar"><span>COORD (AI Planning)</span><div class="bar"><div id="bar-coord" style="width:98%"></div></div><b id="num-coord">98%</b></div>
+          <div class="tbar"><span>MRO (Field Repair)</span><div class="bar"><div id="bar-mro" style="width:55%"></div></div><b id="num-mro">55%</b></div>
+        </div>
+
+        <div class="insp-metrics">
+          <div><span>GVA Weight</span><strong id="insp-gva">2.0%</strong></div>
+          <div><span>MRO Backlog</span><strong id="insp-backlog">0.0%</strong></div>
+          <div><span>Corridor Sat.</span><strong id="insp-corridor">0.0%</strong></div>
+          <div><span>Human Share</span><strong id="insp-human">100%</strong></div>
+        </div>
+
+        <div class="insp-actions">
+          <label>District Human Override <span id="insp-override-val">Auto</span></label>
+          <div class="override-btns">
+            <button class="mini-btn" id="btn-tile-auto">Follow Global</button>
+            <button class="mini-btn" id="btn-tile-boost">+Keep Humans</button>
+            <button class="mini-btn" id="btn-tile-zero">Force 0% H</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Chokepoint Reserves (Months Left)</h2>
+        <div class="chokepoint-list" id="chokepoint-list">
+          <div class="cp-row"><span>CHIPS (AI GPUs)</span><div class="bar"><div id="cp-CHIPS" style="width:70%"></div></div><b id="cpv-CHIPS">12.0m</b></div>
+          <div class="cp-row"><span>RARE EARTH (NdFeB)</span><div class="bar"><div id="cp-RARE_EARTH" style="width:70%"></div></div><b id="cpv-RARE_EARTH">12.0m</b></div>
+          <div class="cp-row"><span>GOES (Transformers)</span><div class="bar"><div id="cp-GOES" style="width:70%"></div></div><b id="cpv-GOES">12.0m</b></div>
+          <div class="cp-row"><span>APIS (NHS / Water)</span><div class="bar"><div id="cp-APIS" style="width:70%"></div></div><b id="cpv-APIS">12.0m</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Human Workforce Composition</h2>
+        <div class="workforce-stack" id="wf-stack">
+          <div class="wf-seg wf-mro" id="wf-mro" style="width:3%"></div>
+          <div class="wf-seg wf-sov" id="wf-sov" style="width:2%"></div>
+          <div class="wf-seg wf-auth" id="wf-auth" style="width:14%"></div>
+          <div class="wf-seg wf-leg" id="wf-leg" style="width:81%"></div>
+        </div>
+        <div class="wf-legend">
+          <span><i class="sw wf-mro"></i>MRO <b id="wft-mro">7.3%</b></span>
+          <span><i class="sw wf-sov"></i>Stewards <b id="wft-sov">1.5%</b></span>
+          <span><i class="sw wf-auth"></i>Auth <b id="wft-auth">0.0%</b></span>
+          <span><i class="sw wf-lib"></i>Liberated <b id="wft-lib">0.0%</b></span>
+        </div>
+      </section>
+
+      <section class="card feed-card">
+        <h2>Sovereign Dispatch Log</h2>
+        <div class="event-feed" id="event-feed"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- HOW TO PLAY / FIELD GUIDE MODAL -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-card guide-card">
+      <div class="sc-header">
+        <div class="sc-grade-badge guide-badge">?</div>
+        <div class="sc-title-block">
+          <span class="sc-eyebrow">AUTOPLANET SIM &bull; COMMANDER'S FIELD GUIDE</span>
+          <h2 id="guide-title">How to Play</h2>
+          <p class="sc-sub">Guide a sovereign nation from 2026 Q1 to 2041 Q1 (60 quarterly turns) through an AI economic transition without breaking any of the 5 sovereign pillars.</p>
+        </div>
+        <button id="guide-close-x" class="btn btn-ghost sc-x" title="Close">&times;</button>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-step">
+          <span class="gnum">1</span>
+          <div>
+            <h4>Pick a Nation &amp; Preset (Left Panel)</h4>
+            <p>Choose from <b>10 sovereign nations</b> (UK, USA, Norway, Japan, Singapore, Germany, Taiwan, China, India, UAE) and <b>6 starting policy presets</b>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="gnum">2</span>
+          <div>
+            <h4>Tune the 3 Policy Stacks (Left Panel)</h4>
+            <p>Balance <b>Physical Robotics</b> (Modular vs. Scrap-and-Replace), <b>Fiscal &amp; Banking</b> (Corp/LVT/VAT, Citizen SWF, Managed Bank Bridge), and <b>Trade &amp; Sovereignty</b> (ATP, Friendshoring, Proof-of-Humanity, Constitutional Assembly).</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="gnum">3</span>
+          <div>
+            <h4>Inspect &amp; Override Hexes (Center &amp; Right)</h4>
+            <p>Click any of the <b>18 hex districts</b> to view its <code>OPS / COORD / MRO</code> coverage and toggle <b>Per-District Human Overrides</b> (<code>+Keep Humans</code> or <code>Force 0% H</code>). Switch <b>Map Lenses</b> to spot MRO, chokepoint, or corridor bottlenecks.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="gnum">4</span>
+          <div>
+            <h4>Run Time, Inject Shocks &amp; Earn Grade S</h4>
+            <p>Press <b>&#9654; Play</b>, <b>+1 Qtr</b>, or <b>+1 Yr</b>. Trigger live <b>Weather/Seismic</b>, <b>Chip Embargo</b>, or <b>Dual Flashpoint</b> shocks mid-run. At <b>Turn 60 (2041 Q1)</b> your Scorecard grades all 5 layers&mdash;then click <b>Just One More Turn&hellip;</b> for Endless Mode.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-section">
+        <h3>Five Traps to Watch Out For</h3>
+        <div class="trap-list">
+          <div class="trap-item"><b>MRO Wall:</b> Dropping to 0% humans on Legacy SOTA triggers cascading Leontief blackouts.</div>
+          <div class="trap-item"><b>Scrap Tax &amp; Embargoes:</b> Automated Scrap-and-Replace burns <b>2.35&times;</b> hardware (~50% CapEx) and shatters under chip cutoffs (except Taiwan!).</div>
+          <div class="trap-item"><b>Sovereign Bond Crisis:</b> Taxing mobile AI profits far above rivals (18%) causes capital flight and sovereign bond spirals.</div>
+          <div class="trap-item"><b>Bank Insolvency Bomb:</b> Fast LVT without the <b>Managed Bank Bridge</b> breaches the <b>7.0% Bank CET1</b> floor in high-leverage mortgage economies (UK, China).</div>
+          <div class="trap-item"><b>Legitimacy Deficit:</b> Without Inalienable SWF, Proof-of-Humanity, and Constitutional Assembly, high GDP still yields oligarchy or low democratic leverage.</div>
+        </div>
+      </div>
+
+      <div class="sc-section">
+        <h3>Quick Experiments to Launch Now</h3>
+        <div class="exp-row">
+          <button class="btn exp-btn" data-exp="uk_lvt">🇬🇧 UK Fast-LVT Bank Bomb</button>
+          <button class="btn exp-btn" data-exp="tw_chips">🇹🇼 Taiwan vs. Chip Embargo</button>
+          <button class="btn exp-btn" data-exp="no_swf">🇳🇴 Norway Day-1 SWF</button>
+          <button class="btn exp-btn" data-exp="uk_cliff">🇬🇧 0%-Human MRO Cliff</button>
+        </div>
+      </div>
+
+      <div class="sc-footer">
+        <span class="guide-tip">Tip: Press <b>Esc</b> or click outside any dialog to close. Click <b>&#127942; Grade</b> anytime for a live audit.</span>
+        <button id="guide-close" class="btn btn-primary">Start Commanding</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2041 END-OF-TRANSITION SCORECARD MODAL -->
+  <div id="scorecard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <div class="modal-card">
+      <div class="sc-header">
+        <div class="sc-grade-badge" id="sc-grade">S</div>
+        <div class="sc-title-block">
+          <span class="sc-eyebrow" id="sc-eyebrow">2041 Q1 &bull; 15-YEAR TRANSITION COMPLETE (TURN 60)</span>
+          <h2 id="sc-title">Constitutional Human-Centered AI Republic</h2>
+          <p class="sc-sub" id="sc-subtitle">Overall Sovereign Score: 96 / 100 &bull; Target Optimum: 96 / 100</p>
+        </div>
+        <button id="sc-close-x" class="btn btn-ghost sc-x" title="Close">&times;</button>
+      </div>
+
+      <div class="sc-kpi-row" id="sc-kpi-row"></div>
+
+      <div class="sc-section">
+        <h3>Five Sovereign Pillars Audit</h3>
+        <div class="sc-layers" id="sc-layers"></div>
+      </div>
+
+      <div class="sc-section">
+        <h3>Diagnostic Verdict</h3>
+        <div class="sc-notes" id="sc-notes"></div>
+      </div>
+
+      <div class="sc-footer">
+        <button id="sc-endless" class="btn btn-primary">&#8734; Just One More Turn&hellip; (Endless Mode)</button>
+        <div class="sc-footer-right">
+          <button id="sc-reset" class="btn">&#8634; Reset to 2026 Q1</button>
+          <button id="sc-close" class="btn btn-ghost">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="nations.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

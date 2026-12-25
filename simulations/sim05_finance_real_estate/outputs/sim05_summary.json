@@ -1,0 +1,258 @@
+{
+  "exp5a": {
+    "laissez_faire_unmanaged": {
+      "id": "laissez_faire_unmanaged",
+      "name": "1. Laissez-Faire Unmanaged (Sim 3 Policy 1)",
+      "min_cet1_pct": -5.44,
+      "yr15_cet1_pct": -5.44,
+      "min_hpi": 44.4,
+      "yr15_hpi": 44.4,
+      "yr15_cre": 25.3,
+      "peak_neg_equity_pct": 67.2,
+      "peak_res_default_pct": 21.88,
+      "cum_res_loss_bn": 628.7,
+      "cum_cre_loss_bn": 120.6,
+      "cum_gilt_loss_bn": 63.6,
+      "total_bank_losses_bn": 907.3,
+      "peak_bailout_bn": 862.5,
+      "jubilee_cost_bn": 0.0,
+      "sovereign_intervention_pct_gdp": 31.4,
+      "banking_stress": true,
+      "banking_insolvency": true,
+      "ldi_crisis": true,
+      "yr15_db_funding_pct": 76.9,
+      "yr15_dc_inflow_bn": 6.6,
+      "yr15_insurance_mix": {
+        "legacy_motor_employer": 9.9,
+        "weather_property": 47.2,
+        "ai_cyber_systemic": 72.0
+      }
+    },
+    "naive_ai_tax_gilt_crash": {
+      "id": "naive_ai_tax_gilt_crash",
+      "name": "2. Naive 60% AI Tax (Gilt & LDI Meltdown)",
+      "min_cet1_pct": -5.2,
+      "yr15_cet1_pct": -5.2,
+      "min_hpi": 38.1,
+      "yr15_hpi": 38.1,
+      "yr15_cre": 25.1,
+      "peak_neg_equity_pct": 75.0,
+      "peak_res_default_pct": 16.5,
+      "cum_res_loss_bn": 572.2,
+      "cum_cre_loss_bn": 130.8,
+      "cum_gilt_loss_bn": 135.1,
+      "total_bank_losses_bn": 951.4,
+      "peak_bailout_bn": 875.8,
+      "jubilee_cost_bn": 0.0,
+      "sovereign_intervention_pct_gdp": 31.8,
+      "banking_stress": true,
+      "banking_insolvency": true,
+      "ldi_crisis": true,
+      "yr15_db_funding_pct": 41.0,
+      "yr15_dc_inflow_bn": 6.6,
+      "yr15_insurance_mix": {
+        "legacy_motor_employer": 9.9,
+        "weather_property": 47.2,
+        "ai_cyber_systemic": 72.0
+      }
+    },
+    "hybrid_fast_lvt_no_bridge": {
+      "id": "hybrid_fast_lvt_no_bridge",
+      "name": "3. Three-Layer Hybrid \u2014 Fast 3-Yr LVT (No Bank Bridge)",
+      "min_cet1_pct": 6.15,
+      "yr15_cet1_pct": 6.15,
+      "min_hpi": 68.0,
+      "yr15_hpi": 68.4,
+      "yr15_cre": 39.4,
+      "peak_neg_equity_pct": 32.6,
+      "peak_res_default_pct": 6.02,
+      "cum_res_loss_bn": 308.3,
+      "cum_cre_loss_bn": 102.1,
+      "cum_gilt_loss_bn": 4.0,
+      "total_bank_losses_bn": 499.0,
+      "peak_bailout_bn": 200.8,
+      "jubilee_cost_bn": 0.0,
+      "sovereign_intervention_pct_gdp": 7.3,
+      "banking_stress": true,
+      "banking_insolvency": true,
+      "ldi_crisis": false,
+      "yr15_db_funding_pct": 86.1,
+      "yr15_dc_inflow_bn": 6.6,
+      "yr15_insurance_mix": {
+        "legacy_motor_employer": 9.9,
+        "weather_property": 47.2,
+        "ai_cyber_systemic": 72.0
+      }
+    },
+    "hybrid_managed_transition": {
+      "id": "hybrid_managed_transition",
+      "name": "4. Three-Layer Hybrid \u2014 Managed Balance-Sheet Bridge",
+      "min_cet1_pct": 13.92,
+      "yr15_cet1_pct": 14.07,
+      "min_hpi": 87.8,
+      "yr15_hpi": 87.8,
+      "yr15_cre": 60.2,
+      "peak_neg_equity_pct": 10.0,
+      "peak_res_default_pct": 0.4,
+      "cum_res_loss_bn": 17.0,
+      "cum_cre_loss_bn": 64.0,
+      "cum_gilt_loss_bn": 1.3,
+      "total_bank_losses_bn": 167.0,
+      "peak_bailout_bn": 0.0,
+      "jubilee_cost_bn": 0.0,
+      "sovereign_intervention_pct_gdp": 0.0,
+      "banking_stress": false,
+      "banking_insolvency": false,
+      "ldi_crisis": false,
+      "yr15_db_funding_pct": 95.8,
+      "yr15_dc_inflow_bn": 6.6,
+      "yr15_insurance_mix": {
+        "legacy_motor_employer": 9.9,
+        "weather_property": 47.2,
+        "ai_cyber_systemic": 72.0
+      }
+    },
+    "sovereign_mortgage_jubilee": {
+      "id": "sovereign_mortgage_jubilee",
+      "name": "5. Sovereign Shared-Equity Mortgage Jubilee",
+      "min_cet1_pct": 13.72,
+      "yr15_cet1_pct": 13.84,
+      "min_hpi": 82.6,
+      "yr15_hpi": 82.6,
+      "yr15_cre": 57.0,
+      "peak_neg_equity_pct": 9.7,
+      "peak_res_default_pct": 0.4,
+      "cum_res_loss_bn": 13.7,
+      "cum_cre_loss_bn": 69.2,
+      "cum_gilt_loss_bn": 18.4,
+      "total_bank_losses_bn": 186.0,
+      "peak_bailout_bn": 0.0,
+      "jubilee_cost_bn": 341.0,
+      "sovereign_intervention_pct_gdp": 12.4,
+      "banking_stress": false,
+      "banking_insolvency": false,
+      "ldi_crisis": false,
+      "yr15_db_funding_pct": 97.2,
+      "yr15_dc_inflow_bn": 6.6,
+      "yr15_insurance_mix": {
+        "legacy_motor_employer": 9.9,
+        "weather_property": 47.2,
+        "ai_cyber_systemic": 72.0
+      }
+    }
+  },
+  "exp5b_lvt_phasein": [
+    {
+      "mode": "unbridged",
+      "lvt_phase_years": 1,
+      "min_cet1_pct": 6.83,
+      "peak_neg_equity_pct": 37.1,
+      "total_bank_losses_bn": 501.1,
+      "peak_bailout_bn": 163.5
+    },
+    {
+      "mode": "unbridged",
+      "lvt_phase_years": 2,
+      "min_cet1_pct": 7.3,
+      "peak_neg_equity_pct": 34.8,
+      "total_bank_losses_bn": 477.6,
+      "peak_bailout_bn": 141.5
+    },
+    {
+      "mode": "unbridged",
+      "lvt_phase_years": 3,
+      "min_cet1_pct": 7.77,
+      "peak_neg_equity_pct": 32.5,
+      "total_bank_losses_bn": 454.5,
+      "peak_bailout_bn": 119.6
+    },
+    {
+      "mode": "unbridged",
+      "lvt_phase_years": 5,
+      "min_cet1_pct": 8.74,
+      "peak_neg_equity_pct": 28.0,
+      "total_bank_losses_bn": 409.1,
+      "peak_bailout_bn": 75.6
+    },
+    {
+      "mode": "unbridged",
+      "lvt_phase_years": 8,
+      "min_cet1_pct": 9.5,
+      "peak_neg_equity_pct": 25.4,
+      "total_bank_losses_bn": 370.8,
+      "peak_bailout_bn": 42.4
+    },
+    {
+      "mode": "unbridged",
+      "lvt_phase_years": 12,
+      "min_cet1_pct": 10.34,
+      "peak_neg_equity_pct": 25.3,
+      "total_bank_losses_bn": 330.3,
+      "peak_bailout_bn": 7.0
+    },
+    {
+      "mode": "unbridged",
+      "lvt_phase_years": 15,
+      "min_cet1_pct": 11.18,
+      "peak_neg_equity_pct": 23.9,
+      "total_bank_losses_bn": 296.2,
+      "peak_bailout_bn": 0.0
+    },
+    {
+      "mode": "bridged",
+      "lvt_phase_years": 1,
+      "min_cet1_pct": 13.81,
+      "peak_neg_equity_pct": 11.3,
+      "total_bank_losses_bn": 172.0,
+      "peak_bailout_bn": 0.0
+    },
+    {
+      "mode": "bridged",
+      "lvt_phase_years": 2,
+      "min_cet1_pct": 13.81,
+      "peak_neg_equity_pct": 11.2,
+      "total_bank_losses_bn": 171.6,
+      "peak_bailout_bn": 0.0
+    },
+    {
+      "mode": "bridged",
+      "lvt_phase_years": 3,
+      "min_cet1_pct": 13.81,
+      "peak_neg_equity_pct": 11.1,
+      "total_bank_losses_bn": 171.1,
+      "peak_bailout_bn": 0.0
+    },
+    {
+      "mode": "bridged",
+      "lvt_phase_years": 5,
+      "min_cet1_pct": 13.82,
+      "peak_neg_equity_pct": 10.7,
+      "total_bank_losses_bn": 170.2,
+      "peak_bailout_bn": 0.0
+    },
+    {
+      "mode": "bridged",
+      "lvt_phase_years": 8,
+      "min_cet1_pct": 13.83,
+      "peak_neg_equity_pct": 10.2,
+      "total_bank_losses_bn": 168.8,
+      "peak_bailout_bn": 0.0
+    },
+    {
+      "mode": "bridged",
+      "lvt_phase_years": 12,
+      "min_cet1_pct": 13.92,
+      "peak_neg_equity_pct": 10.0,
+      "total_bank_losses_bn": 167.0,
+      "peak_bailout_bn": 0.0
+    },
+    {
+      "mode": "bridged",
+      "lvt_phase_years": 15,
+      "min_cet1_pct": 14.14,
+      "peak_neg_equity_pct": 9.5,
+      "total_bank_losses_bn": 165.7,
+      "peak_bailout_bn": 0.0
+    }
+  ]
+}

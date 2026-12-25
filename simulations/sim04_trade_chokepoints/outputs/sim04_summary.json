@@ -1,0 +1,307 @@
+{
+  "exp4a": [
+    {
+      "chokepoint": "CHIPS",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "trough_gross": 52.73,
+      "trough_drop_pp": 37.2,
+      "months_to_crisis_80": 12,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 88.8,
+      "trough_pillars": {
+        "digital": 54.6,
+        "energy": 89.5,
+        "robotics_mfg": 49.9,
+        "health_water": 84.3
+      }
+    },
+    {
+      "chokepoint": "CHIPS",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "trough_gross": 17.84,
+      "trough_drop_pp": 71.09,
+      "months_to_crisis_80": 5,
+      "months_to_collapse_50": 10,
+      "lost_gdp_pct_years": 155.9,
+      "trough_pillars": {
+        "digital": 7.8,
+        "energy": 76.2,
+        "robotics_mfg": 15.3,
+        "health_water": 66.6
+      }
+    },
+    {
+      "chokepoint": "RARE_EARTH",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "trough_gross": 69.13,
+      "trough_drop_pp": 20.8,
+      "months_to_crisis_80": 20,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 53.1,
+      "trough_pillars": {
+        "digital": 83.5,
+        "energy": 84.9,
+        "robotics_mfg": 59.7,
+        "health_water": 83.8
+      }
+    },
+    {
+      "chokepoint": "RARE_EARTH",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "trough_gross": 44.02,
+      "trough_drop_pp": 44.92,
+      "months_to_crisis_80": 8,
+      "months_to_collapse_50": 20,
+      "lost_gdp_pct_years": 104.6,
+      "trough_pillars": {
+        "digital": 61.1,
+        "energy": 62.4,
+        "robotics_mfg": 20.4,
+        "health_water": 62.0
+      }
+    },
+    {
+      "chokepoint": "GOES",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "trough_gross": 72.77,
+      "trough_drop_pp": 17.16,
+      "months_to_crisis_80": null,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 44.3,
+      "trough_pillars": {
+        "digital": 83.7,
+        "energy": 84.9,
+        "robotics_mfg": 74.9,
+        "health_water": 83.7
+      }
+    },
+    {
+      "chokepoint": "GOES",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "trough_gross": 48.79,
+      "trough_drop_pp": 40.14,
+      "months_to_crisis_80": 10,
+      "months_to_collapse_50": 23,
+      "lost_gdp_pct_years": 97.7,
+      "trough_pillars": {
+        "digital": 59.9,
+        "energy": 60.9,
+        "robotics_mfg": 44.7,
+        "health_water": 60.5
+      }
+    },
+    {
+      "chokepoint": "APIS",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "trough_gross": 60.24,
+      "trough_drop_pp": 29.69,
+      "months_to_crisis_80": 12,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 55.3,
+      "trough_pillars": {
+        "digital": 87.6,
+        "energy": 90.5,
+        "robotics_mfg": 65.6,
+        "health_water": 9.1
+      }
+    },
+    {
+      "chokepoint": "APIS",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "trough_gross": 59.57,
+      "trough_drop_pp": 29.36,
+      "months_to_crisis_80": 12,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 54.7,
+      "trough_pillars": {
+        "digital": 87.6,
+        "energy": 90.5,
+        "robotics_mfg": 65.6,
+        "health_water": 9.1
+      }
+    }
+  ],
+  "exp4b": [
+    {
+      "strategy_id": "jit_status_quo",
+      "strategy_name": "1. JIT Status Quo (2-3 mo Buffer, No Recycling)",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "peacetime_net_rel": 88.95,
+      "trough_gross": 28.99,
+      "trough_net_rel": 28.67,
+      "yr10_net_rel": 77.16,
+      "months_to_collapse_50": 14,
+      "lost_gdp_pct_years": 146.1,
+      "trough_pillars": {
+        "digital": 44.8,
+        "energy": 66.5,
+        "robotics_mfg": 24.1,
+        "health_water": 11.5
+      }
+    },
+    {
+      "strategy_id": "jit_status_quo",
+      "strategy_name": "1. JIT Status Quo (2-3 mo Buffer, No Recycling)",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "peacetime_net_rel": 60.47,
+      "trough_gross": 4.45,
+      "trough_net_rel": 3.02,
+      "yr10_net_rel": 56.77,
+      "months_to_collapse_50": 7,
+      "lost_gdp_pct_years": 218.6,
+      "trough_pillars": {
+        "digital": 8.2,
+        "energy": 36.9,
+        "robotics_mfg": 3.9,
+        "health_water": 6.3
+      }
+    },
+    {
+      "strategy_id": "strategic_stockpile_18m",
+      "strategy_name": "2. Strategic Stockpile (18-Month Reserve)",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "peacetime_net_rel": 87.42,
+      "trough_gross": 78.22,
+      "trough_net_rel": 76.04,
+      "yr10_net_rel": 86.74,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 14.9,
+      "trough_pillars": {
+        "digital": 90.7,
+        "energy": 96.7,
+        "robotics_mfg": 84.7,
+        "health_water": 79.6
+      }
+    },
+    {
+      "strategy_id": "strategic_stockpile_18m",
+      "strategy_name": "2. Strategic Stockpile (18-Month Reserve)",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "peacetime_net_rel": 58.96,
+      "trough_gross": 32.48,
+      "trough_net_rel": 21.53,
+      "yr10_net_rel": 57.52,
+      "months_to_collapse_50": 19,
+      "lost_gdp_pct_years": 100.3,
+      "trough_pillars": {
+        "digital": 38.3,
+        "energy": 68.4,
+        "robotics_mfg": 24.7,
+        "health_water": 52.6
+      }
+    },
+    {
+      "strategy_id": "friendshoring_circular",
+      "strategy_name": "3. Friendshoring + Circular Urban Recycling (12m Buf)",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "peacetime_net_rel": 86.55,
+      "trough_gross": 84.36,
+      "trough_net_rel": 81.19,
+      "yr10_net_rel": 86.37,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 5.9,
+      "trough_pillars": {
+        "digital": 96.6,
+        "energy": 98.4,
+        "robotics_mfg": 92.9,
+        "health_water": 87.1
+      }
+    },
+    {
+      "strategy_id": "friendshoring_circular",
+      "strategy_name": "3. Friendshoring + Circular Urban Recycling (12m Buf)",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "peacetime_net_rel": 58.1,
+      "trough_gross": 58.89,
+      "trough_net_rel": 38.48,
+      "yr10_net_rel": 57.99,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 45.0,
+      "trough_pillars": {
+        "digital": 66.0,
+        "energy": 91.4,
+        "robotics_mfg": 59.2,
+        "health_water": 77.8
+      }
+    },
+    {
+      "strategy_id": "domestic_autarky_reshoring",
+      "strategy_name": "4. Full Domestic Autarky Reshoring (4-7 yr Build)",
+      "arch": "modular_3pct_crew",
+      "peacetime_gross": 89.93,
+      "peacetime_net_rel": 81.54,
+      "trough_gross": 78.45,
+      "trough_net_rel": 71.7,
+      "yr10_net_rel": 84.8,
+      "months_to_collapse_50": null,
+      "lost_gdp_pct_years": 15.5,
+      "trough_pillars": {
+        "digital": 90.8,
+        "energy": 96.7,
+        "robotics_mfg": 84.9,
+        "health_water": 80.2
+      }
+    },
+    {
+      "strategy_id": "domestic_autarky_reshoring",
+      "strategy_name": "4. Full Domestic Autarky Reshoring (4-7 yr Build)",
+      "arch": "greenfield_0pct_scrap",
+      "peacetime_gross": 88.93,
+      "peacetime_net_rel": 53.14,
+      "trough_gross": 48.75,
+      "trough_net_rel": 29.49,
+      "yr10_net_rel": 56.87,
+      "months_to_collapse_50": 23,
+      "lost_gdp_pct_years": 64.6,
+      "trough_pillars": {
+        "digital": 54.0,
+        "energy": 88.1,
+        "robotics_mfg": 47.2,
+        "health_water": 69.5
+      }
+    }
+  ],
+  "exp4c": [
+    {
+      "protocol_id": "sovereign_fiat_fx",
+      "protocol_name": "A. Sovereign Fiat + Floating FX (Status Quo)",
+      "peacetime_net_rel": 86.12,
+      "trough_gross": 76.7,
+      "trough_net_rel": 73.82,
+      "dest_vat_captured_pct": 82.0,
+      "lost_gdp_pct_years": 13.7
+    },
+    {
+      "protocol_id": "ai_clearinghouse_mwh_flop",
+      "protocol_name": "B. Multilateral Energy/Compute Clearinghouse (ATP)",
+      "peacetime_net_rel": 86.55,
+      "trough_gross": 84.36,
+      "trough_net_rel": 81.19,
+      "dest_vat_captured_pct": 97.0,
+      "lost_gdp_pct_years": 5.9
+    },
+    {
+      "protocol_id": "bilateral_barter_swaps",
+      "protocol_name": "C. Fragmented Bilateral Barter / Offtake Swaps",
+      "peacetime_net_rel": 83.16,
+      "trough_gross": 79.35,
+      "trough_net_rel": 76.37,
+      "dest_vat_captured_pct": 92.0,
+      "lost_gdp_pct_years": 7.5
+    }
+  ]
+}

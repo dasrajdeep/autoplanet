@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="78" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Simulation 1A: 5-Year GDP Survival Under Uniform Human Withdrawal</text>
+<text x="78" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">UK-archetype economy (15-trial mean) | X-axis moves from 100% human workforce down to 0%</text>
+<line x1="78" y1="448.0" x2="864" y2="448.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="452.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">0%</text>
+<line x1="78" y1="374.0" x2="864" y2="374.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="378.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">20%</text>
+<line x1="78" y1="300.0" x2="864" y2="300.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="304.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">40%</text>
+<line x1="78" y1="226.0" x2="864" y2="226.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="230.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">60%</text>
+<line x1="78" y1="152.0" x2="864" y2="152.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="156.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">80%</text>
+<line x1="78" y1="78.0" x2="864" y2="78.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="82.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">100%</text>
+<line x1="864.0" y1="78" x2="864.0" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="864.0" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">0</text>
+<line x1="706.8" y1="78" x2="706.8" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="706.8" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">20</text>
+<line x1="549.6" y1="78" x2="549.6" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="549.6" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">40</text>
+<line x1="392.4" y1="78" x2="392.4" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="392.4" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">60</text>
+<line x1="235.2" y1="78" x2="235.2" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="235.2" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">80</text>
+<line x1="78.0" y1="78" x2="78.0" y2="448" stroke="#1e293b" stroke-width="1"/>
+<text x="78.0" y="470" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">100</text>
+<rect x="78" y="78" width="786" height="370" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="471.0" y="502" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Remaining Human Workforce (% of Baseline, Uniform Withdrawal)</text>
+<text x="24" y="263.0" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" transform="rotate(-90 24 263.0)">Year-5 Real GDP (% of Baseline)</text>
+<line x1="78" y1="115.0" x2="864" y2="115.0" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="858" y="109.0" text-anchor="end" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11">90% Stability Threshold</text>
+<line x1="78" y1="263.0" x2="864" y2="263.0" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="858" y="257.0" text-anchor="end" fill="#ef4444" font-family="Segoe UI, Arial, sans-serif" font-size="11">50% Systemic Collapse</text>
+<path d="M 78.0 78.5 L 274.5 78.8 L 471.0 80.1 L 588.9 137.9 L 667.5 345.9 L 706.8 383.4 L 746.1 407.1 L 785.4 424.9 L 824.7 436.0 L 848.3 440.5 L 864.0 442.8" fill="none" stroke="#f43f5e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.0" cy="78.5" r="3.6" fill="#f43f5e"/>
+<circle cx="274.5" cy="78.8" r="3.6" fill="#f43f5e"/>
+<circle cx="471.0" cy="80.1" r="3.6" fill="#f43f5e"/>
+<circle cx="588.9" cy="137.9" r="3.6" fill="#f43f5e"/>
+<circle cx="667.5" cy="345.9" r="3.6" fill="#f43f5e"/>
+<circle cx="706.8" cy="383.4" r="3.6" fill="#f43f5e"/>
+<circle cx="746.1" cy="407.1" r="3.6" fill="#f43f5e"/>
+<circle cx="785.4" cy="424.9" r="3.6" fill="#f43f5e"/>
+<circle cx="824.7" cy="436.0" r="3.6" fill="#f43f5e"/>
+<circle cx="848.3" cy="440.5" r="3.6" fill="#f43f5e"/>
+<circle cx="864.0" cy="442.8" r="3.6" fill="#f43f5e"/>
+<path d="M 78.0 78.2 L 274.5 78.3 L 471.0 78.5 L 588.9 78.9 L 667.5 79.9 L 706.8 96.0 L 746.1 237.3 L 785.4 343.0 L 824.7 395.2 L 848.3 417.0 L 864.0 427.2" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.0" cy="78.2" r="3.6" fill="#f59e0b"/>
+<circle cx="274.5" cy="78.3" r="3.6" fill="#f59e0b"/>
+<circle cx="471.0" cy="78.5" r="3.6" fill="#f59e0b"/>
+<circle cx="588.9" cy="78.9" r="3.6" fill="#f59e0b"/>
+<circle cx="667.5" cy="79.9" r="3.6" fill="#f59e0b"/>
+<circle cx="706.8" cy="96.0" r="3.6" fill="#f59e0b"/>
+<circle cx="746.1" cy="237.3" r="3.6" fill="#f59e0b"/>
+<circle cx="785.4" cy="343.0" r="3.6" fill="#f59e0b"/>
+<circle cx="824.7" cy="395.2" r="3.6" fill="#f59e0b"/>
+<circle cx="848.3" cy="417.0" r="3.6" fill="#f59e0b"/>
+<circle cx="864.0" cy="427.2" r="3.6" fill="#f59e0b"/>
+<path d="M 78.0 78.3 L 274.5 78.3 L 471.0 78.3 L 588.9 78.3 L 667.5 78.4 L 706.8 78.4 L 746.1 78.5 L 785.4 80.0 L 824.7 143.0 L 848.3 261.8 L 864.0 335.3" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.0" cy="78.3" r="3.6" fill="#10b981"/>
+<circle cx="274.5" cy="78.3" r="3.6" fill="#10b981"/>
+<circle cx="471.0" cy="78.3" r="3.6" fill="#10b981"/>
+<circle cx="588.9" cy="78.3" r="3.6" fill="#10b981"/>
+<circle cx="667.5" cy="78.4" r="3.6" fill="#10b981"/>
+<circle cx="706.8" cy="78.4" r="3.6" fill="#10b981"/>
+<circle cx="746.1" cy="78.5" r="3.6" fill="#10b981"/>
+<circle cx="785.4" cy="80.0" r="3.6" fill="#10b981"/>
+<circle cx="824.7" cy="143.0" r="3.6" fill="#10b981"/>
+<circle cx="848.3" cy="261.8" r="3.6" fill="#10b981"/>
+<circle cx="864.0" cy="335.3" r="3.6" fill="#10b981"/>
+<line x1="92" y1="96" x2="114" y2="96" stroke="#f43f5e" stroke-width="3"/>
+<text x="120" y="100" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Legacy SOTA (Drop-in AI)</text>
+<line x1="92" y1="116" x2="114" y2="116" stroke="#f59e0b" stroke-width="3"/>
+<text x="120" y="120" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Modular Redesign (Robot-Native)</text>
+<line x1="92" y1="136" x2="114" y2="136" stroke="#10b981" stroke-width="3"/>
+<text x="120" y="140" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Frontier VLA + Modular</text>
+</svg>

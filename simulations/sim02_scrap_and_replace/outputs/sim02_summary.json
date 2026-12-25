@@ -1,0 +1,444 @@
+{
+  "exp2a": {
+    "legacy_sota": {
+      "yr1_gross": 0.46732753533303456,
+      "yr5_gross": 0.02685732274783225,
+      "yr10_gross": 0.007479061450458836,
+      "yr10_net_rel": 0.0,
+      "capex_share": 2.1796455753830295,
+      "energy_tax": 0.00011924500000000003,
+      "collapse_prob": 1.0,
+      "median_collapse_day": 149.0,
+      "yr10_sectors": {
+        "energy": 2.9854588032550367e-06,
+        "water": 0.0,
+        "agri_mining": 0.0007603186581607434,
+        "manufacturing": 5.8073158655120235e-06,
+        "construction": 0.00022210674269416893,
+        "logistics": 0.00032581526679370304,
+        "digital_finance": 0.012319268273469125,
+        "public_care": 0.0001829254764791546
+      },
+      "yr10_bypass_pct": {
+        "energy": 1.0,
+        "water": 1.0,
+        "agri_mining": 1.0,
+        "manufacturing": 1.0,
+        "construction": 1.0,
+        "logistics": 1.0,
+        "digital_finance": 0.5292601778569979,
+        "public_care": 1.0
+      }
+    },
+    "modular_redesign": {
+      "yr1_gross": 0.825813300604887,
+      "yr5_gross": 0.7844754182127491,
+      "yr10_gross": 0.5526929226135034,
+      "yr10_net_rel": 0.24868545866728545,
+      "capex_share": 0.6287509454396869,
+      "energy_tax": 0.01721239990286952,
+      "collapse_prob": 0.0,
+      "median_collapse_day": null,
+      "yr10_sectors": {
+        "energy": 0.5330540732254342,
+        "water": 0.17847155675251594,
+        "agri_mining": 0.6454676615171304,
+        "manufacturing": 0.6070241484171145,
+        "construction": 0.5841909982435365,
+        "logistics": 0.6072250706324751,
+        "digital_finance": 0.6153313482744064,
+        "public_care": 0.2054476525829706
+      },
+      "yr10_bypass_pct": {
+        "energy": 1.0,
+        "water": 1.0,
+        "agri_mining": 0.20627836986609632,
+        "manufacturing": 0.8161883357909627,
+        "construction": 0.3906037967341298,
+        "logistics": 0.4123619070803903,
+        "digital_finance": 0.015655329336343123,
+        "public_care": 0.7107659601994863
+      }
+    },
+    "greenfield_robot_native": {
+      "yr1_gross": 0.8922994941249909,
+      "yr5_gross": 0.8919091080586117,
+      "yr10_gross": 0.8918803309828082,
+      "yr10_net_rel": 0.6063116132342572,
+      "capex_share": 0.43940852949514986,
+      "energy_tax": 0.015931410787831633,
+      "collapse_prob": 0.0,
+      "median_collapse_day": null,
+      "yr10_sectors": {
+        "energy": 0.9719604646350288,
+        "water": 0.9665981059253159,
+        "agri_mining": 0.9479597696910246,
+        "manufacturing": 0.9213358612680098,
+        "construction": 0.8698621333176503,
+        "logistics": 0.9465370344889094,
+        "digital_finance": 0.9642330702370249,
+        "public_care": 0.6247191957201542
+      },
+      "yr10_bypass_pct": {
+        "energy": 0.01687913520003245,
+        "water": 0.03661789371918469,
+        "agri_mining": 0.004191532528110688,
+        "manufacturing": 0.01109136881719091,
+        "construction": 0.005945877254181573,
+        "logistics": 0.006568903155131959,
+        "digital_finance": 0.00028142024314003583,
+        "public_care": 0.011896810034053225
+      }
+    },
+    "greenfield_plus_vla": {
+      "yr1_gross": 0.9414270698261615,
+      "yr5_gross": 0.941218990823967,
+      "yr10_gross": 0.9412044282785,
+      "yr10_net_rel": 0.8355227355007702,
+      "capex_share": 0.2676344405101377,
+      "energy_tax": 0.0050236810871775945,
+      "collapse_prob": 0.0,
+      "median_collapse_day": null,
+      "yr10_sectors": {
+        "energy": 0.9855710002582884,
+        "water": 0.9818742823324543,
+        "agri_mining": 0.975769047153521,
+        "manufacturing": 0.9636755697635244,
+        "construction": 0.927027470860692,
+        "logistics": 0.9741877894199762,
+        "digital_finance": 0.9818524754021786,
+        "public_care": 0.7876587143898182
+      },
+      "yr10_bypass_pct": {
+        "energy": 0.0007699338063939636,
+        "water": 0.00165069087867951,
+        "agri_mining": 0.000197541476177109,
+        "manufacturing": 0.0005227025135375793,
+        "construction": 0.0002802184618653913,
+        "logistics": 0.0003096205889533217,
+        "digital_finance": 1.4681917658493695e-05,
+        "public_care": 0.0005606822275523131
+      }
+    }
+  },
+  "exp2b": [
+    {
+      "buffer_pct": 0,
+      "cost_scale": 0.5,
+      "eff_mult_approx": 2.0,
+      "yr10_gross": 0.8918129609267224,
+      "yr10_net_rel": 0.8047268304812156,
+      "capex_share": 0.2555671904242978
+    },
+    {
+      "buffer_pct": 0,
+      "cost_scale": 1.0,
+      "eff_mult_approx": 4.0,
+      "yr10_gross": 0.8918129609267224,
+      "yr10_net_rel": 0.6318317595840792,
+      "capex_share": 0.41566129234614146
+    },
+    {
+      "buffer_pct": 0,
+      "cost_scale": 1.5,
+      "eff_mult_approx": 6.0,
+      "yr10_gross": 0.8918129609267224,
+      "yr10_net_rel": 0.46285250384584475,
+      "capex_share": 0.5761582183758504
+    },
+    {
+      "buffer_pct": 0,
+      "cost_scale": 2.0,
+      "eff_mult_approx": 8.0,
+      "yr10_gross": 0.8918129609267224,
+      "yr10_net_rel": 0.29519894666701685,
+      "capex_share": 0.7366551444055591
+    },
+    {
+      "buffer_pct": 0,
+      "cost_scale": 2.5,
+      "eff_mult_approx": 10.0,
+      "yr10_gross": 0.8918129609267224,
+      "yr10_net_rel": 0.1296921495462213,
+      "capex_share": 0.897152070435268
+    },
+    {
+      "buffer_pct": 0,
+      "cost_scale": 3.0,
+      "eff_mult_approx": 12.0,
+      "yr10_gross": 0.8918129609267224,
+      "yr10_net_rel": 0.015982838099549063,
+      "capex_share": 1.057648996464977
+    },
+    {
+      "buffer_pct": 12,
+      "cost_scale": 0.5,
+      "eff_mult_approx": 2.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.7819267104639354,
+      "capex_share": 0.2767454265454994
+    },
+    {
+      "buffer_pct": 12,
+      "cost_scale": 1.0,
+      "eff_mult_approx": 4.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.6090851062774394,
+      "capex_share": 0.4368152030459901
+    },
+    {
+      "buffer_pct": 12,
+      "cost_scale": 1.5,
+      "eff_mult_approx": 6.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.4402906764475863,
+      "capex_share": 0.5972877372951579
+    },
+    {
+      "buffer_pct": 12,
+      "cost_scale": 2.0,
+      "eff_mult_approx": 8.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.2726965169856666,
+      "capex_share": 0.7577602715443257
+    },
+    {
+      "buffer_pct": 12,
+      "cost_scale": 2.5,
+      "eff_mult_approx": 10.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.10806302310692505,
+      "capex_share": 0.9182328057934934
+    },
+    {
+      "buffer_pct": 12,
+      "cost_scale": 3.0,
+      "eff_mult_approx": 12.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.009955845654375567,
+      "capex_share": 1.0787053400426612
+    },
+    {
+      "buffer_pct": 25,
+      "cost_scale": 0.5,
+      "eff_mult_approx": 2.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.7571085286457535,
+      "capex_share": 0.2997014200335464
+    },
+    {
+      "buffer_pct": 25,
+      "cost_scale": 1.0,
+      "eff_mult_approx": 4.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.5843382554784591,
+      "capex_share": 0.4597711965340371
+    },
+    {
+      "buffer_pct": 25,
+      "cost_scale": 1.5,
+      "eff_mult_approx": 6.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.415733142201011,
+      "capex_share": 0.6202437307832049
+    },
+    {
+      "buffer_pct": 25,
+      "cost_scale": 2.0,
+      "eff_mult_approx": 8.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.24821418734073905,
+      "capex_share": 0.7807162650323727
+    },
+    {
+      "buffer_pct": 25,
+      "cost_scale": 2.5,
+      "eff_mult_approx": 10.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.08539325706467103,
+      "capex_share": 0.9411887992815404
+    },
+    {
+      "buffer_pct": 25,
+      "cost_scale": 3.0,
+      "eff_mult_approx": 12.0,
+      "yr10_gross": 0.8919240873138103,
+      "yr10_net_rel": 0.005491813402621495,
+      "capex_share": 1.1016613335307082
+    }
+  ],
+  "exp2c": {
+    "modular_redesign": {
+      "buf12_cut0": {
+        "yr3_trough_gross": 0.8165010976882547,
+        "yr5_gross": 0.7861126100880473,
+        "yr10_gross": 0.5636302527896204,
+        "collapse_prob": 0.0
+      },
+      "buf12_cut50": {
+        "yr3_trough_gross": 0.8106282126672795,
+        "yr5_gross": 0.7861126100880472,
+        "yr10_gross": 0.5636302527896204,
+        "collapse_prob": 0.0
+      },
+      "buf12_cut80": {
+        "yr3_trough_gross": 0.8053833005933686,
+        "yr5_gross": 0.7861126100880471,
+        "yr10_gross": 0.5636302527896204,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut0": {
+        "yr3_trough_gross": 0.8165010976882547,
+        "yr5_gross": 0.7861126100880473,
+        "yr10_gross": 0.5636302527896204,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut50": {
+        "yr3_trough_gross": 0.8106282126672795,
+        "yr5_gross": 0.7861126100880472,
+        "yr10_gross": 0.5636302527896204,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut80": {
+        "yr3_trough_gross": 0.8053833005933686,
+        "yr5_gross": 0.7861126100880471,
+        "yr10_gross": 0.5636302527896204,
+        "collapse_prob": 0.0
+      }
+    },
+    "greenfield_robot_native": {
+      "buf12_cut0": {
+        "yr3_trough_gross": 0.889757709137207,
+        "yr5_gross": 0.8918734626590435,
+        "yr10_gross": 0.8918779113819845,
+        "collapse_prob": 0.0
+      },
+      "buf12_cut50": {
+        "yr3_trough_gross": 0.8856344865904819,
+        "yr5_gross": 0.8918734626590434,
+        "yr10_gross": 0.8918779113819845,
+        "collapse_prob": 0.0
+      },
+      "buf12_cut80": {
+        "yr3_trough_gross": 0.8830343003506201,
+        "yr5_gross": 0.8918734626590434,
+        "yr10_gross": 0.8918779113819845,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut0": {
+        "yr3_trough_gross": 0.889757709137207,
+        "yr5_gross": 0.8918734626590435,
+        "yr10_gross": 0.8918779113819845,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut50": {
+        "yr3_trough_gross": 0.8856344865904819,
+        "yr5_gross": 0.8918734626590434,
+        "yr10_gross": 0.8918779113819845,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut80": {
+        "yr3_trough_gross": 0.8830343003506201,
+        "yr5_gross": 0.8918734626590434,
+        "yr10_gross": 0.8918779113819845,
+        "collapse_prob": 0.0
+      }
+    },
+    "greenfield_plus_vla": {
+      "buf12_cut0": {
+        "yr3_trough_gross": 0.9397323710520523,
+        "yr5_gross": 0.9412098933114934,
+        "yr10_gross": 0.9412047161348025,
+        "collapse_prob": 0.0
+      },
+      "buf12_cut50": {
+        "yr3_trough_gross": 0.9373827959135388,
+        "yr5_gross": 0.9412098933114933,
+        "yr10_gross": 0.9412047161348025,
+        "collapse_prob": 0.0
+      },
+      "buf12_cut80": {
+        "yr3_trough_gross": 0.9356124634354367,
+        "yr5_gross": 0.9412098933114933,
+        "yr10_gross": 0.9412047161348025,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut0": {
+        "yr3_trough_gross": 0.9397323710520523,
+        "yr5_gross": 0.9412098933114934,
+        "yr10_gross": 0.9412047161348025,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut50": {
+        "yr3_trough_gross": 0.9373827959135388,
+        "yr5_gross": 0.9412098933114933,
+        "yr10_gross": 0.9412047161348025,
+        "collapse_prob": 0.0
+      },
+      "buf25_cut80": {
+        "yr3_trough_gross": 0.9356124634354367,
+        "yr5_gross": 0.9412098933114933,
+        "yr10_gross": 0.9412047161348025,
+        "collapse_prob": 0.0
+      }
+    }
+  },
+  "exp2d": [
+    {
+      "label": "Legacy SOTA | 0% H + Scrap",
+      "yr10_gross": 0.00761623451452321,
+      "yr10_net_rel": 0.0,
+      "capex_share": 2.182046104004156,
+      "energy_tax": 0.00011924500000000003
+    },
+    {
+      "label": "Legacy SOTA | 3% Targeted Crew (No Scrap)",
+      "yr10_gross": 0.6537954884756007,
+      "yr10_net_rel": 0.6442500339301462,
+      "capex_share": 0.18704539570753492,
+      "energy_tax": 0.0
+    },
+    {
+      "label": "Modular | 0% H + Scrap",
+      "yr10_gross": 0.5586047575038987,
+      "yr10_net_rel": 0.25080860595383603,
+      "capex_share": 0.6296570829644128,
+      "energy_tax": 0.017451559719049995
+    },
+    {
+      "label": "Modular | 1% Targeted Crew + Scrap",
+      "yr10_gross": 0.8811761263100746,
+      "yr10_net_rel": 0.5027622021690279,
+      "capex_share": 0.5302432582167835,
+      "energy_tax": 0.021698535640178988
+    },
+    {
+      "label": "Modular | 3% Targeted Crew (No Scrap)",
+      "yr10_gross": 0.9023319302387096,
+      "yr10_net_rel": 0.8927864756932552,
+      "capex_share": 0.18372746257469447,
+      "energy_tax": 0.0
+    },
+    {
+      "label": "Greenfield Native | 0% H + Scrap",
+      "yr10_gross": 0.8918440014833575,
+      "yr10_net_rel": 0.6039268853057765,
+      "capex_share": 0.4417625129008802,
+      "energy_tax": 0.016095444025816672
+    },
+    {
+      "label": "Greenfield Native | 1% Targeted Crew + Scrap",
+      "yr10_gross": 0.9333646111918288,
+      "yr10_net_rel": 0.6451240616987141,
+      "capex_share": 0.4306317951583887,
+      "energy_tax": 0.01614795462179723
+    },
+    {
+      "label": "Greenfield + VLA | 0% H + Scrap",
+      "yr10_gross": 0.9411897431087373,
+      "yr10_net_rel": 0.8344146048806979,
+      "capex_share": 0.26859430394028827,
+      "energy_tax": 0.005094170387477627
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+id,name,min_cet1_pct,yr15_cet1_pct,min_hpi,yr15_hpi,yr15_cre,peak_neg_equity_pct,peak_res_default_pct,cum_res_loss_bn,cum_cre_loss_bn,cum_gilt_loss_bn,total_bank_losses_bn,peak_bailout_bn,jubilee_cost_bn,sovereign_intervention_pct_gdp,banking_stress,banking_insolvency,ldi_crisis,yr15_db_funding_pct,yr15_dc_inflow_bn
+laissez_faire_unmanaged,1. Laissez-Faire Unmanaged (Sim 3 Policy 1),-5.44,-5.44,44.4,44.4,25.3,67.2,21.88,628.7,120.6,63.6,907.3,862.5,0.0,31.4,True,True,True,76.9,6.6
+naive_ai_tax_gilt_crash,2. Naive 60% AI Tax (Gilt & LDI Meltdown),-5.2,-5.2,38.1,38.1,25.1,75.0,16.5,572.2,130.8,135.1,951.4,875.8,0.0,31.8,True,True,True,41.0,6.6
+hybrid_fast_lvt_no_bridge,3. Three-Layer Hybrid — Fast 3-Yr LVT (No Bank Bridge),6.15,6.15,68.0,68.4,39.4,32.6,6.02,308.3,102.1,4.0,499.0,200.8,0.0,7.3,True,True,False,86.1,6.6
+hybrid_managed_transition,4. Three-Layer Hybrid — Managed Balance-Sheet Bridge,13.92,14.07,87.8,87.8,60.2,10.0,0.4,17.0,64.0,1.3,167.0,0.0,0.0,0.0,False,False,False,95.8,6.6
+sovereign_mortgage_jubilee,5. Sovereign Shared-Equity Mortgage Jubilee,13.72,13.84,82.6,82.6,57.0,9.7,0.4,13.7,69.2,18.4,186.0,0.0,341.0,12.4,False,False,False,97.2,6.6
