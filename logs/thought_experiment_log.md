@@ -492,3 +492,17 @@ Chronological, traceable record of the AutoPlanet thought experiment.
 - **Implementation (`app/autoplanet_sim/styles.css`, `ui.js`)**:
   - Added cyan-accented floating hover popups (`showLensPopup`) beneath all 4 Map Lens buttons (`Uptime & MRO`, `AI Automation %`, `Chokepoint Risk`, `Corridor Sat.`) explaining what each hex readout and color scale represents.
   - Visually verified layout and edge clamping in headless Chrome (`1440×900`).
+
+---
+
+## Step 031 — Simulation 7 Executed & Integrated into `AutoPlanet Sim`: AI Accuracy, Physical Breakage & Correlated Cyber/Model Outages
+- **Timestamp**: 2026-12-24 22:34 PST
+- **User Prompt / Direction**: Build both Simulation 7 (modeling imperfect AI accuracy that actively breaks physical equipment and affects outcomes) and integrate AI accuracy, verification/diversity, and correlated AI Bug/Cyberattack shocks into `AutoPlanet Sim`.
+- **Simulation 7 Findings (`simulations/sim07_ai_accuracy_errors/`)**:
+  1. **The AI Breakage Cliff (Exp 7A)**: Under Unconstrained Monoculture (3% MRO), even `99.0%`-accurate AI generates `41.1%` of all physical faults, overwhelming 3% human crews (`Yr-10 Net GDP 28.1%`, `Min CET1 4.4%`); Scrap-and-Replace suffers an **Error-Scrap Spiral** (`64.2%` CapEx / `33.0%` Net GDP @ `99%` acc). Full Verification Stack (Interlocks + 4-Model Diversity + `1.5%` Auditors, `+3%` CapEx) sustains `88.6%` Net GDP even at `96.0%` raw accuracy and `94.3%` at `99.0%`.
+  2. **Correlated "AI CrowdStrike" Zero-Day Shock (Exp 7B — Month 36 @ `99.0%` Acc)**: Unconstrained Monoculture plunges to `10.8%` Gross (`Min CET1 1.9%`), Interlocks-Only Monoculture to `27.7%` (`38.3%` GDP-yr lost), while Full Verification Stack holds `71.4%` trough (`8.1%` GDP-yr lost, `15.1%` CET1).
+  3. **Verification Bottleneck (Exp 7C)**: Optimal human audit crew scales inversely with AI accuracy (`0.5%` @ `99.5%`, `1.5%` @ `98.0%`, `2.0%` @ `95.0%`, `3.0%` @ `92.0%`).
+- **`AutoPlanet Sim` Integration (`app/autoplanet_sim/`)**:
+  - Added **AI Operational Accuracy (`90.0%–99.9%`)** slider, **AI Verification & Model Diversity** dropdown (`Monoculture`, `Hardware Interlocks`, `Interlocks + Multi-Model + Auditors`), live **`AI-Caused Faults %`** readout in tile popups, and a 4th shock injector (**`🐛 AI Bug / Cyber`** with hover popup and map banner).
+  - Verified all 6 presets, accuracy breakage sweeps, and cyber shock contagion in Node and visually verified in headless Chrome (`1440×900`).
+  - Updated `reports/autoplanet_technical_report.md`, `logs/bottlenecks_and_capabilities.md`, and `README.md`.

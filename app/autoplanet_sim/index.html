@@ -98,6 +98,20 @@
           <label><input type="checkbox" id="ctrl-scrap" /> Automated Scrap-and-Replace (2.35&times; burn)</label>
           <p class="ctrl-hint">Swaps broken modules automatically instead of repairing—avoids 0%-human collapse at high CapEx &amp; chip burn.</p>
         </div>
+        <div class="control-row" style="margin-top:8px;">
+          <label>AI Operational Accuracy <span id="val-accuracy">99.0%</span></label>
+          <input type="range" id="ctrl-accuracy" min="90.0" max="99.9" step="0.1" value="99.0" />
+          <p class="ctrl-hint">Raw accuracy of AI actions. Lower accuracy actively breaks physical equipment, drives scrap, and causes banking/service errors.</p>
+        </div>
+        <div class="control-row">
+          <label>AI Verification &amp; Model Diversity</label>
+          <select id="ctrl-verify">
+            <option value="monoculture">None &mdash; Single Monoculture (0% CapEx, High Risk)</option>
+            <option value="interlocks">Hardware Interlocks Only (+0.9% CapEx)</option>
+            <option value="full_stack" selected>Interlocks + Multi-Model + Auditors (+1.8% CapEx)</option>
+          </select>
+          <p class="ctrl-hint">Hardware interlocks stop AI from breaking equipment; multi-model diversity contains correlated cyber/bug outages.</p>
+        </div>
       </section>
 
       <section class="card">
@@ -189,6 +203,7 @@
           <button class="btn btn-warn shock-btn" data-shock="storm" id="shock-storm">&#9889; Storm Arwen</button>
           <button class="btn btn-danger shock-btn" data-shock="chips" id="shock-chips">&#128293; Chip Embargo</button>
           <button class="btn btn-danger shock-btn" data-shock="dual" id="shock-dual">&#9888; Dual Flashpoint</button>
+          <button class="btn btn-danger shock-btn" data-shock="cyber" id="shock-cyber">&#128027; AI Bug / Cyber</button>
         </div>
       </div>
       <div id="shock-popup" class="tile-popup shock-popup hidden" role="tooltip"></div>
@@ -336,7 +351,8 @@
       <div class="sc-section">
         <h3>Five Traps to Watch Out For</h3>
         <div class="trap-list">
-          <div class="trap-item"><b>MRO Wall:</b> Dropping to 0% humans on Legacy SOTA triggers cascading Leontief blackouts.</div>
+          <div class="trap-item"><b>MRO Wall &amp; AI Breakage:</b> Dropping to 0% humans on Legacy SOTA—or running low-accuracy AI without <b>Hardware Interlocks</b>—causes AI to break equipment faster than crews can fix it.</div>
+          <div class="trap-item"><b>Correlated AI Monoculture Bug:</b> Running the economy on a single model family turns one faulty update or cyberattack into a simultaneous multi-sector blackout.</div>
           <div class="trap-item"><b>Scrap Tax &amp; Embargoes:</b> Automated Scrap-and-Replace burns <b>2.35&times;</b> hardware (~50% CapEx) and shatters under chip cutoffs (except Taiwan!).</div>
           <div class="trap-item"><b>Sovereign Bond Crisis:</b> Taxing mobile AI profits far above rivals (18%) causes capital flight and sovereign bond spirals.</div>
           <div class="trap-item"><b>Bank Insolvency Bomb:</b> Fast LVT without the <b>Managed Bank Bridge</b> breaches the <b>7.0% Bank CET1</b> floor in high-leverage mortgage economies (UK, China).</div>
@@ -369,7 +385,7 @@
         <div class="sc-title-block">
           <span class="sc-eyebrow" id="sc-eyebrow">2041 Q1 &bull; 15-YEAR TRANSITION COMPLETE (TURN 60)</span>
           <h2 id="sc-title">Constitutional Human-Centered AI Republic</h2>
-          <p class="sc-sub" id="sc-subtitle">Overall Sovereign Score: 96 / 100 &bull; Target Optimum: 96 / 100</p>
+          <p class="sc-sub" id="sc-subtitle">Overall Sovereign Score: 94 / 100 &bull; Target Optimum: 94 / 100</p>
         </div>
         <button id="sc-close-x" class="btn btn-ghost sc-x" title="Close">&times;</button>
       </div>

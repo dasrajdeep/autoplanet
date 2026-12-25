@@ -1,0 +1,516 @@
+{
+  "exp7a": {
+    "accuracies": [
+      0.9,
+      0.92,
+      0.94,
+      0.96,
+      0.975,
+      0.985,
+      0.99,
+      0.995,
+      0.999
+    ],
+    "rows": {
+      "unconstrained_monoculture": {
+        "0.9000": {
+          "yr10_gross": 2.0,
+          "yr10_net": 1.77,
+          "min_gross": 2.0,
+          "min_net": 1.75,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 29.35,
+          "ai_fault_share_pct": 83.98,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9200": {
+          "yr10_gross": 2.0,
+          "yr10_net": 1.76,
+          "min_gross": 2.0,
+          "min_net": 1.75,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 30.26,
+          "ai_fault_share_pct": 80.98,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9400": {
+          "yr10_gross": 2.7,
+          "yr10_net": 2.35,
+          "min_gross": 2.7,
+          "min_net": 2.35,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 31.33,
+          "ai_fault_share_pct": 76.51,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9600": {
+          "yr10_gross": 4.96,
+          "yr10_net": 4.29,
+          "min_gross": 4.95,
+          "min_net": 4.28,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 32.24,
+          "ai_fault_share_pct": 69.17,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9750": {
+          "yr10_gross": 9.7,
+          "yr10_net": 8.39,
+          "min_gross": 9.63,
+          "min_net": 8.33,
+          "min_cet1": -10.0,
+          "end_legit": 13.46,
+          "avg_capex_pct": 32.01,
+          "ai_fault_share_pct": 59.75,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9850": {
+          "yr10_gross": 18.83,
+          "yr10_net": 16.51,
+          "min_gross": 18.69,
+          "min_net": 16.39,
+          "min_cet1": -4.31,
+          "end_legit": 25.2,
+          "avg_capex_pct": 30.04,
+          "ai_fault_share_pct": 49.22,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9900": {
+          "yr10_gross": 31.48,
+          "yr10_net": 28.08,
+          "min_gross": 31.29,
+          "min_net": 27.92,
+          "min_cet1": 4.37,
+          "end_legit": 37.65,
+          "avg_capex_pct": 28.04,
+          "ai_fault_share_pct": 41.09,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9950": {
+          "yr10_gross": 78.85,
+          "yr10_net": 72.83,
+          "min_gross": 78.82,
+          "min_net": 72.8,
+          "min_cet1": 15.07,
+          "end_legit": 76.9,
+          "avg_capex_pct": 24.65,
+          "ai_fault_share_pct": 28.42,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9990": {
+          "yr10_gross": 98.64,
+          "yr10_net": 97.12,
+          "min_gross": 98.64,
+          "min_net": 97.12,
+          "min_cet1": 15.08,
+          "end_legit": 90.24,
+          "avg_capex_pct": 19.66,
+          "ai_fault_share_pct": 7.39,
+          "shock_gdp_yr_lost": 0.0
+        }
+      },
+      "scrap_monoculture": {
+        "0.9000": {
+          "yr10_gross": 19.5,
+          "yr10_net": 8.49,
+          "min_gross": 19.04,
+          "min_net": 8.28,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 64.5,
+          "ai_fault_share_pct": 85.2,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9200": {
+          "yr10_gross": 24.63,
+          "yr10_net": 10.71,
+          "min_gross": 24.08,
+          "min_net": 10.48,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 64.5,
+          "ai_fault_share_pct": 83.68,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9400": {
+          "yr10_gross": 31.4,
+          "yr10_net": 13.66,
+          "min_gross": 30.8,
+          "min_net": 13.4,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 64.5,
+          "ai_fault_share_pct": 81.06,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9600": {
+          "yr10_gross": 43.02,
+          "yr10_net": 18.72,
+          "min_gross": 42.38,
+          "min_net": 18.44,
+          "min_cet1": -10.0,
+          "end_legit": 12.02,
+          "avg_capex_pct": 64.5,
+          "ai_fault_share_pct": 74.53,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9750": {
+          "yr10_gross": 55.96,
+          "yr10_net": 24.34,
+          "min_gross": 55.31,
+          "min_net": 24.06,
+          "min_cet1": -10.0,
+          "end_legit": 37.32,
+          "avg_capex_pct": 64.5,
+          "ai_fault_share_pct": 64.9,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9850": {
+          "yr10_gross": 67.54,
+          "yr10_net": 29.38,
+          "min_gross": 66.94,
+          "min_net": 29.12,
+          "min_cet1": 0.57,
+          "end_legit": 57.35,
+          "avg_capex_pct": 64.5,
+          "ai_fault_share_pct": 52.77,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9900": {
+          "yr10_gross": 74.57,
+          "yr10_net": 33.03,
+          "min_gross": 74.02,
+          "min_net": 32.83,
+          "min_cet1": 8.51,
+          "end_legit": 68.41,
+          "avg_capex_pct": 64.24,
+          "ai_fault_share_pct": 42.77,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9950": {
+          "yr10_gross": 82.67,
+          "yr10_net": 46.52,
+          "min_gross": 82.19,
+          "min_net": 46.27,
+          "min_cet1": 15.07,
+          "end_legit": 80.33,
+          "avg_capex_pct": 54.26,
+          "ai_fault_share_pct": 27.26,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9990": {
+          "yr10_gross": 90.07,
+          "yr10_net": 59.22,
+          "min_gross": 89.68,
+          "min_net": 58.97,
+          "min_cet1": 15.08,
+          "end_legit": 90.28,
+          "avg_capex_pct": 46.4,
+          "ai_fault_share_pct": 6.99,
+          "shock_gdp_yr_lost": 0.0
+        }
+      },
+      "interlocks_only": {
+        "0.9000": {
+          "yr10_gross": 7.65,
+          "yr10_net": 6.92,
+          "min_gross": 7.61,
+          "min_net": 6.88,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 27.8,
+          "ai_fault_share_pct": 45.91,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9200": {
+          "yr10_gross": 10.82,
+          "yr10_net": 9.79,
+          "min_gross": 10.73,
+          "min_net": 9.71,
+          "min_cet1": -10.0,
+          "end_legit": 12.0,
+          "avg_capex_pct": 27.44,
+          "ai_fault_share_pct": 41.26,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9400": {
+          "yr10_gross": 16.79,
+          "yr10_net": 15.26,
+          "min_gross": 16.6,
+          "min_net": 15.09,
+          "min_cet1": -10.0,
+          "end_legit": 17.42,
+          "avg_capex_pct": 26.79,
+          "ai_fault_share_pct": 35.66,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9600": {
+          "yr10_gross": 31.31,
+          "yr10_net": 28.7,
+          "min_gross": 30.94,
+          "min_net": 28.36,
+          "min_cet1": -10.0,
+          "end_legit": 33.97,
+          "avg_capex_pct": 25.65,
+          "ai_fault_share_pct": 28.59,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9750": {
+          "yr10_gross": 63.79,
+          "yr10_net": 59.32,
+          "min_gross": 63.3,
+          "min_net": 58.86,
+          "min_cet1": -0.05,
+          "end_legit": 62.96,
+          "avg_capex_pct": 24.15,
+          "ai_fault_share_pct": 21.36,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9850": {
+          "yr10_gross": 88.55,
+          "yr10_net": 84.13,
+          "min_gross": 88.55,
+          "min_net": 84.13,
+          "min_cet1": 10.59,
+          "end_legit": 84.86,
+          "avg_capex_pct": 22.47,
+          "ai_fault_share_pct": 14.03,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9900": {
+          "yr10_gross": 92.14,
+          "yr10_net": 88.51,
+          "min_gross": 92.14,
+          "min_net": 88.51,
+          "min_cet1": 15.07,
+          "end_legit": 87.8,
+          "avg_capex_pct": 21.62,
+          "ai_fault_share_pct": 9.82,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9950": {
+          "yr10_gross": 95.95,
+          "yr10_net": 93.18,
+          "min_gross": 95.95,
+          "min_net": 93.18,
+          "min_cet1": 15.07,
+          "end_legit": 89.65,
+          "avg_capex_pct": 20.76,
+          "ai_fault_share_pct": 5.16,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9990": {
+          "yr10_gross": 99.17,
+          "yr10_net": 97.14,
+          "min_gross": 99.17,
+          "min_net": 97.14,
+          "min_cet1": 15.08,
+          "end_legit": 91.13,
+          "avg_capex_pct": 20.07,
+          "ai_fault_share_pct": 1.08,
+          "shock_gdp_yr_lost": 0.0
+        }
+      },
+      "full_verification": {
+        "0.9000": {
+          "yr10_gross": 75.15,
+          "yr10_net": 69.97,
+          "min_gross": 74.85,
+          "min_net": 69.69,
+          "min_cet1": 3.91,
+          "end_legit": 73.33,
+          "avg_capex_pct": 24.03,
+          "ai_fault_share_pct": 14.34,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9200": {
+          "yr10_gross": 87.07,
+          "yr10_net": 81.61,
+          "min_gross": 87.07,
+          "min_net": 81.61,
+          "min_cet1": 8.53,
+          "end_legit": 83.51,
+          "avg_capex_pct": 23.51,
+          "ai_fault_share_pct": 11.82,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9400": {
+          "yr10_gross": 90.06,
+          "yr10_net": 85.0,
+          "min_gross": 90.06,
+          "min_net": 85.0,
+          "min_cet1": 12.64,
+          "end_legit": 87.16,
+          "avg_capex_pct": 22.98,
+          "ai_fault_share_pct": 9.13,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9600": {
+          "yr10_gross": 93.21,
+          "yr10_net": 88.57,
+          "min_gross": 93.21,
+          "min_net": 88.57,
+          "min_cet1": 15.07,
+          "end_legit": 88.6,
+          "avg_capex_pct": 22.46,
+          "ai_fault_share_pct": 6.28,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9750": {
+          "yr10_gross": 95.67,
+          "yr10_net": 91.38,
+          "min_gross": 95.67,
+          "min_net": 91.38,
+          "min_cet1": 15.07,
+          "end_legit": 89.69,
+          "avg_capex_pct": 22.06,
+          "ai_fault_share_pct": 4.02,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9850": {
+          "yr10_gross": 97.37,
+          "yr10_net": 93.32,
+          "min_gross": 97.37,
+          "min_net": 93.32,
+          "min_cet1": 15.08,
+          "end_legit": 90.41,
+          "avg_capex_pct": 21.8,
+          "ai_fault_share_pct": 2.45,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9900": {
+          "yr10_gross": 98.23,
+          "yr10_net": 94.31,
+          "min_gross": 98.23,
+          "min_net": 94.31,
+          "min_cet1": 15.08,
+          "end_legit": 90.78,
+          "avg_capex_pct": 21.66,
+          "ai_fault_share_pct": 1.65,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9950": {
+          "yr10_gross": 99.11,
+          "yr10_net": 95.31,
+          "min_gross": 99.11,
+          "min_net": 95.31,
+          "min_cet1": 15.08,
+          "end_legit": 91.14,
+          "avg_capex_pct": 21.53,
+          "ai_fault_share_pct": 0.83,
+          "shock_gdp_yr_lost": 0.0
+        },
+        "0.9990": {
+          "yr10_gross": 99.82,
+          "yr10_net": 96.12,
+          "min_gross": 99.82,
+          "min_net": 96.12,
+          "min_cet1": 15.08,
+          "end_legit": 91.43,
+          "avg_capex_pct": 21.43,
+          "ai_fault_share_pct": 0.17,
+          "shock_gdp_yr_lost": 0.0
+        }
+      }
+    }
+  },
+  "exp7b": {
+    "unconstrained_monoculture": {
+      "yr10_gross": 28.71,
+      "yr10_net": 25.71,
+      "min_gross": 10.79,
+      "min_net": 7.08,
+      "min_cet1": 1.85,
+      "end_legit": 35.65,
+      "avg_capex_pct": 27.69,
+      "ai_fault_share_pct": 41.64,
+      "shock_gdp_yr_lost": 32.55
+    },
+    "scrap_monoculture": {
+      "yr10_gross": 39.18,
+      "yr10_net": 19.63,
+      "min_gross": 19.52,
+      "min_net": 8.49,
+      "min_cet1": 3.77,
+      "end_legit": 43.12,
+      "avg_capex_pct": 60.99,
+      "ai_fault_share_pct": 42.25,
+      "shock_gdp_yr_lost": 88.09
+    },
+    "interlocks_only": {
+      "yr10_gross": 92.14,
+      "yr10_net": 88.51,
+      "min_gross": 27.71,
+      "min_net": 24.65,
+      "min_cet1": 13.26,
+      "end_legit": 87.79,
+      "avg_capex_pct": 21.71,
+      "ai_fault_share_pct": 10.31,
+      "shock_gdp_yr_lost": 38.26
+    },
+    "full_verification": {
+      "yr10_gross": 98.23,
+      "yr10_net": 94.31,
+      "min_gross": 71.36,
+      "min_net": 67.61,
+      "min_cet1": 15.08,
+      "end_legit": 90.78,
+      "avg_capex_pct": 21.68,
+      "ai_fault_share_pct": 1.75,
+      "shock_gdp_yr_lost": 8.09
+    }
+  },
+  "exp7c": {
+    "audits": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "curves": {
+      "0.995": [
+        94.88,
+        94.94,
+        94.77,
+        94.46,
+        94.07,
+        93.18,
+        92.23
+      ],
+      "0.980": [
+        89.05,
+        90.62,
+        91.32,
+        91.51,
+        91.41,
+        90.79,
+        89.94
+      ],
+      "0.950": [
+        69.18,
+        82.74,
+        84.91,
+        85.98,
+        86.39,
+        86.24,
+        85.57
+      ],
+      "0.920": [
+        47.5,
+        60.9,
+        71.56,
+        78.98,
+        81.71,
+        81.98,
+        81.46
+      ]
+    }
+  }
+}

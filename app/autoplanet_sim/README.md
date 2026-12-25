@@ -44,9 +44,10 @@ Switch live between **10 distinct sovereign nations** (`nations.js`), each with 
 - **Click Any of the 18 Hex Districts** to inspect its exact `OPS / COORD / MRO` AI coverage, GVA share, MRO backlog, corridor saturation, and active human staffing — and toggle **Per-District Human Overrides** (`Follow Global`, `+Keep Humans`, or `Force 0% H`) to test replacing or retaining humans on individual infrastructure tiles (e.g., forcing `0% H` on `HV Grid` or `Water Grid` alone to watch Leontief contagion ripple across the UK).
 
 ### 3. Live External Shock Injectors
-- **⚡ Storm Arwen**: Surges overhead HV grid and water-main `T4` fault rates `5×`.
-- **🔥 Chip Embargo (24 Mo)**: Cuts `95%` of leading-edge GPU imports from East Asia.
+- **⚡ Localized Physical Shock** (e.g., *Storm Arwen*, *Nankai Seismic Shock*, *Super Typhoon*): Surges overhead grid and water-main `T4` fault rates `5×`.
+- **🔥 Chip Embargo (24 Mo)**: Cuts `95%` of leading-edge GPU imports across external trade routes.
 - **⚠ Dual Flashpoint (24 Mo)**: Simultaneous East Asia (`90%`) + Eurasia (`85%`) cutoff with `20%` Allied rationing.
+- **🐛 AI Bug / Cyberattack (6 Mo)**: Correlated faulty weight update or zero-day exploit striking automated sectors simultaneously—devastating under Single Monoculture (`85%` blast radius), contained under Multi-Model Diversity + Hardware Interlocks (`24%` blast radius).
 
 ### 4. 2041 End-of-Transition Scorecard & Endless Mode
 - At **Turn 60 (`2041 Q1`)**—or anytime via the **🏆 Grade** button—the simulator opens a 5-pillar Sovereign Transition Scorecard (`S / A / B / C / D / F`) with systemic failure caps (banking insolvency, sovereign bond bankruptcy, legitimacy collapse).

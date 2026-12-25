@@ -224,16 +224,41 @@ Experiment 6B (Figure 17) demonstrates the **5× Proof-of-Humanity Multiplier**:
 
 ---
 
-## 5. Complete Synthesis: Five Layers of Impediments & The Post-Labor Human Equilibrium
+### 4.7 Simulation 7: AI Operational Accuracy, Physical Breakage ("AI Breaking Things") & Correlated Cyber/Model Outages
 
-Total (`100%`) economic autonomy is impeded across **five interacting layers**:
+Simulations 1–6 modeled incomplete AI task coverage (`<100%`) and storm degradation, but assumed that once AI handles an in-scope task it executes reliably. Simulation 7 removes that idealization by coupling **raw AI operational accuracy (`90.0% → 99.9%`)** directly to **AI-induced physical breakage** (overloaded transformers, robotic collisions, mismanufactured assemblies adding new faults to the physical MRO backlog), **automated financial execution losses** (calibrated to 2012 Knight Capital / correlated credit mispricing), and **correlated monoculture zero-day outages** (calibrated to the 2024 CrowdStrike global outage).
+
+**Table 11: Simulation 7A & 7B — AI Breakage Cliff (Year-10 Net GDP across Raw Accuracy) & Month-36 "AI CrowdStrike" Shock (`99.0%` Acc)**
+
+| Verification & Safety Stack | Net GDP @ `92%` Acc | Net GDP @ `96%` Acc | Net GDP @ `99%` Acc *(AI-Broken Faults)* | Net GDP @ `99.9%` Acc | Zero-Day Trough *(Lost % GDP-Yr)* | Zero-Day Min CET1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Unconstrained Monoculture (3% MRO)** | `1.8%` | `4.3%` | **`28.1%`** *(`41.1%`)* | `97.1%` | **`10.8%`** *(`32.5%`)* | **`1.9%`** *(insolvent)* |
+| **2. Scrap-and-Replace Monoculture (0% H)** | `10.7%` | `18.7%` | **`33.0%`** *(`64.2%` CapEx!)* | `59.2%` | **`19.5%`** *(`88.1%`)* | **`3.8%`** *(insolvent)* |
+| **3. Hardware Interlocks + 3% MRO** | `9.8%` | `28.7%` | `88.5%` *(`9.8%`)* | `97.1%` | **`27.7%`** *(`38.3%`)* | `13.3%` |
+| **4. Full Verification Stack** *(Interlocks + 4-Model Diversity + 1.5% Auditors, `+3%` CapEx)* | **`81.6%`** | **`88.6%`** | **`94.3%`** *(`1.6%`)* | `96.1%` | **`71.4%`** *(`8.1%`)* | **`15.1%`** *(winner)* |
+
+![Figure 19: The AI Breakage Cliff — Net GDP vs AI Operational Accuracy](../simulations/sim07_ai_accuracy_errors/outputs/chart1_accuracy_breakage_cliff.svg)
+![Figure 20: Correlated AI CrowdStrike Zero-Day Outage](../simulations/sim07_ai_accuracy_errors/outputs/chart2_monoculture_cyber_shock.svg)
+![Figure 21: The Verification Bottleneck — Human Auditors vs Net GDP](../simulations/sim07_ai_accuracy_errors/outputs/chart3_verification_frontier.svg)
+
+Three new hard impediments emerge:
+1. **The Self-Inflicted MRO Breakage Cliff**: Without deterministic hardware interlocks (DO-178C / SCADA safety relays), even a **`99.0%`-accurate AI** generates **`41.1%` of all physical faults**, overwhelming a 3% human MRO crew (`Net GDP = 28.1%`, `Min CET1 = 4.4%`). Under Scrap-and-Replace, AI errors trigger an **Error-Scrap Spiral**, exploding CapEx to `64.2%` at `99%` accuracy.
+2. **Correlated Monoculture Fragility ("AI CrowdStrike")**: Even with hardware interlocks protecting physical equipment (`Min CET1 = 13.3%`), running 80–85% of the economy on one model vendor causes a single zero-day or faulty weight update to crater output to **`27.7%`** (`38.3%` GDP-yr lost). **4-Vendor Multi-Model Diversity + Interlocks** cuts shock damage by **79–91%** (`71.4%` trough, `8.1%` GDP-yr lost, `15.1%` CET1).
+3. **The Verification Bottleneck (Experiment 7C)**: Optimal human verification & red-team audit staffing scales inversely with raw AI reliability—**`0.5%`** at `99.5%` accuracy, **`1.5%`** at `98.0%`, **`2.0%`** at `95.0%` (`+17.2 pp` Net GDP vs `0%` audit), and **`3.0%`** at `92.0%` (`+34.5 pp` Net GDP).
+
+---
+
+## 5. Complete Synthesis: Six Layers of Impediments & The Post-Labor Human Equilibrium
+
+Total (`100%`) economic autonomy is impeded across **six interacting layers**:
 1. **Physical & Thermodynamic (`Sim 1–2`)**: Unstructured field `MRO` (`MRO-07..12`), storm/black-swan recovery, and legacy urban corridor saturation—overcome without VLA breakthroughs only by clean-slate `greenfield_robot_native` civil rebuilds.
-2. **Capital-Efficiency (`Sim 2`)**: The **Economic Parity Wall** (`43.9%` CapEx / `60.4%` Net GDP at 0% humans vs `18.4%` CapEx / `89.3%` Net GDP with a 3% human crew).
-3. **Geopolitical Supply-Chain & Protocol (`Sim 4`)**: Zero-substitutability `CHIPS`/`RARE_EARTH`/`GOES`/`APIS`, the **`2.35×` Scrap-and-Replace blockade trap**, 4.5–7 yr reshoring lags, and Fiat/FX VAT leakage—solved by **Friendshoring + Circular Recycling + Multilateral Energy/Compute Clearinghouse (ATP)**.
-4. **Macro-Fiscal & Financial Balance Sheet (`Sim 3, 5`)**: 56–76% HMRC base erosion, Capital Flight, **3-Year SWF Timing Trap**, 3% Crew Brain Drain (`30–35%` Laffer peak), **Fast-LVT Bank Insolvency Bomb (`6.15%` CET1)**, DC pension extinction (`-94%`), and correlated AI insurance inversion (`+260%`)—solved by **Three-Layer Hybrid + Managed Balance-Sheet Bridge**.
-5. **Epistemic, Preference & Sovereign Legitimacy (`Sim 6`)**: Hayekian preference blindness, the Chess Paradox (unlabeled AI slop destroying authenticity markets), Legal Liability Black Hole, Flash-War escalation, Peelian policing consent, and the Payroll-Tax Democracy Inversion—solved by **Constitutional Human-Centered AI Republic** institutions (Inalienable Citizen SWF + Binding Citizen Assemblies + Proof-of-Humanity + Strict-Liability Bonding + Human Command Brakes).
+2. **AI Reliability, Breakage & Verification (`Sim 7`)**: Fallible AI actively breaks physical infrastructure, amplifies Scrap-Tax CapEx, causes correlated financial losses, and suffers monoculture zero-day blackouts—solved only by **Deterministic Hardware Interlocks + Multi-Vendor Model Diversity + 1.0–1.5% Human Verification Stewards** (`~3%` CapEx overhead).
+3. **Capital-Efficiency (`Sim 2`)**: The **Economic Parity Wall** (`43.9%` CapEx / `60.4%` Net GDP at 0% humans vs `18.4%` CapEx / `89.3%` Net GDP with a 3% human crew).
+4. **Geopolitical Supply-Chain & Protocol (`Sim 4`)**: Zero-substitutability `CHIPS`/`RARE_EARTH`/`GOES`/`APIS`, the **`2.35×` Scrap-and-Replace blockade trap**, 4.5–7 yr reshoring lags, and Fiat/FX VAT leakage—solved by **Friendshoring + Circular Recycling + Multilateral Energy/Compute Clearinghouse (ATP)**.
+5. **Macro-Fiscal & Financial Balance Sheet (`Sim 3, 5`)**: 56–76% HMRC base erosion, Capital Flight, **3-Year SWF Timing Trap**, 3% Crew Brain Drain (`30–35%` Laffer peak), **Fast-LVT Bank Insolvency Bomb (`6.15%` CET1)**, DC pension extinction (`-94%`), and correlated AI insurance inversion (`+260%`)—solved by **Three-Layer Hybrid + Managed Balance-Sheet Bridge**.
+6. **Epistemic, Preference & Sovereign Legitimacy (`Sim 6`)**: Hayekian preference blindness, the Chess Paradox (unlabeled AI slop destroying authenticity markets), Legal Liability Black Hole, Flash-War escalation, Peelian policing consent, and the Payroll-Tax Democracy Inversion—solved by **Constitutional Human-Centered AI Republic** institutions (Inalienable Citizen SWF + Binding Citizen Assemblies + Proof-of-Humanity + Strict-Liability Bonding + Human Command Brakes).
 
-**The Full AutoPlanet Post-Labor Equilibrium (100% of UK SIC `A–T` Covered)**: Rather than `0%` human activity, a prosperous, resilient, democratic AI-driven sovereign settles at **`~18.2%` active human roles** (`3.0%` essential technical MRO/blockade shield + `1.5%` sovereign/judicial/fiduciary stewards + `13.7%` voluntary human-authenticity creators/carers) plus **`~81.8%` time-abundant household/civic/leisure participation** (`+58.8%` unpaid family care welfare).
+**The Full AutoPlanet Post-Labor Equilibrium (100% of UK SIC `A–T` Covered)**: Rather than `0%` human activity, a prosperous, resilient, democratic AI-driven sovereign settles at **`~19–20%` active human roles** (`3.0%` essential technical MRO/blockade shield + `1.0–1.5%` AI verification & red-team auditors + `1.5%` sovereign/judicial/fiduciary stewards + `13.7%` voluntary human-authenticity creators/carers) plus **`~80%` time-abundant household/civic/leisure participation** (`+58.8%` unpaid family care welfare).
 
 ---
 
@@ -249,4 +274,4 @@ All **20 UK SIC 2007 industries** and all **6 verified simulation engines** now 
 - **Bank of England / FCA / PPF**: MLAR (£1.73–1.77T residential mortgages); UK Banking Regulatory Capital (£470B CET1 / £3.12T RWAs = 15.1%); *Purple Book* & ONS pension surveys (~£3.2T assets).
 - **UK Parliament / Critical Imports Strategy**: Supply-chain inquiries (~0% leading-edge UK foundry, 100% $\text{NdFeB}$ magnet import dependence, GOES steel, Asian API concentration) and empirical fab ($15–25B+, 3–5 yr) & rare-earth mine-to-magnet (7–15 yr) build times.
 - **Ofgem / Ofwat / Industrial Reliability**: IIS baselines & *Storm Arwen (2021) Review*; Discover Water mains bursts (127–168.5/1,000 km/yr); Siemens/Limble downtime & wrench-time surveys; industrial repair-vs-replace ratios.
-- **Reproducible Workspace**: [logs/thought_experiment_log.md](../logs/thought_experiment_log.md) (`Steps 000–017`), [data/task_index.json](../data/task_index.json), Python 3.11 suites [sim01](../simulations/sim01_mro_bottleneck/sim_mro_economy.py)–[sim06](../simulations/sim06_authenticity_legitimacy/sim_authenticity_legitimacy.py), LaTeX source [autoplanet_technical_report.tex](autoplanet_technical_report.tex), 18 vector PDF figures in `reports/figures/`, and [autoplanet_technical_report.pdf](autoplanet_technical_report.pdf).
+- **Reproducible Workspace**: [logs/thought_experiment_log.md](../logs/thought_experiment_log.md), [data/task_index.json](../data/task_index.json), Python 3.11 suites [sim01](../simulations/sim01_mro_bottleneck/sim_mro_economy.py)–[sim07](../simulations/sim07_ai_accuracy_errors/sim_ai_accuracy_errors.py), and playable 10-nation hex simulator [app/autoplanet_sim/index.html](../app/autoplanet_sim/index.html).

@@ -127,8 +127,11 @@
       `;
     }
 
-    // Storm overlay badge if active
-    if (sim.shocks.stormTurns > 0) {
+    // Active shock overlay badges
+    if (sim.shocks.cyberTurns > 0) {
+      html += `<rect x="280" y="8" width="340" height="24" rx="12" fill="rgba(244,63,94,0.24)" stroke="#f43f5e"/>
+               <text x="450" y="24" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700">🐛 CORRELATED AI BUG / CYBER OUTAGE (${sim.shocks.cyberTurns} QTR)</text>`;
+    } else if (sim.shocks.stormTurns > 0) {
       html += `<rect x="315" y="8" width="270" height="24" rx="12" fill="rgba(245,158,11,0.22)" stroke="#f59e0b"/>
                <text x="450" y="24" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">⚡ ${nation.stormName.toUpperCase()} ACTIVE (${sim.shocks.stormTurns} QTR)</text>`;
     }
@@ -251,6 +254,7 @@
         </div>
         <div class="tp-meta">
           <div>Chokepoint: <b>${cpLabel}</b></div>
+          <div>AI-Caused Faults: <b>${(st.aiBreakPct || 0).toFixed(0)}% of faults</b></div>
           <div>Depends on: <b>${depNames.length ? depNames.join(", ") : "Independent"}</b></div>
           <div>Override: <b>${ovLabel}</b></div>
         </div>
@@ -453,6 +457,9 @@
     document.getElementById("ctrl-infra").value = c.infra;
     document.getElementById("ctrl-targeted").checked = c.targeted;
     document.getElementById("ctrl-scrap").checked = c.scrap;
+    document.getElementById("ctrl-accuracy").value = c.aiAccuracy ?? 99.0;
+    document.getElementById("val-accuracy").textContent = `${(c.aiAccuracy ?? 99.0).toFixed(1)}%`;
+    document.getElementById("ctrl-verify").value = c.aiVerify || "full_stack";
     document.getElementById("ctrl-corp").value = c.corpTax;
     document.getElementById("val-corp").textContent = `${c.corpTax}%`;
     document.getElementById("ctrl-elite").value = c.eliteTax;
@@ -501,7 +508,7 @@
       : `${n.flag} ${n.name.toUpperCase()} • ${s.year} Q${s.quarter} • MID-TRANSITION AUDIT (TURN ${sim.turn} / ${sim.maxTurns})`;
     document.getElementById("sc-eyebrow").textContent = hdrTag;
     document.getElementById("sc-title").textContent = sc.verdictTitle;
-    document.getElementById("sc-subtitle").textContent = `Overall Sovereign Score: ${sc.total} / 100  •  Target Optimum: 96 / 100 (Grade S)`;
+    document.getElementById("sc-subtitle").textContent = `Overall Sovereign Score: ${sc.total} / 100  •  Target Optimum: 94 / 100 (Grade S)`;
 
     document.getElementById("sc-kpi-row").innerHTML = `
       <div class="sc-kpi"><span>Gross / Net GDP</span><strong>${s.grossGdp.toFixed(0)} / ${s.netGdpRel.toFixed(0)}%</strong><small>Opt: 151 / 145%</small></div>
@@ -769,6 +776,7 @@
   // Policy Sliders & Toggles
   const sliderMap = [
     ["ctrl-auto", "val-auto", "targetAuto", "%"],
+    ["ctrl-accuracy", "val-accuracy", "aiAccuracy", "%"],
     ["ctrl-corp", "val-corp", "corpTax", "%"],
     ["ctrl-elite", "val-elite", "eliteTax", "%"],
     ["ctrl-lvt", "val-lvt", "lvt", "%"],
@@ -781,7 +789,7 @@
     document.getElementById(elId).addEventListener("input", e => {
       const v = Number(e.target.value);
       sim.config[key] = v;
-      document.getElementById(valId).textContent = `${v}${sfx}`;
+      document.getElementById(valId).textContent = key === "aiAccuracy" ? `${v.toFixed(1)}${sfx}` : `${v}${sfx}`;
       renderAll();
     });
   }
@@ -789,6 +797,7 @@
   document.getElementById("ctrl-infra").addEventListener("change", e => { sim.config.infra = e.target.value; renderAll(); });
   document.getElementById("ctrl-targeted").addEventListener("change", e => { sim.config.targeted = e.target.checked; renderAll(); });
   document.getElementById("ctrl-scrap").addEventListener("change", e => { sim.config.scrap = e.target.checked; renderAll(); });
+  document.getElementById("ctrl-verify").addEventListener("change", e => { sim.config.aiVerify = e.target.value; renderAll(); });
   document.getElementById("ctrl-bridge").addEventListener("change", e => { sim.config.bankBridge = e.target.checked; renderAll(); });
   document.getElementById("ctrl-protocol").addEventListener("change", e => { sim.config.protocol = e.target.value; renderAll(); });
   document.getElementById("ctrl-resilience").addEventListener("change", e => { sim.config.resilience = e.target.value; renderAll(); });
@@ -837,6 +846,20 @@
         `Lowest Reserve: <b>${minStock.toFixed(1)}m</b> &bull; Burn: <b>${burnTxt}</b>`,
         `Settlement Freeze Risk: <b>${c.protocol === "sovereign_fiat_fx" ? "15% (Legacy Fiat/FX)" : "2% (Protected)"}</b>`,
         `Active Status: <b>${sim.shocks.dualFlashpointTurns > 0 ? `ACTIVE (${sim.shocks.dualFlashpointTurns} qtrs left)` : "Standby"}</b>`,
+      ];
+    } else if (shockType === "cyber") {
+      isDanger = true;
+      badge = "DURATION: 2 QTRS (6 MO)";
+      pillCls = "red";
+      title = "🐛 Correlated AI Bug / Cyberattack";
+      desc = "A faulty weight update, reasoning zero-day, or adversarial cyber exploit strikes deployed AI simultaneously—halting automated sectors, breaking un-interlocked hardware, and hitting bank CET1.";
+      const vMode = c.aiVerify || "full_stack";
+      const blastPct = vMode === "full_stack" ? "24% (4-Model Diverse)" : (vMode === "interlocks" ? "80% (Monoculture)" : "85% (Unconstrained)");
+      const ilTxt = vMode === "monoculture" ? "None (Severe Physical Breakage!)" : "Active (Hardware Protected)";
+      meta = [
+        `Monoculture Blast Radius: <b>${blastPct}</b>`,
+        `Physical Interlocks: <b>${ilTxt}</b>`,
+        `Active Status: <b>${sim.shocks.cyberTurns > 0 ? `ACTIVE (${sim.shocks.cyberTurns} qtrs left)` : "Standby"}</b>`,
       ];
     }
 

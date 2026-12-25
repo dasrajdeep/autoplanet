@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+<rect width="900" height="480" fill="#0b1222"/>
+<text x="450.0" y="30" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="18" font-weight="700">Simulation 7C: The Verification Bottleneck — Human Auditors vs. Net GDP</text>
+<text x="450.0" y="51" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="12">With hardware interlocks + multi-model diversity (3% CapEx), 1.0–1.5% human verification stewards unlock peak Net GDP &amp; Bank Solvency</text>
+<line x1="78" y1="408.0" x2="864" y2="408.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="412.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">20%</text>
+<line x1="78" y1="325.1" x2="864" y2="325.1" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="329.1" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">40%</text>
+<line x1="78" y1="242.1" x2="864" y2="242.1" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="246.1" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">60%</text>
+<line x1="78" y1="159.2" x2="864" y2="159.2" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="163.2" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">80%</text>
+<line x1="78" y1="76.3" x2="864" y2="76.3" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="80.3" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">100%</text>
+<line x1="78.0" y1="68" x2="78.0" y2="408" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="78.0" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">0.0%</text>
+<line x1="176.2" y1="68" x2="176.2" y2="408" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="176.2" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">0.5%</text>
+<line x1="274.5" y1="68" x2="274.5" y2="408" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="274.5" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">1.0%</text>
+<line x1="372.8" y1="68" x2="372.8" y2="408" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="372.8" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">1.5%</text>
+<line x1="471.0" y1="68" x2="471.0" y2="408" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="471.0" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">2.0%</text>
+<line x1="667.5" y1="68" x2="667.5" y2="408" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="667.5" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">3.0%</text>
+<line x1="864.0" y1="68" x2="864.0" y2="408" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="864.0" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">4.0%</text>
+<text x="471.0" y="462" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="12" font-weight="600">Human Verification &amp; Red-Team Audit Stewards (% of Workforce)</text>
+<text x="22" y="238.0" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="12" font-weight="600" transform="rotate(-90 22 238.0)">Year-10 Net GDP (% Baseline, Net of Audit Wage &amp; Compute Overhead)</text>
+<polyline fill="none" stroke="#10b981" stroke-width="3" points="78.0,97.5 176.2,97.3 274.5,98.0 372.8,99.3 471.0,100.9 667.5,104.6 864.0,108.5"/>
+<circle cx="78.0" cy="97.5" r="4.2" fill="#10b981" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="176.2" cy="97.3" r="4.2" fill="#10b981" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="274.5" cy="98.0" r="4.2" fill="#10b981" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="372.8" cy="99.3" r="4.2" fill="#10b981" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="471.0" cy="100.9" r="4.2" fill="#10b981" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="667.5" cy="104.6" r="4.2" fill="#10b981" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="864.0" cy="108.5" r="4.2" fill="#10b981" stroke="#0b1222" stroke-width="1.5"/>
+<polyline fill="none" stroke="#38bdf8" stroke-width="3" points="78.0,121.7 176.2,115.2 274.5,112.3 372.8,111.5 471.0,111.9 667.5,114.5 864.0,118.0"/>
+<circle cx="78.0" cy="121.7" r="4.2" fill="#38bdf8" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="176.2" cy="115.2" r="4.2" fill="#38bdf8" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="274.5" cy="112.3" r="4.2" fill="#38bdf8" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="372.8" cy="111.5" r="4.2" fill="#38bdf8" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="471.0" cy="111.9" r="4.2" fill="#38bdf8" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="667.5" cy="114.5" r="4.2" fill="#38bdf8" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="864.0" cy="118.0" r="4.2" fill="#38bdf8" stroke="#0b1222" stroke-width="1.5"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="3" points="78.0,204.1 176.2,147.9 274.5,138.9 372.8,134.4 471.0,132.7 667.5,133.3 864.0,136.1"/>
+<circle cx="78.0" cy="204.1" r="4.2" fill="#f59e0b" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="176.2" cy="147.9" r="4.2" fill="#f59e0b" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="274.5" cy="138.9" r="4.2" fill="#f59e0b" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="372.8" cy="134.4" r="4.2" fill="#f59e0b" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="471.0" cy="132.7" r="4.2" fill="#f59e0b" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="667.5" cy="133.3" r="4.2" fill="#f59e0b" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="864.0" cy="136.1" r="4.2" fill="#f59e0b" stroke="#0b1222" stroke-width="1.5"/>
+<polyline fill="none" stroke="#f43f5e" stroke-width="3" points="78.0,294.0 176.2,238.4 274.5,194.2 372.8,163.4 471.0,152.1 667.5,151.0 864.0,153.2"/>
+<circle cx="78.0" cy="294.0" r="4.2" fill="#f43f5e" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="176.2" cy="238.4" r="4.2" fill="#f43f5e" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="274.5" cy="194.2" r="4.2" fill="#f43f5e" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="372.8" cy="163.4" r="4.2" fill="#f43f5e" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="471.0" cy="152.1" r="4.2" fill="#f43f5e" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="667.5" cy="151.0" r="4.2" fill="#f43f5e" stroke="#0b1222" stroke-width="1.5"/>
+<circle cx="864.0" cy="153.2" r="4.2" fill="#f43f5e" stroke="#0b1222" stroke-width="1.5"/>
+<rect x="499" y="306" width="356" height="94" rx="7" fill="#0f172a" fill-opacity="0.93" stroke="#334155"/>
+<line x1="511" y1="322" x2="533" y2="322" stroke="#10b981" stroke-width="3"/>
+<text x="541" y="326" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="11.2">99.5% Raw AI Accuracy (Frontier Verified)</text>
+<line x1="511" y1="342" x2="533" y2="342" stroke="#38bdf8" stroke-width="3"/>
+<text x="541" y="346" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="11.2">98.0% Raw AI Accuracy (Strong Production)</text>
+<line x1="511" y1="362" x2="533" y2="362" stroke="#f59e0b" stroke-width="3"/>
+<text x="541" y="366" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="11.2">95.0% Raw AI Accuracy (Fallible General AI)</text>
+<line x1="511" y1="382" x2="533" y2="382" stroke="#f43f5e" stroke-width="3"/>
+<text x="541" y="386" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="11.2">92.0% Raw AI Accuracy (Noisy Unconstrained)</text>
+</svg>

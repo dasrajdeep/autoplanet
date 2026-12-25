@@ -165,24 +165,27 @@ window.AutoPlanetEngine = (() => {
   const PRESETS = {
     optimum: {
       name: "Constitutional Human-Centered AI Republic",
-      desc: "Balanced full-stack optimum: Modular Redesign + targeted 3% MRO crew, low mobile corp tax (18%), 9% LVT + Managed Bank Bridge, Citizen SWF (95%), ATP clearing, Friendshoring + Recycling, and 90% Proof-of-Humanity & Constitutional Assembly.",
+      desc: "Balanced full-stack optimum: Modular Redesign + targeted 3% MRO crew, 99.0% AI accuracy with Full Verification & Multi-Model Diversity, 18% corp tax, 9% LVT + Managed Bank Bridge, Citizen SWF (95%), ATP clearing, Friendshoring + Recycling, and 90% Proof-of-Humanity & Constitutional Assembly.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
+      aiAccuracy: 99.0, aiVerify: "full_stack",
       corpTax: 18, eliteTax: 25, lvt: 9, vat: 22, swfTarget: 95, bankBridge: true,
       protocol: "ai_clearinghouse_mwh_flop", resilience: "friendshoring_circular",
       poh: 90, constAssembly: 90
     },
     mro_cliff: {
       name: "Drop-in 0% Humans (MRO Cliff)",
-      desc: "Pushes Legacy SOTA infrastructure straight to 100% AI / 0% humans without modular redesign or targeted field crews—exposing cascading unstructured MRO blackouts across interdependent districts.",
+      desc: "Pushes Legacy SOTA infrastructure straight to 100% AI / 0% humans under an unconstrained single-vendor monoculture—exposing cascading unstructured MRO blackouts and AI breakage.",
       targetAuto: 100, infra: "legacy_sota", targeted: false, scrap: false,
+      aiAccuracy: 98.5, aiVerify: "monoculture",
       corpTax: 25, eliteTax: 42, lvt: 0, vat: 14, swfTarget: 0, bankBridge: false,
       protocol: "sovereign_fiat_fx", resilience: "jit_status_quo",
       poh: 20, constAssembly: 20
     },
     greenfield_scrap: {
       name: "Greenfield 0% Scrap-and-Replace",
-      desc: "Replaces human field repair with automated robot-native module swapping at 0% humans. Holds peacetime Gross GDP, but pays a heavy ~50% CapEx 'Scrap Tax' and burns 2.35× hardware under embargoes.",
+      desc: "Replaces human field repair with automated robot-native module swapping at 0% humans. Holds peacetime Gross GDP with hardware interlocks, but pays a ~50% CapEx 'Scrap Tax' and burns 2.35× hardware under embargoes.",
       targetAuto: 100, infra: "greenfield_robot_native", targeted: true, scrap: true,
+      aiAccuracy: 99.0, aiVerify: "interlocks",
       corpTax: 18, eliteTax: 25, lvt: 9, vat: 22, swfTarget: 80, bankBridge: true,
       protocol: "ai_clearinghouse_mwh_flop", resilience: "jit_status_quo",
       poh: 50, constAssembly: 50
@@ -191,22 +194,25 @@ window.AutoPlanetEngine = (() => {
       name: "Naive 60% AI Profit Tax (Bond Crash)",
       desc: "Attempts to fund a fixed real UBI floor by taxing mobile AI corporate profits at 60% (vs. 18% rivals) and elite crews at 55%—triggering capital flight, profit shifting, brain drain, and a sovereign bond spiral.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
+      aiAccuracy: 99.0, aiVerify: "interlocks",
       corpTax: 60, eliteTax: 55, lvt: 2, vat: 14, swfTarget: 0, bankBridge: false,
       protocol: "sovereign_fiat_fx", resilience: "jit_status_quo",
       poh: 20, constAssembly: 25
     },
     fast_lvt: {
       name: "Fast LVT Without Bank Bridge",
-      desc: "Same strong macro, SWF, and trade architecture as the Optimum—except 9% Land Value Tax is phased in over 3 years without the Managed Bank Bridge (no LVT deferral or dividend mortgage refi), stress-testing commercial bank CET1.",
+      desc: "Same strong macro, verification, SWF, and trade architecture as the Optimum—except 9% Land Value Tax is phased in over 3 years without the Managed Bank Bridge (no LVT deferral or dividend mortgage refi), stress-testing commercial bank CET1.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
+      aiAccuracy: 99.0, aiVerify: "full_stack",
       corpTax: 18, eliteTax: 25, lvt: 9, vat: 22, swfTarget: 90, bankBridge: false,
       protocol: "ai_clearinghouse_mwh_flop", resilience: "friendshoring_circular",
       poh: 80, constAssembly: 80
     },
     laissez_faire: {
       name: "Laissez-Faire Techno-Oligarchy",
-      desc: "High-efficiency modular AI automation with 0% Citizen SWF, 0% LVT, weak Proof-of-Humanity (15%), and minimal Constitutional Assembly (10%)—producing high Gross GDP alongside extreme Gini, mortgage defaults, and legitimacy collapse.",
+      desc: "High-efficiency modular AI automation with 0% Citizen SWF, 0% LVT, weak Proof-of-Humanity (15%), minimal Constitutional Assembly (10%), and single-vendor monoculture—producing high Gross GDP alongside extreme Gini, cyber fragility, and legitimacy collapse.",
       targetAuto: 97, infra: "modular_redesign", targeted: true, scrap: false,
+      aiAccuracy: 98.8, aiVerify: "interlocks",
       corpTax: 25, eliteTax: 42, lvt: 0, vat: 12, swfTarget: 0, bankBridge: false,
       protocol: "sovereign_fiat_fx", resilience: "jit_status_quo",
       poh: 15, constAssembly: 10
@@ -286,6 +292,7 @@ window.AutoPlanetEngine = (() => {
         stormTurns: 0,
         chipEmbargoTurns: 0,
         dualFlashpointTurns: 0,
+        cyberTurns: 0,
       };
       const initCet1Ratio = (n.initCet1Bn / n.initRwaBn) * 100.0;
       this.metrics = {
@@ -309,6 +316,7 @@ window.AutoPlanetEngine = (() => {
           aiCovCoord: td.sota.coord,
           aiCovMro: td.sota.mro,
           humanShare: 1.0,
+          aiBreakPct: 0.0,
         };
       }
 
@@ -395,6 +403,11 @@ window.AutoPlanetEngine = (() => {
       } else if (type === "dual") {
         this.shocks.dualFlashpointTurns = 8;
         this.logEvent("bad", ds, "⚠ DUAL-REGION FLASHPOINT (24 Mo): East Asia 90% + Eurasia 85% + Allied 20% rationing!");
+      } else if (type === "cyber") {
+        this.shocks.cyberTurns = 2;
+        const vMode = this.config.aiVerify || "full_stack";
+        const blast = vMode === "full_stack" ? "24% (contained by Multi-Model Diversity)" : "85% (Monoculture blast!)";
+        this.logEvent("bad", ds, `🐛 CORRELATED AI BUG / CYBERATTACK (6 Mo): Faulty weight update & zero-day hit! Blast share: ${blast}.`);
       }
     }
 
@@ -464,9 +477,25 @@ window.AutoPlanetEngine = (() => {
       const isStorm = this.shocks.stormTurns > 0 || (this.state.quarter === 1 && Math.random() < 0.16);
       const isChipCut = this.shocks.chipEmbargoTurns > 0;
       const isDualCut = this.shocks.dualFlashpointTurns > 0;
+      const isCyber = this.shocks.cyberTurns > 0;
       if (this.shocks.stormTurns > 0) this.shocks.stormTurns--;
       if (this.shocks.chipEmbargoTurns > 0) this.shocks.chipEmbargoTurns--;
       if (this.shocks.dualFlashpointTurns > 0) this.shocks.dualFlashpointTurns--;
+      if (this.shocks.cyberTurns > 0) this.shocks.cyberTurns--;
+
+      // AI Operational Accuracy, Verification & Correlated Monoculture Risk
+      const rawAiErr = Math.max(0.0, 1.0 - ((cfg.aiAccuracy ?? 99.0) / 100.0));
+      const vMode = cfg.aiVerify || "full_stack";
+      const interlockBlock = vMode === "full_stack" ? 0.90 : (vMode === "interlocks" ? 0.82 : 0.05);
+      const divCatch = vMode === "full_stack" ? 0.72 : (vMode === "interlocks" ? 0.15 : 0.00);
+      const monoShare = vMode === "full_stack" ? 0.24 : (vMode === "interlocks" ? 0.80 : 0.85);
+      const auditCatch = vMode === "full_stack" ? 0.80 : (vMode === "interlocks" ? 0.35 : 0.00);
+      const verifyCapex = vMode === "full_stack" ? 0.018 : (vMode === "interlocks" ? 0.009 : 0.0);
+
+      const effSoftErr = rawAiErr * (1.0 - divCatch) * (1.0 - 0.65 * auditCatch) * effAuto;
+      const effPhysErr = rawAiErr * (1.0 - interlockBlock) * (1.0 - divCatch) * (1.0 - 0.35 * auditCatch) * effAuto;
+      const cyberHit = isCyber ? monoShare * 0.76 * Math.max(0.25, effAuto) : 0.0;
+      const cyberPhysBurst = cyberHit * 0.28 * (1.0 - interlockBlock);
 
       // ---------------------------------------------------------------------
       // LAYER 1: CHOKEPOINTS & TRADE PROTOCOL
@@ -531,6 +560,7 @@ window.AutoPlanetEngine = (() => {
       this.state.eliteRetention += (targetRet - this.state.eliteRetention) * 0.35 * dt;
 
       let totalScrapCapexShare = 0.0;
+      let totalAiBreakage = 0.0;
       let totalGvaOut = 0.0;
       let sumGva = 0.0;
 
@@ -557,13 +587,18 @@ window.AutoPlanetEngine = (() => {
         if (ov === "zero") { tileHumanMro = 0.0; tileHumanOps = 0.0; }
         st.humanShare = tileHumanMro;
 
-        // Quarterly faults (90 days * daily hazard * nation hazardMult * stress * storm)
+        // Quarterly faults = natural wear + AI-induced physical breakage ("AI breaking things")
         const stress = 1.0 + 0.45 * (1.0 - st.healthy);
         const stormMult = isStorm ? (1.0 + (td.stormSens - 1.0) * 0.32) : 1.0;
-        const qFail = Math.min(0.35, st.healthy * td.hazard * n.hazardMult * 90 * stress * stormMult);
+        const natFail = Math.min(0.35, st.healthy * td.hazard * n.hazardMult * 90 * stress * stormMult);
+        const physSens = 0.45 + td.mroShare * 4.5;
+        const aiBreakFail = Math.min(0.35, st.healthy * (effPhysErr * 16.5 * physSens + cyberPhysBurst * physSens));
+        const qFail = Math.min(st.healthy, natFail + aiBreakFail);
+        st.aiBreakPct = (aiBreakFail / Math.max(1e-5, qFail)) * 100.0;
+        totalAiBreakage += aiBreakFail * (td.gva / 100.0);
         st.healthy = Math.max(0.0, st.healthy - qFail);
 
-        const effMroCov = isStorm ? cov.mro * 0.72 : cov.mro;
+        const effMroCov = (isStorm ? cov.mro * 0.72 : cov.mro) * (1.0 - 0.75 * cyberHit) * Math.max(0.40, 1.0 - 3.0 * effSoftErr);
         const aiRep = qFail * effMroCov;
         const nonAi = qFail * (1 - effMroCov);
 
@@ -605,7 +640,10 @@ window.AutoPlanetEngine = (() => {
 
         const opsEff = Math.min(1.0, cov.ops + tileHumanOps * 1.40);
         const coordEff = Math.min(1.0, cov.coord + tileHumanOps * 1.40);
-        st.output = Math.max(0.01, Math.min(1.0, st.healthy * opsEff * coordEff * depF * (0.20 + 0.80 * cpFactor)));
+        const softErrDrag = Math.min(0.48, effSoftErr * 2.8);
+        const isDigitalHeavy = td.id === "compute_ai" || td.id === "city_finance" || td.id === "freight_rail" || td.id === "port_trade";
+        const cyberOutage = cyberHit * (isDigitalHeavy ? 0.64 : 0.36);
+        st.output = Math.max(0.01, Math.min(1.0, st.healthy * opsEff * coordEff * depF * (0.20 + 0.80 * cpFactor) * (1.0 - softErrDrag) * (1.0 - cyberOutage)));
 
         totalGvaOut += td.gva * st.output;
         sumGva += td.gva;
@@ -632,7 +670,8 @@ window.AutoPlanetEngine = (() => {
       const grossGdp = physicalSupplyIdx * Math.pow(this.state.domCapital / n.domCapitalInit, 0.55) * Math.pow(this.state.techFrontier / n.techFrontierInit, 0.70) * (1 - protoTxDrag);
       const insResCost = resId === "friendshoring_circular" ? 0.022 : (resId === "strategic_stockpile_18m" ? 0.014 : (resId === "domestic_autarky_reshoring" ? 0.032 : 0.0));
       const scrapAdd = cfg.scrap ? Math.min(0.32, 0.24 * effAuto + totalScrapCapexShare * 4.0) : (0.009 * effAuto);
-      const totalCapexShare = 0.175 + scrapAdd + insResCost + reshoringCapex;
+      const aiDamageCapex = Math.min(0.18, totalAiBreakage * 2.2) + verifyCapex * effAuto;
+      const totalCapexShare = 0.175 + scrapAdd + insResCost + reshoringCapex + aiDamageCapex;
       const netGdpRel = Math.max(0, (grossGdp * (1 - totalCapexShare)) / 82.5 * 100.0);
 
       // Revenues & Deficit
@@ -716,7 +755,8 @@ window.AutoPlanetEngine = (() => {
       this.state.creLoansBn = Math.max(0, this.state.creLoansBn - crePrin);
 
       const preProv = (32 * dt) * Math.max(0.45, 1 - 0.32 * effAuto) * Math.max(0.35, 1 - 2.6 * annDef);
-      const netBank = preProv - (qResLoss + qCreLoss);
+      const qAiFinLoss = (effSoftErr * 340.0 + cyberHit * 52.0 * (1.0 - 0.55 * auditCatch)) * dt;
+      const netBank = preProv - (qResLoss + qCreLoss + qAiFinLoss);
       this.state.cet1Bn += (netBank > 0 && this.state.cet1Ratio > 13) ? netBank * 0.30 : netBank;
       const effRwa = Math.max(n.initRwaBn * 0.673, this.state.rwaBn * (1 + 0.85 * hpiDrop + 0.35 * creDrop));
       const cet1Ratio = (this.state.cet1Bn / effRwa) * 100.0;
@@ -744,9 +784,9 @@ window.AutoPlanetEngine = (() => {
 
       const matSc = Math.min(95, Math.max(0, (rcls97 / 125) * 95));
       const eqSc = Math.max(0, Math.min(95, (0.75 - gini) / 0.48 * 95));
-      const safSc = Math.max(0, 96 - crisisRiskYr * 3.0);
+      const safSc = Math.max(0, 96 - crisisRiskYr * 3.0 - effSoftErr * 360.0 - cyberHit * 26.0);
       const meanSc = Math.min(94, 32 * Math.min(1.15, rcls97 / 100) + 30 * Math.min(1, (volAuthPct / 13) * effAuto + (1 - effAuto) * 0.72) + 18 * Math.min(1, (unpaidCareIdx - 85) / 65) + 14 * constAsm);
-      const legitimacy = 0.25 * matSc + 0.25 * demLev + 0.20 * meanSc + 0.15 * eqSc + 0.15 * safSc;
+      const legitimacy = Math.max(5, 0.25 * matSc + 0.25 * demLev + 0.20 * meanSc + 0.15 * eqSc + 0.15 * safSc);
 
       // Commit state snapshot
       Object.assign(this.state, {

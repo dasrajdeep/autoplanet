@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+<rect width="900" height="480" fill="#0b1222"/>
+<text x="450.0" y="30" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="18" font-weight="700">Simulation 7B: Correlated "AI CrowdStrike" Zero-Day Outage (99.0% Accuracy)</text>
+<text x="450.0" y="51" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="12">Month 36 faulty weight update / cyber exploit hits monoculture (85% share) vs. 4-model diverse verified stack (24% share)</text>
+<rect x="274.5" y="68" width="32.8" height="342" fill="#f43f5e" fill-opacity="0.18"/>
+<text x="290.9" y="84" text-anchor="middle" fill="#fda4af" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="700">ZERO-DAY</text>
+<line x1="78" y1="410.0" x2="864" y2="410.0" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="414.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">0%</text>
+<line x1="78" y1="344.9" x2="864" y2="344.9" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="348.9" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">20%</text>
+<line x1="78" y1="279.7" x2="864" y2="279.7" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="283.7" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">40%</text>
+<line x1="78" y1="214.6" x2="864" y2="214.6" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="218.6" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">60%</text>
+<line x1="78" y1="149.4" x2="864" y2="149.4" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="153.4" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">80%</text>
+<line x1="78" y1="84.3" x2="864" y2="84.3" stroke="#1e293b" stroke-width="1"/>
+<text x="68" y="88.3" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="11">100%</text>
+<line x1="78.0" y1="68" x2="78.0" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="78.0" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 2.0</text>
+<line x1="176.2" y1="68" x2="176.2" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="176.2" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 2.5</text>
+<line x1="274.5" y1="68" x2="274.5" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="274.5" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 3.0</text>
+<line x1="372.8" y1="68" x2="372.8" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="372.8" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 3.5</text>
+<line x1="471.0" y1="68" x2="471.0" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="471.0" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 4.0</text>
+<line x1="569.2" y1="68" x2="569.2" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="569.2" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 4.5</text>
+<line x1="667.5" y1="68" x2="667.5" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="667.5" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 5.0</text>
+<line x1="765.8" y1="68" x2="765.8" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="765.8" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 5.5</text>
+<line x1="864.0" y1="68" x2="864.0" y2="410" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="864.0" y="430" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="11">Yr 6.0</text>
+<text x="471.0" y="462" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="12" font-weight="600">Simulation Timeline (Shock Injected at Year 3.0)</text>
+<text x="22" y="239.0" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="12" font-weight="600" transform="rotate(-90 22 239.0)">Gross Economic Output (% Baseline)</text>
+<polyline fill="none" stroke="#f43f5e" stroke-width="3" points="78.0,271.1 94.4,272.8 110.8,274.3 127.1,275.7 143.5,277.1 159.9,278.3 176.2,279.5 192.6,280.6 209.0,281.7 225.4,282.7 241.8,283.6 258.1,284.5 274.5,360.9 290.9,374.9 307.2,350.1 323.6,343.3 340.0,340.9 356.4,339.3 372.8,337.9 389.1,336.6 405.5,335.4 421.9,334.2 438.2,333.1 454.6,332.1 471.0,331.1 487.4,330.2 503.7,329.4 520.1,328.5 536.5,327.8 552.9,327.1 569.2,326.4 585.6,325.7 602.0,325.1 618.4,324.6 634.8,324.0 651.1,323.5 667.5,323.1 683.9,322.6 700.2,322.2 716.6,321.8 733.0,321.4 749.4,321.1 765.8,320.7 782.1,320.4 798.5,320.1 814.9,319.8 831.2,319.6 847.6,319.3 864.0,319.1"/>
+<circle cx="290.9" cy="374.9" r="4.5" fill="#f43f5e" stroke="#fff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="3" points="78.0,134.5 94.4,134.9 110.8,135.3 127.1,135.7 143.5,136.1 159.9,136.5 176.2,136.9 192.6,137.3 209.0,137.7 225.4,138.1 241.8,138.5 258.1,138.9 274.5,311.4 290.9,346.4 307.2,304.9 323.6,285.3 340.0,277.5 356.4,275.2 372.8,274.5 389.1,274.3 405.5,274.4 421.9,274.4 438.2,274.6 454.6,274.7 471.0,274.8 487.4,274.9 503.7,275.0 520.1,275.1 536.5,275.3 552.9,275.4 569.2,275.5 585.6,275.6 602.0,275.7 618.4,275.9 634.8,276.0 651.1,276.1 667.5,276.2 683.9,276.3 700.2,276.4 716.6,276.6 733.0,276.7 749.4,276.8 765.8,276.9 782.1,277.0 798.5,277.1 814.9,277.3 831.2,277.4 847.6,277.5 864.0,277.6"/>
+<circle cx="290.9" cy="346.4" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#38bdf8" stroke-width="3" points="78.0,109.9 94.4,109.9 110.8,109.9 127.1,109.9 143.5,109.9 159.9,109.9 176.2,109.9 192.6,109.9 209.0,109.9 225.4,109.9 241.8,109.9 258.1,109.9 274.5,281.2 290.9,319.8 307.2,263.3 323.6,226.1 340.0,201.5 356.4,186.1 372.8,175.7 389.1,167.3 405.5,160.6 421.9,155.4 438.2,151.7 454.6,148.9 471.0,147.0 487.4,145.5 503.7,144.1 520.1,143.0 536.5,142.1 552.9,141.2 569.2,140.4 585.6,139.6 602.0,139.0 618.4,138.3 634.8,137.6 651.1,137.0 667.5,136.3 683.9,135.6 700.2,135.0 716.6,134.3 733.0,133.6 749.4,133.0 765.8,132.3 782.1,131.6 798.5,131.0 814.9,130.3 831.2,129.7 847.6,129.0 864.0,128.3"/>
+<circle cx="290.9" cy="319.8" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#10b981" stroke-width="3" points="78.0,90.0 94.4,90.0 110.8,90.0 127.1,90.0 143.5,90.0 159.9,90.0 176.2,90.0 192.6,90.0 209.0,90.0 225.4,90.0 241.8,90.0 258.1,90.0 274.5,152.1 290.9,177.6 307.2,148.0 323.6,128.9 340.0,115.3 356.4,106.6 372.8,100.8 389.1,96.9 405.5,94.2 421.9,92.5 438.2,91.5 454.6,90.9 471.0,90.6 487.4,90.4 503.7,90.2 520.1,90.1 536.5,90.1 552.9,90.1 569.2,90.1 585.6,90.1 602.0,90.0 618.4,90.0 634.8,90.0 651.1,90.0 667.5,90.0 683.9,90.0 700.2,90.0 716.6,90.0 733.0,90.0 749.4,90.0 765.8,90.0 782.1,90.0 798.5,90.0 814.9,90.0 831.2,90.0 847.6,90.0 864.0,90.0"/>
+<circle cx="290.9" cy="177.6" r="4.5" fill="#10b981" stroke="#fff" stroke-width="1.2"/>
+<rect x="454" y="308" width="402" height="94" rx="7" fill="#0f172a" fill-opacity="0.93" stroke="#334155"/>
+<line x1="464" y1="324" x2="484" y2="324" stroke="#f43f5e" stroke-width="3"/>
+<text x="490" y="328" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="10.8">1. Unconstrained Monoculture — Trough 10.8% | Min CET1 1.9%</text>
+<line x1="464" y1="344" x2="484" y2="344" stroke="#f59e0b" stroke-width="3"/>
+<text x="490" y="348" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="10.8">2. Scrap-and-Replace Monoculture — Trough 19.5% | Min CET1 3.8%</text>
+<line x1="464" y1="364" x2="484" y2="364" stroke="#38bdf8" stroke-width="3"/>
+<text x="490" y="368" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="10.8">3. Hardware Interlocks + 3% MRO — Trough 27.7% | Min CET1 13.3%</text>
+<line x1="464" y1="384" x2="484" y2="384" stroke="#10b981" stroke-width="3"/>
+<text x="490" y="388" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="10.8">4. Full Verification Stack — Trough 71.4% | Min CET1 15.1%</text>
+</svg>
