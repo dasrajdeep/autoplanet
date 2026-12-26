@@ -21,9 +21,9 @@ You can jump directly to any sovereign nation, preset, turn count, or mid-game s
 - `index.html?nation=us&preset=fast_lvt&turns=60` — US 30-year fixed mortgages cushioning a Fast LVT stress test
 - `index.html?nation=no&preset=optimum&turns=60` — Norway Day-1 Citizen SWF transition
 
-### Sovereign Nation Selector (10 Empirical Archetypes)
-Switch live between **10 distinct sovereign nations** (`nations.js`), each with localized hex district names, GVA weights, external trading regions, localized climate/physical shocks, starting Debt/SWF/CET1/mortgage structures, and domestic chokepoint endowments (`CHIPS`, `RARE_EARTH`, `GOES`, `APIS`):
-`UK` (Baseline) · `USA` · `Norway` · `Japan` · `Singapore` · `Germany` · `Taiwan` · `China` · `India` · `UAE`.
+### Sovereign Nation Selector (10 National-Account Archetypes)
+Switch live between **10 sovereign nations** (`nations.js`), each calibrated with explicit **18-district GVA vectors** from official 2024–2025 national accounts (`ONS`, `BEA`, `SSB`, `Cabinet Office ESRI`, `SingStat`, `Destatis`, `DGBAS`, `NBS`, `MoSPI`, `FCSC`), **IMF WEO 2025 gross debt**, **BIS / central-bank CET1 & household debt**, **OECD / World Bank labor share & Gini**, **SWF % GDP**, and domestic chokepoint shares (`CHIPS`, `RARE_EARTH`, `GOES`, `APIS`). See [docs/country_calibrations.md](../../docs/country_calibrations.md) for the complete data tables and calibration scope.
+`UK` · `USA` · `Norway` · `Japan` · `Singapore` · `Germany` · `Taiwan` · `China` · `India` · `UAE`.
 
 ---
 

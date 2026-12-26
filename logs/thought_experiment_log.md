@@ -506,3 +506,13 @@ Chronological, traceable record of the AutoPlanet thought experiment.
   - Added **AI Operational Accuracy (`90.0%–99.9%`)** slider, **AI Verification & Model Diversity** dropdown (`Monoculture`, `Hardware Interlocks`, `Interlocks + Multi-Model + Auditors`), live **`AI-Caused Faults %`** readout in tile popups, and a 4th shock injector (**`🐛 AI Bug / Cyber`** with hover popup and map banner).
   - Verified all 6 presets, accuracy breakage sweeps, and cyber shock contagion in Node and visually verified in headless Chrome (`1440×900`).
   - Updated `reports/autoplanet_technical_report.md`, `logs/bottlenecks_and_capabilities.md`, and `README.md`.
+
+---
+
+## Step 032 — Upgraded All 10 Sovereign Nations in `AutoPlanet Sim` with Official National Accounts & BIS/IMF Calibrations
+- **Timestamp**: 2026-12-25 16:26 PST
+- **User Prompt / Direction**: Improve the calibration for the other countries using national-account tables and public macro-financial datasets.
+- **Empirical Sources Pulled & Integrated (`docs/country_calibrations.md`, `app/autoplanet_sim/nations.js`, `engine.js`, `ui.js`)**:
+  - Replaced `gvaMult` approximations with explicit **18-district `gvaShares` vectors (each summing to exact `100.0%`)** mapped from official 2024–2025 national accounts: **ONS** (UK), **BEA NAICS** (USA), **SSB** (Norway), **Cabinet Office ESRI** (Japan), **SingStat** (Singapore), **Destatis** (Germany), **DGBAS** (Taiwan — `39.5%` Mfg), **NBS** (China — `25.0%` Mfg), **MoSPI** (India — `17.8%` Agri), and **FCSC** (UAE — `76.6%` non-oil).
+  - Updated **IMF WEO 2025 gross debt**, **2025 10-yr sovereign bond yields**, **BIS/Central Bank CET1 ratios**, **BIS/CEIC household debt-to-GDP** (e.g., Taiwan `94.3%`, Norway `87.5%`, US `68.5%`, China `59%`, Germany `49%`, Singapore `48%`, UAE `24.5%`), **SWF % GDP** (Norway `330%`, UAE `250%`, Singapore `180%`, China `20%`), and **OECD/World Bank labor share & Gini**.
+  - Displayed live official data citations and macro badges (`Debt`, `CET1`, `HH Debt`, `SWF`, `Chips`, `Mfg`) inside the Nation Selector card, and verified all 10 nations across Optimum and Fast-LVT stress tests in Node + headless Chrome.

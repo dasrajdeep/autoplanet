@@ -262,8 +262,8 @@ window.AutoPlanetEngine = (() => {
       const n = this.getNation();
       const raw = TILE_DEFS.map(td => {
         const lbl = (n.tileLabels && n.tileLabels[td.id]) || {};
-        const mult = (n.gvaMult && n.gvaMult[td.id]) || 1.0;
-        return { ...td, name: lbl.name || td.name, short: lbl.short || td.short, _rawGva: td.gva * mult };
+        const explicit = n.gvaShares && typeof n.gvaShares[td.id] === "number" ? n.gvaShares[td.id] : td.gva;
+        return { ...td, name: lbl.name || td.name, short: lbl.short || td.short, _rawGva: explicit };
       });
       const sum = raw.reduce((a, b) => a + b._rawGva, 0);
       return raw.map(td => ({ ...td, gva: (td._rawGva / sum) * 100.0 }));
@@ -674,8 +674,9 @@ window.AutoPlanetEngine = (() => {
       const totalCapexShare = 0.175 + scrapAdd + insResCost + reshoringCapex + aiDamageCapex;
       const netGdpRel = Math.max(0, (grossGdp * (1 - totalCapexShare)) / 82.5 * 100.0);
 
-      // Revenues & Deficit
-      const legLabor = 0.51 * (1 - effAuto);
+      // Revenues & Deficit (calibrated to each nation's official labor share of GDP)
+      const baseLegLabor = Math.max(0.30, (n.laborShare || 0.54) - 0.03);
+      const legLabor = baseLegLabor * (1 - effAuto);
       const eliteLabor = 0.03 + 0.08 * effAuto * this.state.eliteRetention;
       const capShare = 1.0 - legLabor - eliteLabor;
       const taxableProf = 0.55 / (1 + 3.5 * corpGap * (0.3 + 0.7 * effAuto));
@@ -727,14 +728,15 @@ window.AutoPlanetEngine = (() => {
       const pScarce = 1.0 + (0.42 * effAuto + 0.30 * Math.max(0, hhCons / 62 - 0.85)) * commonsDamp;
       const cpi = 0.62 * pRepro + 0.38 * pScarce;
       const vatFactor = (1 + effVat) / 1.12;
-      const rcls97 = ((afterTaxLeg + ubi + swfDiv) / (cpi * vatFactor)) / 42.7 * 100.0;
+      const rclsBase = (baseLegLabor * 0.625 + 0.09 + n.initSwfEquity * 0.46 * 0.42) * 100.0;
+      const rcls97 = ((afterTaxLeg + ubi + swfDiv) / (cpi * vatFactor)) / Math.max(25, rclsBase) * 100.0;
 
       // ---------------------------------------------------------------------
       // LAYER 4: COMMERCIAL BANKING CET1 & REAL ESTATE COLLATERAL
       // ---------------------------------------------------------------------
       const lvtCapHit = ((cfg.lvt / 100) * policyRamp / 0.09) * 0.28 * n.lvtShockMult * (cfg.bankBridge ? 0.50 : 1.22);
       const rateHit = Math.max(0, (this.state.giltYield / 100 - n.baseGiltYield / 100) * 3.2);
-      const incEff = 0.55 * (rcls97 / 100 - 1.0);
+      const incEff = Math.min(0.12, 0.55 * (rcls97 / 100 - 1.0));
       const tgtHpi = 100 * Math.max(0.35, 1 + incEff - lvtCapHit - rateHit - (cfg.lvt >= 6 ? 0.08 * effAuto : 0));
       this.state.housePriceIdx += (tgtHpi - this.state.housePriceIdx) * 1.10 * dt;
       const hpiDrop = Math.max(0, (100 - this.state.housePriceIdx) / 100);

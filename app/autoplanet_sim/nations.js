@@ -1,31 +1,26 @@
 /**
- * AutoPlanet Sim — 10 Empirical Sovereign Nation Profiles
- * =======================================================
- * Separates universal AI/physical/macro dynamics from nation-specific endowments:
- *   1. UK  (Services island, Victorian corridors, 2–5 yr mortgages)
- *   2. US  (Reserve currency, 30-yr fixed mortgages, frontier compute, continental MRO)
- *   3. NO  (Day-1 Citizen SWF ~350% GDP, abundant hydro, small mfg, Arctic faults)
- *   4. JP  (245% Debt/GDP tightrope, robotics/GOES lead, seismic hazard, energy imports)
- *   5. SG  (Compact modular city-state, Temasek/GIC SWF, HDB housing, total import exposure)
- *   6. DE  (Low debt, industrial Mittelstand & GOES, low mortgages, heavy payroll welfare)
- *   7. TW  (88% domestic leading-edge CHIPS citadel, acute blockade & energy/resource risk)
- *   8. CN  (88% RARE_EARTH & 75% APIS, greenfield scale, leading-edge CHIPS & property risk)
- *   9. IN  (55% APIS, greenfield leapfrog, capital depth & informal transition challenge)
- *  10. AE  (Abundant energy, 35% SWF, brand-new greenfield cities, total hardware/food imports)
+ * AutoPlanet Sim — 10 Empirically Calibrated Sovereign Nation Profiles
+ * ====================================================================
+ * Calibrated from 2024–2025 official national accounts (ONS, BEA, SSB, ESRI,
+ * SingStat, Destatis, DGBAS, NBS, MoSPI, FCSC), IMF WEO 2025 gross debt,
+ * BIS/Central Bank CET1 & household debt, OECD/World Bank labor share & Gini,
+ * and USGS/SIA critical supply-chain shares. See docs/country_calibrations.md.
  */
 
 window.AutoPlanetNations = {
   uk: {
     id: "uk", flag: "🇬🇧", name: "United Kingdom", shortName: "UK",
     tagline: "Post-Industrial Services Island • Victorian Corridors • 2–5 Yr Mortgages",
+    dataSource: "ONS SIC 2007 · HMRC · BoE · IMF WEO",
     mapTitle: "SOVEREIGN REGION: UNITED KINGDOM ARCHETYPE (18 SIC DISTRICTS)",
     stormName: "Storm Arwen",
     stormMsg: "⚡ STORM ARWEN GALE: Overhead HV grid & Victorian water main T4 faults surged 5×!",
-    initDebtToGdp: 100.0, baseGiltYield: 4.20, bondCushion: 1.0,
-    initSwfEquity: 0.02, domCapitalInit: 1.0, techFrontierInit: 1.0,
+    initDebtToGdp: 100.0, baseGiltYield: 4.20, bondCushion: 1.00,
+    initSwfEquity: 0.02, swfPctGdp: 2, laborShare: 0.54,
+    domCapitalInit: 1.00, techFrontierInit: 1.00,
     initCet1Bn: 470.0, initRwaBn: 3120.0, resMortgageBn: 1750.0, creLoansBn: 250.0,
-    refiStressMult: 1.0, lvtShockMult: 1.0,
-    hazardMult: 1.0, bypassCapMult: 1.0, sotaBoost: 0.0,
+    hhDebtPctGdp: 64.0, refiStressMult: 1.00, lvtShockMult: 1.00,
+    hazardMult: 1.00, bypassCapMult: 1.00, sotaBoost: 0.00,
     initGini: 0.350, initDemLev: 72.0, initLegitimacy: 74.0,
     chokepoints: {
       CHIPS:      { dom: 0.00, ea: 0.78, eu: 0.04, al: 0.18 },
@@ -38,22 +33,31 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream", x: 825, y: 310, supplies: "84% RARE EARTH · 58% APIS", targetTile: "port_trade" },
       { id: "allied", name: "Allied Bloc (US/EU/AU)", x: 105, y: 465, supplies: "Friendshoring · Energy · Ag", targetTile: "freight_rail" },
     ],
+    // ONS UK SIC 2007 18-district GVA shares (sum = 100.0%)
+    gvaShares: {
+      wind_grid: 1.2, baseload: 0.8, minerals_rec: 1.1, arable_ag: 0.7, robotics_fab: 9.0,
+      prefab_build: 6.1, water_mains: 1.1, freight_rail: 5.5, port_trade: 3.0, compute_ai: 11.0,
+      city_finance: 11.5, housing_re: 13.8, oxcam_rd: 10.2, nhs_care: 8.5, edu_mentor: 5.5,
+      culture_hosp: 5.0, sovereign_gov: 4.5, civic_home: 1.5,
+    },
     tileLabels: {},
-    gvaMult: {},
   },
 
   us: {
     id: "us", flag: "🇺🇸", name: "United States", shortName: "USA",
     tagline: "Frontier AI & Energy Superpower • Reserve Currency • 30-Yr Fixed Mortgages",
+    dataSource: "BEA NAICS 2024–25 · Fed · BIS · IMF WEO",
     mapTitle: "SOVEREIGN REGION: UNITED STATES ARCHETYPE (18 NAICS DISTRICTS)",
     stormName: "Polar Grid Freeze",
     stormMsg: "⚡ CONTINENTAL POLAR VORTEX: Overhead HV grid & interstate MRO faults surged 5×!",
-    initDebtToGdp: 122.0, baseGiltYield: 4.30, bondCushion: 0.52,
-    initSwfEquity: 0.01, domCapitalInit: 1.06, techFrontierInit: 1.05,
-    initCet1Bn: 510.0, initRwaBn: 3650.0, resMortgageBn: 1450.0, creLoansBn: 360.0,
-    refiStressMult: 0.28, lvtShockMult: 0.78,
+    initDebtToGdp: 125.0, baseGiltYield: 4.18, bondCushion: 0.50,
+    initSwfEquity: 0.01, swfPctGdp: 1, laborShare: 0.57,
+    domCapitalInit: 1.06, techFrontierInit: 1.05,
+    // Fed CET1 ~13.3%; BIS HH debt 68.5% GDP (mostly 30-yr fixed mortgages -> low refi stress!)
+    initCet1Bn: 415.0, initRwaBn: 3120.0, resMortgageBn: 1620.0, creLoansBn: 380.0,
+    hhDebtPctGdp: 68.5, refiStressMult: 0.28, lvtShockMult: 0.80,
     hazardMult: 1.12, bypassCapMult: 1.45, sotaBoost: 0.04,
-    initGini: 0.415, initDemLev: 70.0, initLegitimacy: 71.0,
+    initGini: 0.385, initDemLev: 70.0, initLegitimacy: 72.0,
     chokepoints: {
       CHIPS:      { dom: 0.22, ea: 0.64, eu: 0.02, al: 0.12 },
       RARE_EARTH: { dom: 0.12, ea: 0.08, eu: 0.70, al: 0.10 },
@@ -65,6 +69,13 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream", x: 825, y: 310, supplies: "70% RARE EARTH · 45% APIS", targetTile: "port_trade" },
       { id: "allied", name: "USMCA / EU / JP Allies", x: 105, y: 465, supplies: "Minerals · Lithography · Trade", targetTile: "freight_rail" },
     ],
+    // BEA GDP-by-Industry 2024-25 (Mfg 9.8%, Real Estate 13.6%, Fin 8.9%, Info 7.2%, Health 9.0%, Gov 11.5%)
+    gvaShares: {
+      wind_grid: 1.0, baseload: 1.6, minerals_rec: 0.6, arable_ag: 1.0, robotics_fab: 9.8,
+      prefab_build: 4.5, water_mains: 0.6, freight_rail: 7.4, port_trade: 2.8, compute_ai: 7.2,
+      city_finance: 8.9, housing_re: 13.6, oxcam_rd: 13.2, nhs_care: 9.0, edu_mentor: 1.8,
+      culture_hosp: 4.0, sovereign_gov: 11.5, civic_home: 1.5,
+    },
     tileLabels: {
       wind_grid: { name: "ERCOT & Continental HV Grid", short: "HV Grid" },
       baseload: { name: "US Nuclear, Gas & Shale Baseload", short: "Baseload" },
@@ -78,21 +89,23 @@ window.AutoPlanetNations = {
       nhs_care: { name: "US Hospital & Clinical Networks", short: "Healthcare" },
       sovereign_gov: { name: "Capitol, Courts & Deterrence", short: "Federal Gov" },
     },
-    gvaMult: { compute_ai: 1.35, baseload: 1.6, arable_ag: 1.5, oxcam_rd: 1.2, robotics_fab: 1.15 },
   },
 
   no: {
     id: "no", flag: "🇳🇴", name: "Norway", shortName: "Norway",
-    tagline: "Day-1 Citizen SWF (~350% GDP) • Abundant Hydro • High Social Trust",
+    tagline: "GPFG Citizen SWF (330% GDP) • Petroleum & Hydro • High CET1 (17.8%)",
+    dataSource: "SSB SN2007 2024–25 · Norges Bank · IMF WEO",
     mapTitle: "SOVEREIGN REGION: NORWAY ARCHETYPE (18 NORDIC DISTRICTS)",
     stormName: "Arctic Polar Storm",
     stormMsg: "⚡ ARCTIC POLAR GALE: Mountain HV lines & fjord offshore MRO faults surged 5×!",
-    initDebtToGdp: 43.0, baseGiltYield: 3.40, bondCushion: 0.70,
-    initSwfEquity: 0.36, domCapitalInit: 1.05, techFrontierInit: 1.01,
-    initCet1Bn: 560.0, initRwaBn: 3050.0, resMortgageBn: 1550.0, creLoansBn: 210.0,
-    refiStressMult: 0.85, lvtShockMult: 0.85,
+    initDebtToGdp: 40.0, baseGiltYield: 4.09, bondCushion: 0.70,
+    initSwfEquity: 0.38, swfPctGdp: 330, laborShare: 0.51,
+    domCapitalInit: 1.05, techFrontierInit: 1.01,
+    // Norges Bank CET1 ~17.8%; BIS HH debt 87.5% GDP (high floating/short-rate mortgages!)
+    initCet1Bn: 555.0, initRwaBn: 3120.0, resMortgageBn: 2040.0, creLoansBn: 230.0,
+    hhDebtPctGdp: 87.5, refiStressMult: 0.95, lvtShockMult: 0.90,
     hazardMult: 1.15, bypassCapMult: 1.15, sotaBoost: 0.03,
-    initGini: 0.275, initDemLev: 82.0, initLegitimacy: 83.0,
+    initGini: 0.265, initDemLev: 82.0, initLegitimacy: 83.0,
     chokepoints: {
       CHIPS:      { dom: 0.00, ea: 0.78, eu: 0.04, al: 0.18 },
       RARE_EARTH: { dom: 0.04, ea: 0.08, eu: 0.78, al: 0.10 },
@@ -104,30 +117,39 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream", x: 825, y: 310, supplies: "78% RARE EARTH · 56% APIS", targetTile: "port_trade" },
       { id: "allied", name: "EU / Nordic / UK Grid", x: 105, y: 465, supplies: "Hydro Export · Food · Allies", targetTile: "freight_rail" },
     ],
+    // SSB 2024-25: Petroleum/Extraction ~20.5%, Hydro/Utilities ~4.0%, Mfg 6.5%, Constr 5.8%, Public/Care/Edu ~19%
+    gvaShares: {
+      wind_grid: 3.4, baseload: 18.0, minerals_rec: 3.2, arable_ag: 1.8, robotics_fab: 6.5,
+      prefab_build: 5.8, water_mains: 0.8, freight_rail: 6.2, port_trade: 3.3, compute_ai: 5.0,
+      city_finance: 5.5, housing_re: 8.5, oxcam_rd: 8.0, nhs_care: 9.2, edu_mentor: 4.8,
+      culture_hosp: 3.2, sovereign_gov: 5.3, civic_home: 1.5,
+    },
     tileLabels: {
       wind_grid: { name: "Statnett Hydro & Offshore Wind", short: "Hydro Grid" },
-      baseload: { name: "North Sea Gas & Pumped Hydro", short: "Offshore En." },
+      baseload: { name: "North Sea Petroleum & Pumped Hydro", short: "Offshore En." },
       minerals_rec: { name: "Nordic Minerals & Urban Recycling", short: "Minerals" },
       port_trade: { name: "Bergen & Oslo Automated Ports", short: "Fjord Ports" },
       compute_ai: { name: "Green-Hydro Nordic Compute", short: "Hydro AI" },
       city_finance: { name: "Oslo NBIM Citizen SWF & Banks", short: "NBIM / SWF" },
       sovereign_gov: { name: "Storting Assembly & Arctic Defense", short: "Storting" },
     },
-    gvaMult: { baseload: 2.8, wind_grid: 1.8, minerals_rec: 1.8, robotics_fab: 0.75 },
   },
 
   jp: {
     id: "jp", flag: "🇯🇵", name: "Japan", shortName: "Japan",
-    tagline: "Robotics & GOES Powerhouse • 245% Debt/GDP Tightrope • Seismic MRO",
+    tagline: "Robotics & GOES Powerhouse (18.8% Mfg) • 230% Debt Tightrope • Seismic MRO",
+    dataSource: "Cabinet Office ESRI 2024–25 · BoJ · BIS · IMF WEO",
     mapTitle: "SOVEREIGN REGION: JAPAN ARCHETYPE (18 JSIC DISTRICTS)",
     stormName: "Nankai Seismic Shock",
     stormMsg: "⚡ MAJOR SEISMIC EVENT: Rail, water mains & substation T4 MRO faults surged 5×!",
-    initDebtToGdp: 245.0, baseGiltYield: 1.65, bondCushion: 0.42,
-    initSwfEquity: 0.04, domCapitalInit: 0.98, techFrontierInit: 1.03,
-    initCet1Bn: 430.0, initRwaBn: 3180.0, resMortgageBn: 1320.0, creLoansBn: 260.0,
-    refiStressMult: 0.60, lvtShockMult: 0.85,
+    initDebtToGdp: 230.0, baseGiltYield: 2.00, bondCushion: 0.42,
+    initSwfEquity: 0.04, swfPctGdp: 4, laborShare: 0.54,
+    domCapitalInit: 0.99, techFrontierInit: 1.03,
+    // Major bank CET1 ~12.0%; BIS HH debt 60.5% GDP
+    initCet1Bn: 374.0, initRwaBn: 3120.0, resMortgageBn: 1410.0, creLoansBn: 260.0,
+    hhDebtPctGdp: 60.5, refiStressMult: 0.65, lvtShockMult: 0.85,
     hazardMult: 1.18, bypassCapMult: 1.10, sotaBoost: 0.08,
-    initGini: 0.325, initDemLev: 73.0, initLegitimacy: 76.0,
+    initGini: 0.335, initDemLev: 73.0, initLegitimacy: 76.0,
     chokepoints: {
       CHIPS:      { dom: 0.18, ea: 0.66, eu: 0.02, al: 0.14 },
       RARE_EARTH: { dom: 0.18, ea: 0.10, eu: 0.62, al: 0.10 },
@@ -139,6 +161,13 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream & LNG", x: 825, y: 310, supplies: "62% RARE EARTH · Energy", targetTile: "port_trade" },
       { id: "allied", name: "US / AU / Quad Allies", x: 105, y: 465, supplies: "LNG · Grain · Security", targetTile: "freight_rail" },
     ],
+    // Cabinet Office ESRI 2024-25: Mfg 18.8%, Constr 5.8%, Real Estate 11.8%, Wholesale/Transport 13.2%, Health 8.8%
+    gvaShares: {
+      wind_grid: 1.0, baseload: 1.0, minerals_rec: 0.4, arable_ag: 1.0, robotics_fab: 18.8,
+      prefab_build: 5.8, water_mains: 0.8, freight_rail: 9.6, port_trade: 3.6, compute_ai: 6.5,
+      city_finance: 5.2, housing_re: 11.8, oxcam_rd: 9.5, nhs_care: 8.8, edu_mentor: 3.8,
+      culture_hosp: 5.4, sovereign_gov: 5.5, civic_home: 1.5,
+    },
     tileLabels: {
       wind_grid: { name: "TEPCO / KEPCO Regional HV Grid", short: "HV Grid" },
       baseload: { name: "Restarted Nuclear & LNG Baseload", short: "LNG / Nuc" },
@@ -149,19 +178,21 @@ window.AutoPlanetNations = {
       city_finance: { name: "Marunouchi Banks & JGB Market", short: "JGB / Bank" },
       sovereign_gov: { name: "National Diet & Maritime Defense", short: "Diet / Gov" },
     },
-    gvaMult: { robotics_fab: 1.85, freight_rail: 1.25, nhs_care: 1.35, housing_re: 0.85 },
   },
 
   sg: {
     id: "sg", flag: "🇸🇬", name: "Singapore", shortName: "Singapore",
-    tagline: "Compact Modular City-State • Temasek/GIC SWF & HDB • Extreme Import Exposure",
+    tagline: "Trade/Mfg/Finance Hub • GIC/Temasek SWF (180% GDP) • HDB Housing • Import Exposed",
+    dataSource: "SingStat SSIC 2024–25 · MAS · IMF WEO",
     mapTitle: "SOVEREIGN REGION: SINGAPORE ARCHETYPE (18 CITY-STATE ZONES)",
     stormName: "Equatorial Grid Surge",
     stormMsg: "⚡ EQUATORIAL MONSOON SURGE: Subsea cable, cooling & port MRO faults surged 5×!",
-    initDebtToGdp: 135.0, baseGiltYield: 2.95, bondCushion: 0.35,
-    initSwfEquity: 0.28, domCapitalInit: 1.12, techFrontierInit: 1.04,
-    initCet1Bn: 540.0, initRwaBn: 3100.0, resMortgageBn: 1180.0, creLoansBn: 310.0,
-    refiStressMult: 0.48, lvtShockMult: 0.55,
+    initDebtToGdp: 176.0, baseGiltYield: 2.25, bondCushion: 0.30,
+    initSwfEquity: 0.28, swfPctGdp: 180, laborShare: 0.38,
+    domCapitalInit: 1.12, techFrontierInit: 1.04,
+    // MAS CET1 ~14.8%; HH debt 48.0% GDP (heavily HDB public leasehold -> low LVT/mortgage shock)
+    initCet1Bn: 462.0, initRwaBn: 3120.0, resMortgageBn: 1080.0, creLoansBn: 310.0,
+    hhDebtPctGdp: 48.0, refiStressMult: 0.48, lvtShockMult: 0.55,
     hazardMult: 0.82, bypassCapMult: 1.85, sotaBoost: 0.07,
     initGini: 0.375, initDemLev: 64.0, initLegitimacy: 77.0,
     chokepoints: {
@@ -175,6 +206,13 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia & Malacca Flow", x: 825, y: 310, supplies: "82% RARE EARTH · 54% APIS", targetTile: "port_trade" },
       { id: "allied", name: "ASEAN / US / AU Corridor", x: 105, y: 465, supplies: "Food · Water · LNG", targetTile: "freight_rail" },
     ],
+    // SingStat exact output shares: Wholesale/Trade 19.7% + Transport 8.1% (=27.8%), Mfg 18.5%, Fin 14.0%, I&C 6.3%, Prof 8.1%, RE+Dwellings 7.0%, Constr 4.0%
+    gvaShares: {
+      wind_grid: 0.8, baseload: 0.8, minerals_rec: 0.2, arable_ag: 0.1, robotics_fab: 18.5,
+      prefab_build: 4.0, water_mains: 0.6, freight_rail: 15.8, port_trade: 12.0, compute_ai: 6.3,
+      city_finance: 14.0, housing_re: 7.0, oxcam_rd: 8.1, nhs_care: 2.8, edu_mentor: 2.5,
+      culture_hosp: 2.5, sovereign_gov: 3.0, civic_home: 1.0,
+    },
     tileLabels: {
       wind_grid: { name: "SP Underground Grid & Solar", short: "UnderGrid" },
       water_mains: { name: "NEWater Desal & Deep Tunnels", short: "NEWater" },
@@ -185,21 +223,23 @@ window.AutoPlanetNations = {
       housing_re: { name: "HDB Public Leasehold Commons", short: "HDB Lands" },
       sovereign_gov: { name: "Parliament & Total Defense", short: "City Gov" },
     },
-    gvaMult: { port_trade: 2.6, city_finance: 1.5, compute_ai: 1.3, arable_ag: 0.25 },
   },
 
   de: {
     id: "de", flag: "🇩🇪", name: "Germany", shortName: "Germany",
-    tagline: "Mittelstand Industrial Engine • Low Debt & Mortgages • Energy & Payroll Exposure",
+    tagline: "Mittelstand Engine (19.6% Mfg, 50% GOES) • Low Mortgages (49%) • High CET1 (16%)",
+    dataSource: "Destatis WZ-2008 2024–25 · ECB · BIS · IMF WEO",
     mapTitle: "SOVEREIGN REGION: GERMANY ARCHETYPE (18 WZ-2008 DISTRICTS)",
     stormName: "North Sea Winter Freeze",
     stormMsg: "⚡ NORTH SEA DUNKELFLAUTE & GALE: Wind/HV grid & rail MRO faults surged 5×!",
-    initDebtToGdp: 63.0, baseGiltYield: 2.60, bondCushion: 0.72,
-    initSwfEquity: 0.02, domCapitalInit: 1.02, techFrontierInit: 1.01,
-    initCet1Bn: 495.0, initRwaBn: 3120.0, resMortgageBn: 1120.0, creLoansBn: 270.0,
-    refiStressMult: 0.45, lvtShockMult: 0.72,
+    initDebtToGdp: 64.0, baseGiltYield: 3.25, bondCushion: 0.72,
+    initSwfEquity: 0.02, swfPctGdp: 2, laborShare: 0.54,
+    domCapitalInit: 1.02, techFrontierInit: 1.01,
+    // ECB-supervised German CET1 ~16.0%; BIS HH debt 49.0% GDP (10-yr+ fixed mortgages -> low refi shock)
+    initCet1Bn: 499.0, initRwaBn: 3120.0, resMortgageBn: 1145.0, creLoansBn: 280.0,
+    hhDebtPctGdp: 49.0, refiStressMult: 0.42, lvtShockMult: 0.72,
     hazardMult: 0.96, bypassCapMult: 1.08, sotaBoost: 0.04,
-    initGini: 0.305, initDemLev: 76.0, initLegitimacy: 75.0,
+    initGini: 0.300, initDemLev: 76.0, initLegitimacy: 75.0,
     chokepoints: {
       CHIPS:      { dom: 0.08, ea: 0.72, eu: 0.04, al: 0.16 },
       RARE_EARTH: { dom: 0.02, ea: 0.08, eu: 0.80, al: 0.10 },
@@ -211,6 +251,13 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream", x: 825, y: 310, supplies: "80% RARE EARTH · 50% APIS", targetTile: "port_trade" },
       { id: "allied", name: "EU Single Market & US", x: 105, y: 465, supplies: "Energy · Optics · Trade", targetTile: "freight_rail" },
     ],
+    // Destatis 2024-25: Mfg 19.6%, Constr 4.8%, Real Estate 10.8%, Prof/Tech 12.0%, Public/Health/Edu 19.8%
+    gvaShares: {
+      wind_grid: 1.4, baseload: 0.8, minerals_rec: 0.4, arable_ag: 0.9, robotics_fab: 19.6,
+      prefab_build: 4.8, water_mains: 0.8, freight_rail: 8.6, port_trade: 3.2, compute_ai: 6.2,
+      city_finance: 4.5, housing_re: 10.8, oxcam_rd: 12.0, nhs_care: 8.6, edu_mentor: 4.8,
+      culture_hosp: 4.7, sovereign_gov: 6.4, civic_home: 1.5,
+    },
     tileLabels: {
       wind_grid: { name: "SuedLink & North Sea Wind", short: "SuedLink" },
       robotics_fab: { name: "Bavaria & Baden Mittelstand Fabs", short: "Mittelstand" },
@@ -221,21 +268,23 @@ window.AutoPlanetNations = {
       oxcam_rd: { name: "Max Planck, Fraunhofer & Optics", short: "Fraunhofer" },
       sovereign_gov: { name: "Bundestag & Federal Courts", short: "Bundestag" },
     },
-    gvaMult: { robotics_fab: 2.1, freight_rail: 1.25, city_finance: 0.75, housing_re: 0.80 },
   },
 
   tw: {
     id: "tw", flag: "🇹🇼", name: "Taiwan", shortName: "Taiwan",
-    tagline: "Global 2nm Silicon Citadel (88% Dom CHIPS) • Acute Blockade & Energy Risk",
+    tagline: "Silicon Citadel (39.5% Mfg, 88% CHIPS) • Low Debt (26%) • High HH Debt (94.3%)",
+    dataSource: "DGBAS 2024–25 · CBC · CEIC · IMF WEO",
     mapTitle: "SOVEREIGN REGION: TAIWAN ARCHETYPE (18 SILICON-ISLAND DISTRICTS)",
     stormName: "Super Typhoon",
     stormMsg: "⚡ CATEGORY-5 SUPER TYPHOON: Overhead grid, mountain roads & port faults surged 5×!",
-    initDebtToGdp: 28.0, baseGiltYield: 1.80, bondCushion: 0.85,
-    initSwfEquity: 0.05, domCapitalInit: 1.08, techFrontierInit: 1.05,
-    initCet1Bn: 465.0, initRwaBn: 3150.0, resMortgageBn: 1480.0, creLoansBn: 220.0,
-    refiStressMult: 0.78, lvtShockMult: 0.90,
+    initDebtToGdp: 26.2, baseGiltYield: 1.92, bondCushion: 0.85,
+    initSwfEquity: 0.05, swfPctGdp: 5, laborShare: 0.46,
+    domCapitalInit: 1.08, techFrontierInit: 1.06,
+    // CBC CET1 ~12.0%; CEIC HH debt 94.3% GDP (highest mortgage-to-GDP in sample!)
+    initCet1Bn: 374.0, initRwaBn: 3120.0, resMortgageBn: 2200.0, creLoansBn: 240.0,
+    hhDebtPctGdp: 94.3, refiStressMult: 0.92, lvtShockMult: 0.95,
     hazardMult: 1.15, bypassCapMult: 1.18, sotaBoost: 0.07,
-    initGini: 0.340, initDemLev: 78.0, initLegitimacy: 77.0,
+    initGini: 0.338, initDemLev: 78.0, initLegitimacy: 77.0,
     chokepoints: {
       CHIPS:      { dom: 0.88, ea: 0.06, eu: 0.00, al: 0.06 },
       RARE_EARTH: { dom: 0.00, ea: 0.10, eu: 0.82, al: 0.08 },
@@ -247,6 +296,13 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream", x: 825, y: 310, supplies: "82% RARE EARTH · 54% APIS", targetTile: "port_trade" },
       { id: "allied", name: "US / EU / JP WFE Allies", x: 105, y: 465, supplies: "EUV Litho · LNG · Security", targetTile: "freight_rail" },
     ],
+    // DGBAS 2024-25: Mfg 39.5%, Services 56.5%, Constr 2.5%, Ag 1.5%
+    gvaShares: {
+      wind_grid: 1.0, baseload: 0.9, minerals_rec: 0.2, arable_ag: 1.5, robotics_fab: 39.5,
+      prefab_build: 2.5, water_mains: 0.5, freight_rail: 9.8, port_trade: 5.0, compute_ai: 4.5,
+      city_finance: 6.8, housing_re: 7.8, oxcam_rd: 5.5, nhs_care: 3.6, edu_mentor: 3.4,
+      culture_hosp: 3.0, sovereign_gov: 3.5, civic_home: 1.0,
+    },
     tileLabels: {
       wind_grid: { name: "Taipower Strait Wind & HV Grid", short: "Taipower" },
       baseload: { name: "LNG Terminals & Firm Baseload", short: "LNG Grid" },
@@ -256,21 +312,23 @@ window.AutoPlanetNations = {
       city_finance: { name: "Taipei Clearing & FX Reserves", short: "Taipei Fin" },
       sovereign_gov: { name: "Legislative Yuan & Strait Defense", short: "Sovereignty" },
     },
-    gvaMult: { robotics_fab: 2.6, compute_ai: 1.4, port_trade: 1.5, city_finance: 0.75 },
   },
 
   cn: {
     id: "cn", flag: "🇨🇳", name: "China", shortName: "China",
-    tagline: "Scale Manufacturing & Rare-Earth Giant (88%) • Leading-Edge Chips & Property Risk",
+    tagline: "Scale Mfg (25%) & Rare Earths (88%) • Thin Bank CET1 (11.0%) & CRE Leverage",
+    dataSource: "NBS 2024–25 · IMF FSI/WEO · BIS",
     mapTitle: "SOVEREIGN REGION: CHINA ARCHETYPE (18 INDUSTRIAL-SCALE DISTRICTS)",
     stormName: "Yangtze Grid Stress",
     stormMsg: "⚡ EXTREME FLOOD & HEAT SURGE: UHV transmission & coastal port MRO faults surged 5×!",
-    initDebtToGdp: 88.0, baseGiltYield: 2.40, bondCushion: 0.68,
-    initSwfEquity: 0.14, domCapitalInit: 1.04, techFrontierInit: 1.02,
-    initCet1Bn: 390.0, initRwaBn: 3320.0, resMortgageBn: 1920.0, creLoansBn: 460.0,
-    refiStressMult: 1.25, lvtShockMult: 1.15,
+    initDebtToGdp: 96.0, baseGiltYield: 1.70, bondCushion: 0.65,
+    initSwfEquity: 0.10, swfPctGdp: 20, laborShare: 0.51,
+    domCapitalInit: 1.04, techFrontierInit: 1.02,
+    // IMF large commercial bank CET1 ~11.0%; BIS HH debt 59.0% + elevated developer/CRE debt
+    initCet1Bn: 343.0, initRwaBn: 3120.0, resMortgageBn: 1620.0, creLoansBn: 480.0,
+    hhDebtPctGdp: 59.0, refiStressMult: 1.25, lvtShockMult: 1.15,
     hazardMult: 0.94, bypassCapMult: 1.70, sotaBoost: 0.06,
-    initGini: 0.440, initDemLev: 38.0, initLegitimacy: 62.0,
+    initGini: 0.375, initDemLev: 38.0, initLegitimacy: 62.0,
     chokepoints: {
       CHIPS:      { dom: 0.24, ea: 0.56, eu: 0.04, al: 0.16 },
       RARE_EARTH: { dom: 0.88, ea: 0.04, eu: 0.04, al: 0.04 },
@@ -282,6 +340,13 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Central Asia Energy & Ore", x: 825, y: 310, supplies: "Pipelines · Iron Ore · Ag", targetTile: "port_trade" },
       { id: "allied", name: "EU / US / Global Export Markets", x: 105, y: 465, supplies: "WFE Litho · Soy · Demand", targetTile: "freight_rail" },
     ],
+    // NBS 2024-25: Ag 6.8%, Mfg 25.0%, Constr 6.7%, Mining/Util 5.4%, Services 56.1%
+    gvaShares: {
+      wind_grid: 1.8, baseload: 1.4, minerals_rec: 1.4, arable_ag: 6.8, robotics_fab: 25.0,
+      prefab_build: 6.7, water_mains: 0.8, freight_rail: 9.8, port_trade: 4.0, compute_ai: 5.2,
+      city_finance: 7.8, housing_re: 6.5, oxcam_rd: 6.8, nhs_care: 3.4, edu_mentor: 3.8,
+      culture_hosp: 3.6, sovereign_gov: 4.0, civic_home: 1.2,
+    },
     tileLabels: {
       wind_grid: { name: "State Grid UHV Solar/Wind", short: "UHV Grid" },
       minerals_rec: { name: "Baotou Rare Earths & Recycling", short: "Rare Earth" },
@@ -292,21 +357,23 @@ window.AutoPlanetNations = {
       city_finance: { name: "Shanghai Clearing & State Banks", short: "State Bank" },
       sovereign_gov: { name: "Central State Governance", short: "State Gov" },
     },
-    gvaMult: { robotics_fab: 2.4, prefab_build: 1.5, minerals_rec: 2.0, housing_re: 1.2 },
   },
 
   in: {
     id: "in", flag: "🇮🇳", name: "India", shortName: "India",
-    tagline: "Pharma API Hub (55%) • Greenfield Leapfrog • Capital Depth & Inclusion Challenge",
+    tagline: "Agri (17.8%) + Services & Pharma APIs (55%) • Strong CET1 (15%) • Low HH Debt (45%)",
+    dataSource: "MoSPI NIC 2024–25 · RBI · IMF WEO",
     mapTitle: "SOVEREIGN REGION: INDIA ARCHETYPE (18 NIC-2008 DISTRICTS)",
     stormName: "Extreme Monsoon",
     stormMsg: "⚡ EXTREME MONSOON & HEATWAVE: Regional grid, water & rail MRO faults surged 5×!",
-    initDebtToGdp: 82.0, baseGiltYield: 6.80, bondCushion: 1.05,
-    initSwfEquity: 0.01, domCapitalInit: 0.86, techFrontierInit: 0.94,
-    initCet1Bn: 415.0, initRwaBn: 3150.0, resMortgageBn: 980.0, creLoansBn: 210.0,
-    refiStressMult: 0.65, lvtShockMult: 0.80,
+    initDebtToGdp: 81.0, baseGiltYield: 6.63, bondCushion: 1.05,
+    initSwfEquity: 0.01, swfPctGdp: 1, laborShare: 0.38,
+    domCapitalInit: 0.88, techFrontierInit: 0.94,
+    // RBI CET1 ~15.0%; HH debt 45.0% GDP (low mortgage ratio)
+    initCet1Bn: 468.0, initRwaBn: 3120.0, resMortgageBn: 980.0, creLoansBn: 210.0,
+    hhDebtPctGdp: 45.0, refiStressMult: 0.62, lvtShockMult: 0.78,
     hazardMult: 1.20, bypassCapMult: 1.35, sotaBoost: -0.04,
-    initGini: 0.410, initDemLev: 68.0, initLegitimacy: 70.0,
+    initGini: 0.340, initDemLev: 68.0, initLegitimacy: 71.0,
     chokepoints: {
       CHIPS:      { dom: 0.02, ea: 0.76, eu: 0.04, al: 0.18 },
       RARE_EARTH: { dom: 0.06, ea: 0.10, eu: 0.74, al: 0.10 },
@@ -318,6 +385,13 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream & Oil", x: 825, y: 310, supplies: "74% RARE EARTH · Oil", targetTile: "port_trade" },
       { id: "allied", name: "US / EU / Gulf Partners", x: 105, y: 465, supplies: "Capital · Cloud · LNG", targetTile: "freight_rail" },
     ],
+    // MoSPI 2024-25 GVA: Ag 17.8%, Mfg 15.2%, Constr 8.8%, Trade/Trans/Comm 14.3%, Fin/RE/Prof 26.0%
+    gvaShares: {
+      wind_grid: 1.4, baseload: 1.2, minerals_rec: 1.2, arable_ag: 17.8, robotics_fab: 15.2,
+      prefab_build: 8.8, water_mains: 0.6, freight_rail: 10.6, port_trade: 3.2, compute_ai: 5.8,
+      city_finance: 6.8, housing_re: 9.2, oxcam_rd: 6.0, nhs_care: 2.6, edu_mentor: 3.0,
+      culture_hosp: 2.4, sovereign_gov: 3.2, civic_home: 1.0,
+    },
     tileLabels: {
       wind_grid: { name: "National Solar & Green Grid", short: "Solar Grid" },
       arable_ag: { name: "Indo-Gangetic Agri Belt", short: "Agri Belt" },
@@ -327,21 +401,23 @@ window.AutoPlanetNations = {
       city_finance: { name: "Mumbai UPI Clearing & Banks", short: "Mumbai UPI" },
       sovereign_gov: { name: "Sansad Parliament & Defense", short: "Parliament" },
     },
-    gvaMult: { arable_ag: 4.5, robotics_fab: 1.3, compute_ai: 1.15, city_finance: 0.8 },
   },
 
   ae: {
     id: "ae", flag: "🇦🇪", name: "United Arab Emirates", shortName: "UAE",
-    tagline: "Energy-Abundant AI City-State • 35% SWF • Greenfield Corridors • Import Reliant",
+    tagline: "Energy & Trade Hub (76.6% Non-Oil) • 250% GDP SWF • Low HH Debt (24.5%)",
+    dataSource: "FCSC 2024–25 · CBUAE · IMF WEO",
     mapTitle: "SOVEREIGN REGION: UAE ARCHETYPE (18 GREENFIELD GULF DISTRICTS)",
     stormName: "55°C Heat Dome",
     stormMsg: "⚡ EXTREME 55°C HEAT DOME: Desalination, cooling & HV substation faults surged 5×!",
-    initDebtToGdp: 31.0, baseGiltYield: 3.90, bondCushion: 0.65,
-    initSwfEquity: 0.35, domCapitalInit: 1.15, techFrontierInit: 1.02,
-    initCet1Bn: 530.0, initRwaBn: 3100.0, resMortgageBn: 1050.0, creLoansBn: 340.0,
-    refiStressMult: 0.55, lvtShockMult: 0.65,
+    initDebtToGdp: 33.9, baseGiltYield: 4.35, bondCushion: 0.65,
+    initSwfEquity: 0.34, swfPctGdp: 250, laborShare: 0.37,
+    domCapitalInit: 1.14, techFrontierInit: 1.02,
+    // CBUAE CET1 ~16.8%; BIS HH debt only 24.5% GDP (lowest mortgage risk in sample!)
+    initCet1Bn: 524.0, initRwaBn: 3120.0, resMortgageBn: 520.0, creLoansBn: 320.0,
+    hhDebtPctGdp: 24.5, refiStressMult: 0.45, lvtShockMult: 0.55,
     hazardMult: 0.86, bypassCapMult: 2.10, sotaBoost: 0.05,
-    initGini: 0.360, initDemLev: 46.0, initLegitimacy: 72.0,
+    initGini: 0.380, initDemLev: 46.0, initLegitimacy: 72.0,
     chokepoints: {
       CHIPS:      { dom: 0.00, ea: 0.72, eu: 0.04, al: 0.24 },
       RARE_EARTH: { dom: 0.00, ea: 0.10, eu: 0.80, al: 0.10 },
@@ -353,9 +429,16 @@ window.AutoPlanetNations = {
       { id: "eurasia", name: "Eurasia Midstream", x: 825, y: 310, supplies: "80% RARE EARTH · 58% APIS", targetTile: "port_trade" },
       { id: "allied", name: "US / EU / India Corridor", x: 105, y: 465, supplies: "AI GPUs · Food · Capital", targetTile: "freight_rail" },
     ],
+    // FCSC 2025: Oil/Mining ~23.4% + Non-Oil 76.6% (Trade 16.9%, Fin 13.2%, Mfg 12.8% of non-oil -> 12.9%, 10.1%, 9.8% total)
+    gvaShares: {
+      wind_grid: 1.4, baseload: 20.6, minerals_rec: 1.4, arable_ag: 0.8, robotics_fab: 9.8,
+      prefab_build: 8.6, water_mains: 0.8, freight_rail: 9.2, port_trade: 8.2, compute_ai: 4.2,
+      city_finance: 10.1, housing_re: 6.8, oxcam_rd: 5.6, nhs_care: 2.2, edu_mentor: 2.0,
+      culture_hosp: 3.6, sovereign_gov: 3.7, civic_home: 1.0,
+    },
     tileLabels: {
       wind_grid: { name: "Al Dhafra Solar & HV Grid", short: "Solar Grid" },
-      baseload: { name: "Barakah Nuclear & Gas Baseload", short: "Barakah" },
+      baseload: { name: "Barakah Nuclear & Hydrocarbon Base", short: "Hydro / Nuc" },
       water_mains: { name: "RO Desalination & Utility Tunnels", short: "Desal Grid" },
       arable_ag: { name: "Desert Climate Greenhouses", short: "Agri-Tech" },
       port_trade: { name: "Jebel Ali Automated Mega-Port", short: "Jebel Ali" },
@@ -363,6 +446,5 @@ window.AutoPlanetNations = {
       city_finance: { name: "ADGM / DIFC & ADIA Citizen SWF", short: "ADIA / Fin" },
       sovereign_gov: { name: "Federal Supreme Council & Security", short: "Federation" },
     },
-    gvaMult: { baseload: 3.0, port_trade: 2.2, compute_ai: 1.35, arable_ag: 0.35 },
   },
 };

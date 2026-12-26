@@ -345,8 +345,9 @@
       s.grossGdp < 55 ? "bad" : (s.netGdpRel < 70 ? "warn" : "good"));
     setKpi("kpi-rcls", `${s.rcls97.toFixed(1)}`, `Gini ${s.gini.toFixed(3)}`,
       s.rcls97 < 65 ? "bad" : (s.rcls97 < 95 ? "warn" : "good"));
-    setKpi("kpi-debt", `${s.debtToGdp.toFixed(0)}%`, `Gilts ${s.giltYield.toFixed(2)}%`,
-      s.debtToGdp > 160 ? "bad" : (s.debtToGdp > 120 ? "warn" : "good"));
+    const n = sim.getNation();
+    setKpi("kpi-debt", `${s.debtToGdp.toFixed(0)}%`, `Yield ${s.giltYield.toFixed(2)}%`,
+      s.debtToGdp > Math.max(160, n.initDebtToGdp + 45) ? "bad" : (s.debtToGdp > Math.max(120, n.initDebtToGdp + 15) ? "warn" : "good"));
     setKpi("kpi-cet1", `${s.cet1Ratio.toFixed(1)}%`, `NegEq ${s.negEquityPct.toFixed(1)}%`,
       s.cet1Ratio < 7.0 ? "bad" : (s.cet1Ratio < 10.5 ? "warn" : "good"));
     setKpi("kpi-humans", `${s.activeHumansPct.toFixed(1)}%`, `MRO ${s.essentialMroPct.toFixed(1)}% · Auth ${s.voluntaryAuthPct.toFixed(1)}%`);
@@ -429,14 +430,19 @@
     document.getElementById("ctrl-nation").value = n.id;
     document.getElementById("hud-subtitle").textContent = `${n.flag} ${n.name} • Sovereign AI Economy Simulator`;
     document.getElementById("nation-tagline").textContent = n.tagline;
+    const srcEl = document.getElementById("nation-source");
+    if (srcEl && n.dataSource) srcEl.textContent = `Data: ${n.dataSource}`;
     document.getElementById("shock-storm").textContent = `⚡ ${n.stormName}`;
 
+    const cet1Init = ((n.initCet1Bn / n.initRwaBn) * 100).toFixed(1);
+    const swfTxt = (n.swfPctGdp || 0) >= 20 ? `SWF ${n.swfPctGdp}%` : `SWF ${n.swfPctGdp || 0}%`;
     const badges = [
-      { txt: `Debt ${n.initDebtToGdp}%`, cls: n.initDebtToGdp > 140 ? "lo" : (n.initDebtToGdp < 65 ? "hi" : "") },
-      { txt: `SWF ${Math.round(n.initSwfEquity * 100)}%`, cls: n.initSwfEquity >= 0.25 ? "hi" : "" },
+      { txt: `Debt ${n.initDebtToGdp.toFixed(0)}%`, cls: n.initDebtToGdp > 140 ? "lo" : (n.initDebtToGdp < 65 ? "hi" : "") },
+      { txt: `CET1 ${cet1Init}%`, cls: Number(cet1Init) >= 15.5 ? "hi" : (Number(cet1Init) <= 12.0 ? "lo" : "") },
+      { txt: `HH Debt ${Math.round(n.hhDebtPctGdp || 64)}%`, cls: (n.hhDebtPctGdp || 64) >= 85 ? "lo" : ((n.hhDebtPctGdp || 64) <= 45 ? "hi" : "") },
+      { txt: swfTxt, cls: (n.swfPctGdp || 0) >= 100 ? "hi" : "" },
       { txt: `Chips ${Math.round(n.chokepoints.CHIPS.dom * 100)}%`, cls: n.chokepoints.CHIPS.dom >= 0.50 ? "hi" : (n.chokepoints.CHIPS.dom === 0 ? "lo" : "") },
-      { txt: `RE ${Math.round(n.chokepoints.RARE_EARTH.dom * 100)}%`, cls: n.chokepoints.RARE_EARTH.dom >= 0.50 ? "hi" : "" },
-      { txt: `APIs ${Math.round(n.chokepoints.APIS.dom * 100)}%`, cls: n.chokepoints.APIS.dom >= 0.50 ? "hi" : "" },
+      { txt: `Mfg ${(n.gvaShares ? n.gvaShares.robotics_fab : 9).toFixed(0)}%`, cls: (n.gvaShares && n.gvaShares.robotics_fab >= 18) ? "hi" : "" },
     ];
     document.getElementById("nation-badges").innerHTML = badges.map(b => `<span class="nbadge ${b.cls}">${b.txt}</span>`).join("");
   }
