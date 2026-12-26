@@ -516,3 +516,11 @@ Chronological, traceable record of the AutoPlanet thought experiment.
   - Replaced `gvaMult` approximations with explicit **18-district `gvaShares` vectors (each summing to exact `100.0%`)** mapped from official 2024–2025 national accounts: **ONS** (UK), **BEA NAICS** (USA), **SSB** (Norway), **Cabinet Office ESRI** (Japan), **SingStat** (Singapore), **Destatis** (Germany), **DGBAS** (Taiwan — `39.5%` Mfg), **NBS** (China — `25.0%` Mfg), **MoSPI** (India — `17.8%` Agri), and **FCSC** (UAE — `76.6%` non-oil).
   - Updated **IMF WEO 2025 gross debt**, **2025 10-yr sovereign bond yields**, **BIS/Central Bank CET1 ratios**, **BIS/CEIC household debt-to-GDP** (e.g., Taiwan `94.3%`, Norway `87.5%`, US `68.5%`, China `59%`, Germany `49%`, Singapore `48%`, UAE `24.5%`), **SWF % GDP** (Norway `330%`, UAE `250%`, Singapore `180%`, China `20%`), and **OECD/World Bank labor share & Gini**.
   - Displayed live official data citations and macro badges (`Debt`, `CET1`, `HH Debt`, `SWF`, `Chips`, `Mfg`) inside the Nation Selector card, and verified all 10 nations across Optimum and Fast-LVT stress tests in Node + headless Chrome.
+
+---
+
+## Step 033 — Added GitHub Actions Workflow to Deploy `AutoPlanet Sim` to GitHub Pages
+- **Timestamp**: 2026-12-25 20:56 PST
+- **User Prompt / Direction**: Add `.github/workflows/deploy-pages.yml` to deploy `app/autoplanet_sim` via GitHub Pages.
+- **Artifacts Created**:
+  - `.github/workflows/deploy-pages.yml` (`actions/checkout@v4`, `configure-pages@v5`, `upload-pages-artifact@v3` on `app/autoplanet_sim`, `deploy-pages@v4`).
